@@ -7,7 +7,7 @@ const scripts = ['art.js', 'cases.js', 'app.js'];
 const code = scripts.map(read).join('\n');
 new Function(code);
 const offline = read('index.html')
-  .replace('<link rel="stylesheet" href="style.css">', () => `<style>\n${read('style.css')}\n</style>`)
+  .replace('<link rel="stylesheet" href="style.css?v=1.0.1">', () => `<style>\n${read('style.css')}\n</style>`)
   .replace(scripts.map(name => `<script src="${name}"></script>`).join('\n'), () => `<script>\n${code}\n</script>`);
 if (/<script src=|<link rel="stylesheet"/.test(offline)) throw Error('Check the script and stylesheet paths in index.html.');
 if (process.argv.includes('--check')) {
