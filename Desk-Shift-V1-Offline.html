@@ -1,0 +1,1256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#25204a">
+<meta name="description" content="Work a shift on the help desk. Resolve eight fictional tickets in a simulated Active Directory console.">
+<title>Desk Shift · Active Directory Simulator</title>
+<style>
+
+:root{
+ --ink:#262043;--dark:#1c173a;--purple:#6842be;--line:#a7a0bf;--face:#e8e5f2;--win:#e0deee;--white:#fffeff;--light:#f8f6ff;--mint:#74f2c4;--gold:#ffdb75;--mono:"Cascadia Mono","Lucida Console","Courier New",monospace;
+ --edge:inset 2px 2px #fff,inset -2px -2px #a399c0;--down:inset 2px 2px #a399c0,inset -2px -2px #fff;
+ --bar:47px;--gap:18px;--side:22px;--row:44px;--under:5px 6px 0 #1f123d88;
+}
+*{box-sizing:border-box}
+html{height:100%;min-width:320px;background:#241b51}
+body{margin:0;color:var(--ink);font-family:"Segoe UI",Tahoma,Arial,sans-serif;font-size:16px;line-height:1.38;min-height:100%;overscroll-behavior-y:none}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select{touch-action:manipulation}
+button{background:none;border:0;display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;user-select:none;padding:0;vertical-align:middle;line-height:1.2}
+button:disabled{cursor:default;opacity:.52}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #3f83f1;outline-offset:2px;z-index:2}
+button:not(:disabled):active{transform:translateY(1px)}
+button:not(:disabled):hover{filter:brightness(1.05)}
+a{color:#503cab;font-weight:600;text-underline-offset:.2em}
+svg{display:inline-block;flex-shrink:0;vertical-align:middle}
+.pixel{image-rendering:pixelated;display:block}
+#sky{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated;pointer-events:none;z-index:0}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;box-shadow:inset 0 -40px 120px #21164135}
+#stars:before,#stars:after,.shine{position:absolute;display:block;width:14px;height:14px;background:#fffadb;clip-path:polygon(43% 0,57% 0,57% 31%,68% 31%,68% 43%,100% 43%,100% 57%,68% 57%,68% 69%,57% 69%,57% 100%,43% 100%,43% 69%,32% 69%,32% 57%,0 57%,0 43%,32% 43%,32% 31%,43% 31%);animation:twinkle 3.5s steps(5) infinite}
+#stars:before{content:"";top:16%;left:16%}
+#stars:after{content:"";top:28%;right:19%;animation-delay:-1.3s}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+[hidden]{display:none!important}
+h1,h2,h3,h4,p{margin:0}
+hr{border:0;border-top:1px solid #b6aecb;border-bottom:1px solid #fff;margin:16px 0}
+#title{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;color:white;padding:74px 16px 115px;text-align:center;isolation:isolate}
+.introbar{position:absolute;top:23px;right:clamp(18px,2.6vw,48px);display:flex;align-items:center;gap:12px}
+.introbar button,.glass,.altstart{border:2px solid #9085cf;background:#261d50c9;box-shadow:0 3px 0 #190e34a9,inset 0 0 0 1px #302260;border-radius:5px;color:#fffeff;font-weight:600;min-height:39px;font-size:.91rem;padding:0 14px}
+.introbar button:hover,.glass:hover,.altstart:hover{background:#53448d}
+.introbar .sound{padding:0;width:41px}
+.attract{display:flex;flex-direction:column;align-items:center;position:relative;width:100%;margin-top:-1.5vh}
+.art{position:relative;aspect-ratio:120/63;width:min(46vh,410px,69vw);filter:drop-shadow(0 6px 0 #26155170);animation:enter .42s steps(7) both}
+.art svg,.wordmark svg,.brand>span>.pixel{width:100%;height:100%}
+.steam{position:absolute;top:52%;left:11.5%;width:2.4%;height:14%;background:#fff0da;opacity:.72;clip-path:polygon(0 0,50% 0,50% 25%,100% 25%,100% 60%,58% 60%,58% 100%,0 100%,0 50%,50% 50%,50% 36%,0 36%);animation:wisp 2.4s steps(7) infinite}
+.s2{left:15.6%;height:10%;top:57%;animation-delay:-1.15s}
+.shine.a{width:20px;height:20px;left:7%;top:23%}
+.shine.b{width:13px;height:13px;left:87%;top:25%;animation-delay:-1.7s}
+.shine.c{width:18px;height:18px;left:78%;top:2%;animation-delay:-.65s}
+.wordmark{width:min(86vw,76vh,720px);aspect-ratio:56/7;margin:clamp(13px,2.4vh,30px) 0 0;line-height:0;filter:drop-shadow(0 4px 0 #b97880) drop-shadow(0 4px 0 #241641) drop-shadow(-3px -3px 0 #241641) drop-shadow(3px 3px 0 #241641)}
+.subtitle{margin-top:clamp(20px,3.4vh,38px);font-family:var(--mono);font-weight:bold;letter-spacing:.105em;font-size:clamp(.9rem,2.55vh,1.54rem);color:#fff8f8;text-shadow:0 3px #3e215f,2px 0 #3e215f,-2px 0 #3e215f,0 -2px #3e215f;line-height:1.4}
+.start-actions{display:flex;flex-direction:column;align-items:center;gap:17px;margin-top:clamp(28px,5.6vh,58px)}
+.go{font:900 1.28rem var(--mono);color:#201c43;background:#76f4c9;border:3px solid #21163e;min-width:260px;padding:15px 24px;box-shadow:inset 3px 3px #caffee,inset -3px -4px #2fc496,0 5px #251641,4px 8px #291c5055;letter-spacing:.02em;text-transform:uppercase;gap:17px;border-radius:4px}
+.go:hover{background:#91ffdc;transform:translateY(-2px)}
+.go:active{box-shadow:inset 2px 2px #8affca,0 2px #251641}
+.play{width:15px;height:18px;background:var(--ink);clip-path:polygon(0 0,25% 0,25% 12%,48% 12%,48% 24%,70% 24%,70% 36%,100% 36%,100% 64%,70% 64%,70% 76%,48% 76%,48% 88%,25% 88%,25% 100%,0 100%)}
+.altstart{min-height:35px;background:#2b2053e8;border-color:#3c295e;font-weight:500;box-shadow:0 2px 0 #20132faa}
+.credits{position:absolute;bottom:clamp(20px,4.7vh,57px);font-size:1.08rem;letter-spacing:.01em;display:flex;flex-direction:column;align-items:center;gap:9px;text-shadow:0 2px #191232,0 0 8px #1f133d;background:#171232ca;border-radius:5px;padding:11px 25px 13px;box-shadow:0 2px 0 #191232,inset 0 0 0 1px #7762ae9c}
+.credits strong{color:#ffdb82}
+.git{display:inline-flex;align-items:center;gap:9px;color:#6842be;font-family:var(--mono);font-weight:bold;text-decoration:none}
+.git:hover{text-decoration:underline}
+.credits .git{color:#fff;font-size:1rem}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.65)}50%{opacity:1;transform:scale(1.05)}}
+@keyframes wisp{0%{opacity:0;transform:translate(0,30%)}35%{opacity:.83}100%{opacity:0;transform:translate(-15%,-55%)}}
+@keyframes pop{0%{transform:scale(.97);opacity:.3}100%{transform:none;opacity:1}}
+#desktop{position:relative;width:min(1220px,94.5vw);margin:auto;display:flex;flex-direction:column;justify-content:center;min-height:calc(100svh - var(--bar));padding:clamp(24px,4.2vh,65px) 0 clamp(34px,6.5vh,80px);gap:var(--gap)}
+body:not(.title-screen){padding-bottom:var(--bar)}
+#hud,.hudright,.stats,.xp,.between,.person,.do-row,.step,.caption,.win-tools,.toolbar,.field,.inline,.checkline,.tray,#bar,.actions,.reward,.task,.tabs{display:flex;align-items:center}
+#hud,.between,#adStatus{justify-content:space-between}
+.brand{color:white;gap:13px;text-align:left}
+.brand>span{display:block;font:700 .93rem/1.2 var(--mono);text-shadow:0 2px 0 var(--ink)}
+.brand>span>.pixel{width:221px;height:28px;filter:drop-shadow(0 3px 0 var(--dark));margin-bottom:8px}
+.brand>svg{filter:drop-shadow(2px 3px 0 #160f36)}
+.hudright{gap:14px}
+.stats,.glass{height:54px;border:2px solid #9990d9;box-shadow:0 3px var(--dark),inset 0 0 0 2px #332757;background:#221a48e8;border-radius:4px;padding:0 17px;color:#fff}
+.glass{gap:9px}
+.prog{display:flex;flex-direction:column;gap:6px;font-size:.88rem;font-weight:600;min-width:142px}
+.prog span{display:flex;justify-content:space-between;line-height:1}
+.prog b{font:700 .93rem/1 var(--mono);color:#fff}
+.meter{display:flex;gap:3px}
+.meter i{width:100%;height:7px;background:#5b5185;box-shadow:inset 0 1px #29224b}
+.meter i.filled{background:#73efc9}
+.meter i.now{box-shadow:inset 0 0 0 1px #c6b3ff}
+.xp{font:bold 1.1rem var(--mono);color:var(--gold);border-left:1px solid #635582;gap:9px;margin-left:18px;padding-left:18px;min-width:105px}
+#mobile,.smalltree{display:none}
+#windows{display:grid;grid-template-columns:clamp(335px,30.5%,380px) minmax(0,1fr);align-items:stretch;gap:var(--gap)}
+.window,#popup{min-width:0;border:2px solid var(--dark);border-radius:5px;background:var(--win);box-shadow:var(--edge),var(--under);padding:4px;color:var(--ink)}
+.window{display:flex;flex-direction:column}
+.caption{flex-shrink:0;gap:9px;height:38px;padding:4px 7px 4px 10px;background:linear-gradient(95deg,#483699 0%,#7149ce 65%,#8860d9);border:1px solid #4c388f;color:white;box-shadow:inset 0 1px #a486f1}
+#desk .caption{background:linear-gradient(100deg,#423588,#6353b9);border-color:#392b74}
+.caption h2{flex:1;line-height:1.18;font-size:1.01rem;letter-spacing:.005em;text-shadow:0 1px #332357}
+.win-tools{gap:4px}
+.mini,.winbtn,.std,.start-button,.task,.tabs button{background:var(--face);border:1px solid #403454;box-shadow:var(--edge);border-radius:2px;color:var(--ink);font-size:.9rem;font-weight:600;padding:0 12px;min-height:34px;gap:6px}
+.mini{font-size:.83rem;min-height:26px;padding:0 9px}
+.winbtn{min-height:23px;width:24px;font:900 1rem var(--mono);padding:0}
+.winbtn svg{width:15px;height:15px;stroke-width:2.8px}
+.std:not(:disabled):hover,.mini:hover,.winbtn:hover,.task:hover,.start-button:hover{background:#fafaff}
+.std:active,.mini:active,.winbtn:active,.pressed,.start-button:active{box-shadow:var(--down);background:#d4cfe5}
+.brief{background:#fbfaff;margin:4px 1px 1px;padding:19px var(--side) var(--side);border:1px solid #aaa1c1;display:flex;flex:1;flex-direction:column}
+.metadata,.eyebrow{font:700 .92rem var(--mono);color:#665587;letter-spacing:.02em}
+.priority{display:inline-flex;align-items:center;gap:5px;font:600 .8rem "Segoe UI",sans-serif;letter-spacing:0;background:#ece6ff;color:#6445a7;border-radius:4px;padding:4px 8px}
+.priority.High{color:#ac3e2d;background:#ffe4db}
+.brief h3{margin:9px 0 18px;font-size:1.46rem;letter-spacing:-.028em;line-height:1.15}
+.person{gap:13px}
+.person strong{font-size:1.06rem}
+.person div span{display:block;color:#625c79;font-size:.91rem;margin-top:2px}
+.avatar{box-shadow:inset 2px 2px #fff8,inset -2px -2px #2a1d5633;border:2px solid #443463;border-radius:4px;flex-shrink:0;overflow:hidden}
+.request{margin:15px 0 17px;line-height:1.48;font-size:1rem}
+.step-list{border-top:1px dashed #b4adc6;margin-top:auto;padding:14px 0 18px;display:grid;gap:8px}
+.step{gap:10px;color:#656079;font-size:.91rem;line-height:1.25}
+.chk{height:16px;width:16px;flex-shrink:0;display:grid;place-items:center;border:1px solid #8b82a7;border-radius:3px;box-shadow:inset 1px 1px 1px #3e2a6a24}
+.step.current{color:#5734ab;font-weight:700}
+.current .chk{background:#7752d2;box-shadow:inset 0 0 0 3px #fdfbff;border:2px solid #7752d2}
+.complete .chk{color:#fff;background:#228263;box-shadow:none;border-color:#197153}
+.complete{color:#216550}
+.do-row,.inline{gap:8px}
+.primary,.hint{min-height:41px;border:2px solid #30204e;border-radius:4px;background:#6e49c9;color:#fff;font-weight:700;box-shadow:inset 2px 2px #a987f5,inset -2px -2px #513299,0 2px #281b42;padding:8px 16px;font-size:.95rem}
+.primary:hover{background:#8052d9}
+.wide{flex:1}
+.square{height:42px}
+#ad{min-height:calc(var(--row)*8 + 183px);overflow:hidden}
+.toolbar{gap:7px;padding:11px 8px}
+.find{margin-left:auto;min-width:130px;flex:1;max-width:258px;display:flex;align-items:center;padding:0 9px;height:35px;gap:7px;background:#fff;border:1px solid #72698b;box-shadow:inset 1px 1px 0 #c0b9cf,1px 1px 0 white;color:#706689}
+.find input{width:100%;min-width:0;outline:none;border:0;padding:0;color:var(--ink);font-size:.91rem}
+.find:focus-within{outline:2px solid #8274d5}
+.browser{display:flex;gap:5px;flex:1;padding:0 3px;min-height:0}
+.tree,.objects{background:white;border:1px solid #766d8d;box-shadow:-1px -1px #b9b1ce,1px 1px #fff}
+.tree{width:clamp(173px,27.5%,219px);flex-shrink:0}
+.objects,#rows{display:flex;flex:1;flex-direction:column;min-width:0}
+#rows{position:relative}
+#rowScroll{position:absolute;inset:33px 0 0;overflow:auto}
+.colhead{height:33px;background:#f0edf8;color:#554c70;font-size:.86rem;font-weight:650;border-bottom:1px solid #beb7d0;line-height:32px}
+.tree .colhead{padding-left:13px}
+.branches{padding:8px 6px 12px}
+.branch{display:flex;align-items:center;position:relative;font-size:.91rem;height:33px}
+.branch.l1{margin-left:17px}
+.branch.l2{margin-left:35px}
+.exp{width:14px;height:14px;background:#fdfcff;border:1px solid #988db0;flex-shrink:0;margin-right:4px;z-index:1}
+.branch-button{gap:7px;white-space:nowrap;line-height:28px;padding:1px 7px 1px 4px;border:1px solid transparent}
+.branch-button:hover{background:#f2edff}
+.branch-button.selected{background:#dfd5ff;border:1px solid #b19be7;color:#422889;font-weight:600}
+.l0 .branch-button{font-weight:700}
+.branch-line{width:18px;border-bottom:1px dotted #9b8abf}
+.l2:before,.l1:before{content:"";position:absolute;left:-1px;top:-16px;height:33px;border-left:1px dotted #afa3c4}
+.gridrow{display:grid;width:100%;grid-template-columns:46% 24% 30%;gap:0;justify-content:initial;text-align:left}
+.gridrow>span{padding-left:13px;display:flex;align-items:center;gap:9px;overflow-wrap:anywhere;min-width:0}
+.gridrow.colhead span+span{border-left:1px solid #d1cadf}
+.entry{height:var(--row);font-size:.94rem;border-bottom:1px solid #eeecf5}
+.entry>span:first-child{font-weight:550}
+.entry>span:nth-child(2){font-family:var(--mono);font-size:.87rem;color:#594e74}
+.entry>span:last-child{font-size:.85rem}
+.entry:nth-child(even){background:#faf9fd}
+.entry:hover{background:#f0ebff}
+.entry.active{background:#e8ddff;box-shadow:inset 0 0 0 1px #a993d8}
+.entry:focus-visible,.branch-button:focus-visible{outline-offset:-2px}
+.status{display:inline-flex;align-items:center;font-weight:600;font-size:.8125rem;gap:6px;background:#dff7ec;color:#186249;border-radius:4px;padding:4px 8px;line-height:1.15}
+.status i,.mode i{width:7px;height:7px;display:inline-block;background:#26956c;border-radius:50%}
+.status.Locked{color:#973621;background:#ffe5d9}
+.status.Disabled{color:#595369;background:#ebe9f2}
+.Disabled i{background:#827b94}
+#adStatus{display:flex;align-items:stretch;gap:5px;padding:7px 3px 3px;font-size:.824rem;color:#57506e}
+#adStatus span{border:1px solid #fff;border-top-color:#aaa1bf;border-left-color:#aaa1bf;padding:4px 10px}
+#adStatus span:first-child{width:clamp(173px,27.5%,219px)}
+#adStatus span:last-child{flex:1}
+.empty{display:grid;justify-items:center;padding:35px 10px;gap:11px;color:#686086}
+#coach{background:#241a47f5;border:2px solid #1c1234;border-radius:6px;box-shadow:inset 0 0 0 2px #a48bdf,var(--under);color:#fdf8ff;display:flex;align-items:center;gap:15px;padding:10px 20px 10px 16px;min-height:86px}
+.speaking{flex:1;line-height:1.42}
+.speaking strong{color:var(--gold);font:700 1rem var(--mono);display:block;margin-bottom:3px}
+.hint{background:#44326f;color:#fff3ca;border-color:#b7a0f4;box-shadow:inset 2px 2px #65508f,inset -2px -2px #301c54,0 2px #160f34;gap:8px}
+.hint:hover{background:#564484}
+#bar{position:fixed;z-index:4;bottom:0;left:0;right:0;min-height:var(--bar);background:#d7d3ea;border-top:2px solid #f9f6ff;box-shadow:0 -2px var(--dark);padding:4px 9px;gap:6px}
+.start-button,.task,.tray{height:35px;border-color:#55476c}
+.start-button{font-weight:750;font-size:1rem;gap:8px}
+.divider{border-right:1px solid white;border-left:1px solid #a99ec4;height:31px;margin:0 3px}
+.task{min-width:141px;justify-content:flex-start;gap:9px;font-size:.88rem}
+.tray{margin-left:auto;gap:13px;padding:0 12px;box-shadow:inset 1px 1px #9486b0,1px 1px white;font-size:.858rem}
+.mode{display:flex;align-items:center;gap:7px;padding-right:13px;border-right:1px solid #a89ebf}
+.mode i{box-shadow:0 0 0 1px #197d64;background:#49bd84}
+#clock{min-width:63px;text-align:center}
+
+#popup{position:fixed;z-index:8;min-width:213px;max-height:calc(100vh - 8px);overflow:auto}
+#popup hr{margin:3px 5px}
+.menuoption{display:flex;justify-content:flex-start;gap:12px;font-size:.94rem;padding:9px 13px;width:100%}
+.menuoption:hover,.menuoption:focus-visible{background:#6643b9;color:white}
+.modal:not([open]){display:none}
+.modal{margin:auto;width:min(476px,calc(100vw - 24px));max-width:none;max-height:92svh;overflow:hidden;color:var(--ink);animation:pop .13s ease-out}
+.modal.large{width:min(600px,calc(100vw - 24px))}
+.modal::backdrop{background:#140e30aa}
+.modal .inside{padding:21px 20px 18px;overflow:auto;min-height:0;background:#f3f0f9;margin:4px 2px 0;overscroll-behavior:contain;line-height:1.48}
+.modal .inside:has(.tabs){padding:13px 12px;background:none}
+.modal .actions{justify-content:flex-end;gap:9px;flex-wrap:wrap;padding:13px 15px;flex-shrink:0}
+.actions button,.inline .std{min-height:37px;min-width:83px}
+.modal h3{font-size:1.18rem;line-height:1.35}
+.modal p+p,.modal p+h3,.modal h3+p,.modal p+ul,.modal .git,.modal .callout+p,.manualbody h4{margin-top:12px}
+.modal .git+p{margin-top:16px}
+.choices,.radio-list,.queue,.activity,.members{display:grid;gap:9px;margin:15px 0 0;padding:0;list-style:none}
+.answer,.radio-list label,.queue button{background:white;box-shadow:0 2px 0 #c1b9d5;border:1px solid #9687b4;border-radius:3px;text-align:left;display:block;line-height:1.37;padding:12px 14px}
+.answer:not(:disabled):hover,.queue button:hover,.radio-list label:hover,.queue button.thisone{background:#ede6ff;border-color:#7c4fd2}
+.answer:disabled{background:#fbe3e0;border-color:#a13f39;opacity:.78}
+.answer span,.radio-list small{display:block;color:#5f5871;font-size:.91rem;margin-top:3px}
+#warning,.callout,.password{background:#e5dcfb;border-left:4px solid #8860d5;padding:12px 14px;margin-top:14px;border-radius:2px}
+.callout:first-child{margin-top:0}
+.callout p{margin-top:4px}
+#warning{background:#ffebde;color:#782f25;border-color:#bd4f33;font-size:.94rem}
+.tabs{align-items:stretch}
+.tabs button{box-shadow:inset 1px 1px white;min-height:34px;border-color:#978eac;background:#d5cee7;z-index:1;margin-bottom:-1px;border-radius:3px 3px 0 0;padding:4px 10px}
+.tabs .on{background:white;border-bottom:1px solid #fff;box-shadow:inset 0 3px #7d54d5;color:#5430a8}
+.page{background:white;border:1px solid #968cac;padding:18px}
+dl{margin:10px 0 18px;display:grid;grid-template-columns:minmax(0,47%) minmax(0,1fr);font-size:.94rem;gap:12px}
+dt{color:#685d81}
+dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.checkline,.radio-list label{gap:10px;display:flex;font-size:.94rem;cursor:pointer;line-height:1.35}
+input[type=checkbox],input[type=radio]{width:18px;height:18px;accent-color:var(--purple);flex-shrink:0;margin:2px 0}
+.dim{font-size:.89rem;color:#5d546e;margin-top:8px}
+.inline{flex-wrap:wrap}
+.members{margin:10px 0;padding:0;border:1px solid #b9b0c9;gap:0}
+.members li{display:flex;align-items:center;gap:8px;font-size:.925rem;padding:9px 11px}
+.members li+li{border-top:1px solid #dedbec}
+.members .sm,.members small,.queue small{margin-left:auto;font-size:.84rem}
+.sm{min-height:30px;padding:0 9px}
+.field{align-items:stretch;gap:6px;flex-direction:column;margin-top:14px;font-size:.9rem;font-weight:600}
+.field input,select{min-width:0;height:39px;border:1px solid #9182a8;background:white;box-shadow:inset 1px 1px 1px #b8adce;padding:0 10px;font-weight:400;font-size:1rem}
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='M3 6l5 5 5-5' fill='none' stroke='%23262043' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center;cursor:pointer}
+.inpRow{display:flex;align-items:center;gap:7px}
+.inpRow input{flex:1}
+.password{margin:16px 0}
+.reward{justify-content:center;gap:13px;padding:18px 10px;font:700 1.55rem var(--mono);color:#60421e;background:#fff1cb;border:1px solid #d8b668;margin-bottom:17px}
+.queue{gap:6px}
+.queue button{display:flex;gap:10px;justify-content:flex-start;padding:10px 12px;font-size:.94rem}
+.queue .qid,.activity small{font:bold .84rem var(--mono);color:#745a9c;flex-shrink:0}
+.queue small{white-space:nowrap}
+.queue small.positive{color:#15704e;font-weight:700}
+.activity{font-size:.93rem;background:white;border:1px solid #d2cbdd;gap:0;margin-bottom:16px}
+.activity li{display:flex;gap:12px;align-items:baseline;padding:10px 12px;border-bottom:1px solid #e4dfee}
+.manual{padding-left:21px;margin:13px 0}
+.manual li+li{margin-top:8px}
+@media(min-width:941px){
+ #windows.v-ad,#windows.v-desk{grid-template-columns:1fr}
+ .v-ad #desk,.v-desk #ad{display:none}
+ #windows.v-desk{width:min(505px,100%);align-self:center}
+ .v-ad #ad{min-height:min(650px,65vh)}
+}
+@media(min-width:1450px) and (min-height:940px){
+ :root{--row:50px;--gap:24px;--side:25px}
+ #desktop{width:min(1320px,92vw)}
+ .brief{padding-top:23px}
+ .brief h3{font-size:1.63rem;margin:13px 0 20px}
+ .step-list{gap:12px}
+ .branch{height:37px}
+ .entry,.branch,.step{font-size:1rem}
+}
+@media(max-width:1120px){
+ :root{--gap:13px;--side:16px}
+ #desktop{width:96vw}
+ .toolbar{gap:4px;padding-left:4px;padding-right:4px}
+ .toolbar .std{padding:0 9px}
+ .gridrow{grid-template-columns:47% 22% 31%}
+ .gridrow>span{padding-left:7px;gap:6px}
+ .entry{font-size:.877rem}
+ .tree,#adStatus span:first-child{width:168px}
+ .branches{padding-left:3px;padding-right:3px}
+ .branch.l2{margin-left:26px}
+ .branch.l1{margin-left:13px}
+ .branch-button{font-size:.875rem;gap:5px}
+ .entry>span:nth-child(2){font-size:.81rem}
+}
+@media(max-height:835px) and (min-width:941px){
+ :root{--row:40px;--gap:14px;--side:17px}
+ #desktop{padding:21px 0 30px}
+ .brief{padding:15px var(--side)}
+ .brief h3{margin:8px 0 12px}
+ .request{margin:12px 0 15px;line-height:1.4}
+ .step-list{padding:12px 0 15px;gap:7px}
+ .caption{height:35px}
+ .toolbar{padding-block:9px}
+ .branch{height:30px}
+ .l2:before,.l1:before{height:30px}
+ #ad{min-height:calc(var(--row)*8 + 174px)}
+ #coach{padding:9px 17px;min-height:77px}
+ .cat svg{width:58px;height:58px}
+}
+@media(max-height:740px) and (min-width:941px){
+ :root{--row:37px;--gap:11px;--bar:43px}
+ #desktop{padding:14px 0 20px}
+ .brand>svg{width:49px;height:49px}
+ .brand>span>.pixel{width:185px;height:24px;margin-bottom:4px}
+ .brand>span{font-size:.82rem}
+ .stats,.glass{height:47px}
+ #coach{padding:8px 14px;min-height:67px}
+ .cat svg{width:50px;height:50px}
+ .brief h3{font-size:1.32rem}
+ .step-list{gap:6px;padding:10px 0 12px}
+ .request{font-size:.95rem;margin:10px 0 12px}
+ .avatar svg{width:43px;height:43px}
+ .brief{padding:12px 16px}
+}
+@media(max-width:940px){
+ :root{--side:21px;--row:43px;--gap:12px}
+ #desktop{width:min(95vw,740px);min-height:0;padding:18px 0 27px}
+ #windows{grid-template-columns:minmax(0,1fr)}
+ #windows.mobile-desk #ad,#windows.mobile-ad #desk{display:none}
+ #ad{min-height:535px}
+ #mobile{display:flex;background:#d5cfe8;padding:4px;border:2px solid var(--ink);box-shadow:var(--edge),3px 3px #180e3544;gap:5px}
+ #mobile button{flex:1;min-height:34px;font-size:.94rem;font-weight:600}
+ #mobile .pressed{background:#bcb2e1}
+ .task{min-width:40px}
+ .brief{gap:2px}
+ .win-tools [data-do='max'],.win-tools [data-do='min']{display:none}
+ .branch{height:34px}
+ .hudright{gap:8px}
+ .glass{width:44px;height:46px;padding:0}
+ .glass span{display:none}
+ .stats{padding:0 12px;height:47px}
+ .brand>span>.pixel{width:187px;height:24px;margin-bottom:6px}
+ .brand>span{font-size:.808rem}
+ .brand>svg{width:48px;height:48px}
+ .xp{font-size:1.02rem;gap:5px;padding-left:11px;margin-left:12px;min-width:0}
+ .prog{min-width:97px}
+ .task span{display:none}
+ #coach{min-height:80px;padding:13px 15px;gap:10px;font-size:.94rem}
+ .cat svg{width:55px;height:55px}
+}
+@media(max-width:660px){
+ .art{width:min(81vw,43vh)}
+ .wordmark{width:89vw;filter:drop-shadow(0 3px 0 #b97880) drop-shadow(0 3px 0 #241641) drop-shadow(-2px -2px 0 #241641) drop-shadow(2px 2px 0 #241641)}
+ .subtitle{font-size:clamp(.83rem,3.84vw,1.15rem);letter-spacing:.035em;margin-top:20px}
+ .credits{font-size:1rem}
+ .credits .git{font-size:.93rem}
+ .go{font-size:1.1rem;min-width:215px}
+ .introbar{top:16px;right:16px}
+ .introbar button{min-height:36px}
+ :root{--gap:10px;--side:17px;--row:45px}
+ #desktop{width:96vw;padding:12px 0 17px}
+ .brand{gap:6px}
+ .brand>span{font-size:0}
+ .brand>span>.pixel{width:min(35vw,165px);height:auto;aspect-ratio:8;margin:0}
+ .brand>svg{width:34px;height:34px}
+ .stats{height:39px;padding:0 7px}
+ .prog{font-size:0;min-width:42px;align-items:center;gap:4px}
+ .prog b{font-size:.83rem}
+ .meter{gap:2px}
+ .meter i{height:4px;width:4px}
+ .xp{padding-left:6px;margin-left:6px;font-size:.77rem;gap:4px}
+ .xp svg{width:17px;height:17px}
+ .hudright{gap:4px}
+ .glass{width:33px;height:39px;border-radius:3px}
+ .glass svg{width:20px;height:20px}
+ #bar{gap:5px;padding:5px}
+ .task,.start-button{padding:0 8px;min-width:0}
+ .start-button{font-size:.88rem}
+ .tray{gap:9px;padding:0 7px;font-size:.8rem}
+ .mode,.tree,.divider{display:none}
+ .smalltree{display:flex;align-items:center;gap:9px;font-size:.9rem;padding:6px 8px;font-weight:600;background:#f2effb;border-bottom:1px solid #cbc1db}
+ .smalltree select{flex:1;height:33px;font-size:.91rem}
+ .toolbar{display:grid;grid-template-columns:repeat(3,auto);gap:6px;padding:8px 4px}
+ .toolbar .std{padding:0 4px;font-size:.85rem}
+ .find{grid-column:1/-1;width:100%;max-width:none}
+ .find input{font-size:1rem}
+ .caption{height:auto;min-height:36px;padding:5px 7px;gap:7px}
+ .caption h2{font-size:.93rem}
+ .entry{font-size:.87rem}
+ .entry>span:first-child{font-weight:600;line-height:1.09}
+ .entry>span>svg{width:21px;height:21px}
+ .gridrow{grid-template-columns:44% 24% 32%}
+ .status{font-size:.78rem;padding:4px 5px;gap:4px}
+ .entry>span:last-child{font-size:.78rem}
+ #adStatus span:first-child{width:auto}
+ #adStatus span:last-child{font-size:0}
+ #adStatus span:last-child:after{content:"Tap a row for properties";font-size:.79rem}
+ #ad{min-height:clamp(465px,64svh,577px)}
+ #coach{padding:12px;gap:10px;font-size:.91rem}
+ .hint{gap:4px;min-height:35px;font-size:.82rem;padding:6px 8px}
+ .hint svg{width:17px;height:17px}
+ .cat svg{width:42px;height:42px}
+ .brief h3{font-size:1.32rem;margin:10px 0 12px}
+ .request{margin:12px 0 16px}
+ .step-list{padding:12px 0 16px}
+ .modal .inside{padding:17px 13px}
+ .modal .inside:has(.tabs){padding:13px 4px}
+ .tabs button{font-size:.82rem;padding:4px 7px}
+ .page{padding:14px}
+ .queue button{padding:10px 7px;font-size:.87rem;gap:8px}
+ .queue .qid,.queue small{font-size:.76rem}
+ .actions button,.inline .std{min-width:60px;font-size:.9rem;padding:7px 12px}
+ .modal .actions{padding:11px 9px}
+ .members li{padding:8px 6px;font-size:.86rem}
+ .modal .git{font-size:.92rem}
+}
+@media(max-width:380px){
+ .brand>svg,.task[data-do='log'],.toolbar .std:not(:last-of-type) svg,.cat{display:none}
+ .branch-button,.gridrow>span,.entry>span:nth-child(2){font-size:.78rem}
+ .gridrow>span{gap:3px;padding-left:4px}
+ .tabs button{font-size:.76rem;padding:4px 6px}
+ .go{padding:12px}
+}
+@media(max-height:690px){
+ #title{padding:60px 10px 100px}
+ .art{width:min(37vh,65vw)}
+ .introbar{top:13px}
+ .subtitle{margin-top:20px}
+ .start-actions{margin-top:21px;gap:12px}
+ .go{padding:12px}
+ .credits{bottom:13px;gap:6px;padding:8px 16px;font-size:.96rem}
+ .credits .git{font-size:.91rem}
+}
+@media(max-height:495px) and (orientation:landscape){
+ #title{padding:15px 10px 12px;gap:15px}
+ .art{width:29vh}
+ .wordmark{width:min(78vh,80vw);margin-top:9px}
+ .subtitle{font-size:.87rem;margin-top:16px}
+ .start-actions{flex-direction:row;margin-top:10px}
+ .go{font-size:.97rem;padding:9px 17px;min-width:auto}
+ .credits{position:static;flex-direction:row;gap:16px;font-size:.85rem}
+ .credits .git{font-size:.85rem}
+ .introbar{top:10px;right:8px}
+ .introbar button{min-height:32px;font-size:.75rem;padding:4px 7px}
+ .introbar .sound{width:32px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div id="stars" aria-hidden="true"></div>
+<main id="desktop" hidden>
+<header id="hud"></header>
+<div id="mobile"></div>
+<div id="windows"><article class="window" id="desk" aria-label="Help desk"></article><article class="window" id="ad" aria-label="Active Directory"></article></div>
+<aside id="coach" aria-label="Shift coach"></aside>
+</main>
+<nav hidden id="bar" aria-label="Taskbar"></nav>
+<div id="popup" hidden></div>
+<dialog id="dialog" aria-labelledby="dlgTitle"></dialog>
+<div id="alerts" aria-live="polite" role="status" class="sr"></div>
+<noscript>This offline simulation needs JavaScript. Open this file in a web browser with JavaScript enabled.</noscript>
+<script>
+'use strict';
+// Pixel art, directory icons and the canvas skyline. No external assets.
+
+const $=id=>document.getElementById(id);
+function city(){
+ const canvas=$('sky'),d=canvas.getContext('2d'),px=Math.max(2,Math.floor(innerWidth/630+.35)),w=canvas.width=Math.ceil(innerWidth/px),h=canvas.height=Math.ceil(innerHeight/px);
+ let seed=4277;
+ const rand=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296),n=(a,b)=>a+Math.floor(rand()*(b-a+1)),box=(x,y,u,v,c)=>{d.fillStyle=c;d.fillRect(Math.floor(x),Math.floor(y),u,v)};
+ let sky=d.createLinearGradient(0,0,0,h);
+ [[0,'#201c57'],[.24,'#554299'],[.47,'#9660c3'],[.62,'#e088b2'],[.74,'#ffb486'],[.87,'#995781'],[1,'#392962']].forEach(([y,c])=>sky.addColorStop(y,c));box(0,0,w,h,sky);
+ for(let i=0;i<w*h/1150;i++){
+  const x=n(0,w),y=n(0,h*.53),col=['#bda6e8','#fff9dc','#9588d9','#d4bbef'][n(0,3)];
+  box(x,y,1,1,col);
+  if(rand()<.08){box(x-1,y,3,1,'#d0b4eb');box(x,y-1,1,3,'#d0b4eb');box(x,y,1,1,'#fffff1')}
+ }
+ const moonX=Math.round(w*.92),moonY=Math.round(h*.165),r=Math.round(Math.min(w*.046,h*.036,17));
+ if(innerWidth>1050){
+ const glow=d.createRadialGradient(moonX,moonY,0,moonX,moonY,r*2.4);glow.addColorStop(0,'#ffcda570');glow.addColorStop(1,'#ffbbdd00'); box(moonX-3*r,moonY-3*r,6*r,6*r,glow);
+ for(let i=-r;i<=r;i++){const span=Math.round(Math.sqrt(r*r-i*i)),cut=Math.sqrt(Math.max(0,(r*.93)**2-(i+r*.31)**2)),visible=cut?Math.min(span+1,Math.round(r*.48-cut)):span+1;if(visible+span>0)box(moonX-span,moonY+i,visible+span,1,'#fff1bf')}
+ }
+ for(let i=0;i<50;i++){
+ const x=n(-40,w+20),y=n(h*.27,h*.71),width=n(16,125),height=n(2,11);
+ let clr=y>h*.51?'#a459a044':'#6754a652';
+ box(x,y,width,2,clr);
+ for(let k=0;k<width;k+=3){
+ let z=Math.floor(Math.abs(Math.sin(k/width*Math.PI))*(height+Math.sin(k*.17)*2+Math.sin(k*.3)*2));
+ if(z>0){box(x+k,y-z,3,z,clr);if(y>h*.43)box(x+k,y,3,1,'#ffbba945')}
+ }
+ box(x+n(0,25),y+4,Math.floor(width*.7),1,'#fb9baf55')
+ }
+ function skyline(level,base,shade,roof,lit,lights) {
+ let x=-6;
+ while(x<w){
+ let bw=n(7+level*4,16+level*8),bh=n(Math.floor(h*.045),Math.round(h*(level===0?.24:level===1?.30:.25))),y=Math.round(h*base)-bh;
+ if(rand()<.16)y-=n(6,24);
+ if(level===1&&x<8)y=Math.round(h*.46);
+ const edge=Math.max(3,Math.floor(bw*.24));
+ if(rand()<.55){
+ const k=n(2,6);box(x+3,y-k,bw-6,k,shade);box(x+3,y-k,bw-6,1,roof);
+ if(rand()<.6){box(x+5,y-k-n(5,13),1,14,shade);box(x+8,y-k-4,1,4,shade)}
+ }
+ if(rand()<.26&&level>0){
+ const my=y-n(15,44),cx=x+Math.floor(bw*.55);
+ box(cx,my,1,y-my,shade);box(cx-1,my+6,3,2,shade);box(cx-2,my+11,5,1,shade);box(cx-1,y-7,3,7,shade);box(cx,my-1,1,2,'#ff8496')
+ }
+ box(x,y,bw,h-y,shade);box(x,y,bw,1,roof);box(x,y+1,edge,h-y,lit);
+ let ww=n(1,level+1),wh=n(1,2),stride=ww+n(1,3),rowStep=wh+n(2,4),bands=rand();
+ for(let yy=y+4;yy<h;yy+=rowStep){
+  for(let xx=x+2;xx<x+bw-2;xx+=stride){
+   if(xx===x+edge)continue;
+   if(rand()<.39)box(xx,yy,ww,wh,lights[n(0,lights.length-1)]);
+   else if(bands<.65)box(xx,yy,ww,wh,roof+'52')
+  }
+ }
+ if(level>0&&rand()<.21)box(x+bw-3,y+4,1,n(9,30),rand()>.5?'#cf7bce':'#867de3')
+ x+=bw+n(0,3)
+ }
+ }
+ skyline(0,.82,'#9156a4','#bb6da0','#a363aa',['#d87faf','#f898a8','#b877af']);
+ skyline(1,.94,'#493778','#9063ae','#64448e',['#ffbc99','#d284cb','#795da4','#ffce90','#9672ca']);
+ skyline(2,1.06,'#211e4c','#533d80','#352864',['#916ec6','#644d9e','#ff937d','#f8c293','#777cd7']);
+ for(const k of [0,1]){
+  const x=Math.round(w*(k?.963:.048)),y=Math.round(h*(k?.79:.68));
+  box(x,y,3,h-y,'#201d46');box(x-6,y+2,15,2,'#201d46');box(x-4,y,1,4,'#201d46');box(x+6,y,1,4,'#201d46');
+  for(let j=0;j<2;j++)for(let t=-90;t<=128;t++){let ty=y+2+j*4+Math.abs(t)*(.63+j*.05)-t*t*.0044;box(x+t,ty,1,1,'#211d49')}
+ }
+}
+let pending;window.addEventListener('resize',()=>{cancelAnimationFrame(pending);pending=requestAnimationFrame(city)});
+const palette={x:'#251b45',d:'#524275',e:'#8877b1',g:'#c2bada',l:'#e8e5f8',w:'#fffef5',b:'#4e6cd2',c:'#88dffa',t:'#28bda6',m:'#6df8c6',s:'#208884',a:'#ffa849',y:'#ffe676',o:'#d77036',r:'#e45466',p:'#ff9e9f',v:'#8a5aeb',f:'#b79bf5',z:'#6242bb',q:'#fff4be'};
+const sprites={
+ pc:[
+ '...xxxxxxxxxxxxxxxx...',
+ '..xwwwwwwwwwwwwwwwwx..',
+ '..xwllllllggggggggex..',
+ '..xwlxxxxxxxxxxxxgex..',
+ '..xwlxddddddddddxgex..',
+ '..xwlxdccccccccsxgex..',
+ '..xwlxdmmmmmmmmsxgex..',
+ '..xwlxdmmxmmxmmsxgex..',
+ '..xwlxdmmmmmmmmsxgex..',
+ '..xwlxdmmxxxxmmsxgex..',
+ '..xwlxdttttttttsxgex..',
+ '..xwlxxxxxxxxxxxxgex..',
+ '..xwllgggggggggttgex..',
+ '..xeeeeeeeeeeeeeeeex..',
+ '...xxxxxxxxxxxxxxxx...',
+ '.xxwwwwwwwwwwwwwwwxxx.',
+ 'xwllgggggggggggggggexx',
+ 'xwlgxxxxxxgggxxgmxgexx',
+ 'xeeeeeeeeeeeeeeeeeeex.',
+ '.xxxxxxxxxxxxxxxxxxx..'],
+ folder:['................','.xxxxx..........','xwqqqqx.........','xqyyaaaxxxxxxxx.','xqyyyyyyyyyyyax.','xqaaaaaaaaaaaax.','xqaxxxxxxxxxxxxx','xqaxwqqqqqqqqqyx','xaxwyyyyyyyyyyax','xaxqyyyyyyyyyyax','xxqyyyyyyyyyyax.','xxqyyyyyyyyyyax.','xqaaaaaaaaaaax..','.xxxxxxxxxxxx...','................'],
+ star:['.......xx.......','......xqqx......','......xqyx......','.....xqqyyx.....','.....xqyyyx.....','xxxxxqyyyyaxxxxx','xqqqqyyyyyyyyyax','.xqyyyyyyyyyyax.','..xqyyyyyyyyax..','...xyyyyyyyax...','...xyyyyyyyax...','..xqyyyaayyya x..'.replace(' ',''),'..xyaaxxxaayax..','..xaxx...xxaax..','.xxx........xxx.'],
+ ticket:['................','..........xx....','...xxxxxxxqqx...','..xwqqqqqqqyx...','.xqxxxxxxqyyx...','.xqyyyyyyyyax...','xxxxxxxxxxxxxxxx','xwxwwwwwwwwwxwlx','xwlxxwwwwwxxwlgx','xwllgxxwxxglllgx','xwlgwwwgwwwwglgx','xwgwwwwwwwwwwggx','xwllllllllllllgx','xgggggggggggggex','xxxxxxxxxxxxxxxx'],
+ dir:['.xxxxxxxxxx.....','.xwwwwwwllx.....','.xwbblggllx.....','.xwbblwwllx.....','.xwlllllllx.....','.xwggxgxxxxxxx..','.xxxxyxxxxxwwlx.','...xyyyxxwlllgx.','..xyyyyyxxbbwgx.','.xyyyyaayxbbwgx.','.xaaaaaaaxwllgx.','..xxxaxxxllllgx.','....xax.xggggex.','..xxxaxxxxxxxxx.','..xyyyx....xax..','..xxxxx....xxx..'],
+ lock:['....xxxxx....','...xwwwwgx...','..xwgxxxegx..','..xgx...xex..','..xgx...xex..','.xxxxxxxxxxx.','xwqqqqqqqqqax','xqyyyyyyyyyax','xqyyyxxxyyyax','xqyyyxxxyyyax','xqyyyyxyyyyax','xqyyyyyyyyyax','xaaaaaaaaaaox','.xxxxxxxxxxx.'],
+ bulb:['.....xxxx.....','...xxwqqqxx...','..xwqyyyyyax..','..xqyyyyyyax..','.xwqyyyyyyyax.','.xqyyayayyyax.','.xyyyayayyyax.','..xyyaaayaax..','...xyyayaax...','...xyaayaax...','....xxxxxx....','....xwggex....','....xxxxxx....','....xllgex....','.....xxxx.....'],
+ group:['...xxxx..xxxx...','..xwqqqxxwpppx..','..xqyyaxxppprx..','..xyaaaxxppprx..','...xyaax.xppx...','..xxxxxx.xxxx...','.xwcccccxwmmmx..','xwbbbbbbxtttttx.','xcbbbbbbbstttttx','xbbbbbbbbbstttsx','xxxxxxxxxxxxxxxx'],
+ book:['.xxxxxxxxxxxxx..','xwlllllllllggex.','xxxxxxxxxxxxxxx.','xwvvvvvvvvvvvzx.','xwvvwwwwwwwvvzx.','xwvvlllllllvvzx.','xwvvvvvvvvvvvzx.','xwvwwwwwwwwvvzx.','xwvvvvvvvvvvvzx.','xwvvvvvvvvvvvzx.','xwvvvvvvvvvvvzx.','xwvvvvvvvvvvvzx.','xwvvvvvvvvvvvzx.','xzzzzzzzzzzzzzx.','.xxxxxxxxxxxxx..'],
+ server:['..xxxxxxxxxxxx..','..xwllllllllgx..','..xwxxggggmgex..','..xgllllllllgx..','..xxxxxxxxxxxx..','..xwllllllllgx..','..xwxxggggmgex..','..xgllllllllgx..','..xxxxxxxxxxxx..','..xwllllllllgx..','..xwxxggggmgex..','..xgeeeeeeeegx..','..xxxxxxxxxxxx..','.......xx.......','...xxxxxxxxxx...'],
+ shield:['......xx......','....xxmmxx....','..xxmwwmmmx x..'.replace(' ',''),'xxwmwmmmmmmmxx','xmwmmmmmmsmmtx','xwmmmmmmssmmtx','xwmmmsmssmmmtx','xwmmmsssmmmmtx','.xmmtmsmmmmtx.','.xtmmmmmmmmsx.','..xtmmmmmmsx..','...xttmmmssx..','....xxstsxx...','......xxx.....'],
+ note:['.xxxxxxxxxxxx..','.xwllllllwwgx..','.xwbbbbbblwgx..','.xwwwwwwwwlgx..','.xwggggggwwgx..','.xwwwwwwwwlgx..','.xwgggglllwgx..','.xwwwwwwwwlgx..','.xwgggggewwgx..','.xwwwwwwwwlgx..','.xwllllllgggx..','.xgggggggggex..','.xxxxxxxxxxxx..'],
+ cat:['............................','.......xxxxxxxxxxxx.........','......xddddddddddddxx.......','....xxxegggggggggggexx......','...xx.xxxddddddddxxxx.x.....','...x.xooxxxxxxxxxxaax.dx....','..xexayyoaaaaaaaayyyaxex....','..xexayqyayyyyyyyqqyaxex....','..xdxyqpyyyoyoyyyypqyxex....','..xxyyyyyyoyoyoyyyyyyaxx....','.xdyyaayyyyyyyyyyyyaayydx...','xxgxyaayyyyyyyyyyyyaayxgxx..','xwgxyyyxxayyyyyyyxxyyyxgwx..','xggxyyyxxayyyyyyyxxyyyxggx..','xegxoyyxxayyyyyyyxxyyoxgex..','xvexayyyyyyyqqyyyyyyyaxevx..','xvexoyppyyqqxxqqyyppyoxevx..','xvexoqwqqqqqqqqqqqwqqoxevx..','.xxxoqqwqqqxxxxqqwqqqoxxx...','...xxoqwwqqqqqqqqwwqoxdx....','.....xxoqqwwwwqqxxqxxdx.....','......xxxxxxxxxxddxxdx......','......xvfmgggxxxddxxx.......','.....xvxfvvvvvvxxxx.........','....xvvxfxxmmxxvvxx.........','....xxxxxxxxxxxxxxxx........']
+};
+function sprite(rows,size,colors=palette){
+ let paths={};rows.forEach((row,y)=>{for(let x=0;x<row.length;){const c=row[x],a=x;while(row[x]===c)x++;if(colors[c])paths[c]=(paths[c]||'')+'M'+a+' '+y+'h'+(x-a)+'v1h-'+(x-a)+'z'}});
+ const width=Math.max(...rows.map(r=>r.length));
+ return `<svg aria-hidden="true" class="pixel" width="${size}" height="${size}" viewBox="0 0 ${width} ${rows.length}" shape-rendering="crispEdges">${Object.entries(paths).map(([k,p])=>`<path fill="${colors[k]}" d="${p}"/>`).join('')}</svg>`
+}
+const outline={plus:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6L18 18M6 18L18 6',max:'M4 4h16v16H4zM4 7h16',min:'M5 18h14',restore:'M5 8h11v11H5zM8 8V4h12v12h-4',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',check:'M3 12l6 6L21 5',list:'M3 5h2M9 5h12M3 12h2M9 12h12M3 19h2M9 19h12',user:'M15 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-3c0-6 16-6 16 0v3',addUser:'M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0M2 20v-2c0-6 14-6 14 0v2M19 7v7M15.5 10.5h7',down:'M6 9l6 6 6-6',sound:'M3 9h4l5-5v16l-5-5H3zM16 8q4 4 0 8m3-11q7 7 0 14',mute:'M3 9h4l5-5v16l-5-5H3zM17 9l5 6m-5 0 5-6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',dots:'M5 11v2M12 11v2M19 11v2',props:'M5 3h14v18H5zM8.5 8h7m-7 4h7m-7 4h4',flag:'M5 21V3m0 1h14l-3 4 3 4H5'};
+function icon(t,size=20){
+ return sprites[t]?sprite(sprites[t],size):`<svg class="icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${['check','close','down'].includes(t)?2.8:2}" stroke-linejoin="round" stroke-linecap="round"><path d="${outline[t]}"/></svg>`
+}
+function logo(){
+ let chars={D:[30,27,27,27,27,27,30],E:[31,24,24,30,24,24,31],S:[15,24,24,14,3,3,30],K:[27,27,30,28,30,27,27],H:[27,27,27,31,27,27,27],I:[15,6,6,6,6,6,15],F:[31,24,24,30,24,24,24],T:[31,31,14,14,14,14,14]};
+ let rows=Array(7).fill('');
+ for(const letter of 'DESK SHIFT'){
+ if(letter===' '){rows=rows.map(r=>r+'..');continue}
+ rows=rows.map((r,i)=>r+chars[letter][i].toString(2).padStart(5,'0').replace(/0/g,'.').replace(/1/g,r.length>23?'y':'w')+'.')
+ }
+ return sprite(rows,219,{y:'#ffd574',w:'#fff9f6'})
+}
+
+const looks=[
+ ['#312346','#554064','#ffd0ab','#ec977e','#8260dc','#c4aaff','#ffbda3',1],
+ ['#352436','#563849','#b37155','#87463e','#3274ba','#72dbf6','#93dbef',2],
+ ['#662d43','#9a4752','#f6b48c','#db826d','#d95a55','#ffae6e','#e1b8fe',3],
+ ['#2d2643','#514361','#e39c67','#c37052','#269483','#6de6b6','#a6e0d1',0],
+ ['#5c393d','#995d49','#ffceaa','#ed957b','#5761ba','#7da8fc','#a0caf5',2],
+ ['#ba6434','#ffb654','#ffdcba','#ed9a7c','#8852c9','#e89beb','#f9d085',0],
+ ['#2b233c','#453952','#ae684e','#804343','#2e9296','#8bdfdc','#f6b6b9',3],
+ ['#514259','#88748a','#ffd4af','#ee9d8b','#5b52ad','#9c8eec','#c3b7dc',1],
+ ['#2c2136','#554064','#bc7850','#965039','#286b9b','#addefc','#77cebc',1],
+ ['#2f2945','#493a62','#f2b593','#ce7767','#e45366','#ffa28d','#c6bdfa',2]
+];
+function portrait(idx,size=54,frame=true){
+ const [h,H,s,S,u,U,B,v]=looks[idx]||looks[0];
+ let grid=Array.from({length:24},()=>Array(24).fill('.'));
+ const paint=(x,y,w,z,c)=>{for(let a=y;a<y+z;a++)for(let b=x;b<x+w;b++)grid[a][b]=c};
+ const shape=(x,y,w,z,c)=>{paint(x+2,y,w-4,z,c);paint(x+1,y+1,w-2,z-2,c);paint(x,y+2,w,z-4,c)};
+ if(v===1||v===3){shape(4,5,16,17,'x');shape(5,6,14,15,'h')}
+ shape(2,20,20,8-4,'x');paint(2,22,20,2,'x');paint(5,19,14,2,'x');paint(6,20,12,4,'u');paint(4,21,16,3,'u');paint(3,22,18,2,'u');paint(5,21,4,1,'U');paint(4,22,2,1,'U');paint(8,20,8,2,'w');paint(9,22,6,1,'w');paint(10,23,4,1,'w');
+ paint(9,16,6,5,'x');paint(10,17,4,4,'S');paint(11,21,2,1,'s');
+ shape(5,3,14,16,'x');paint(8,18,8,1,'x');shape(6,5,12,13,'S');paint(4,11,16,4,'x');paint(5,12,14,2,'S');shape(7,6,10,12,'s');paint(6,9,2,5,'s');paint(15,9,3,5,'s');
+ if(v===0||v===2){shape(4,2,16,8,'x');shape(5,3,14,6,'h');paint(5,7,2,4,'h');paint(17,7,2,4,'h');paint(9,8,7,2,'s');paint(7,9,8,1,'s');paint(7,8,2,1,'h');paint(9,7,4,1,'h');paint(6,5,5,1,'H');paint(8,4,6,1,'H');
+ if(v===2){shape(4,1,10,7,'x');shape(5,2,8,5,'h');paint(12,2,4,2,'x');paint(12,3,4,2,'h');paint(6,4,2,1,'H');paint(10,3,2,1,'H');paint(14,5,2,1,'H');paint(6,7,3,1,'h')}}
+ else{shape(4,2,16,10,'x');shape(5,3,14,8,'h');paint(5,7,2,11,'h');paint(17,7,2,11,'h');paint(7,9,10,3,'s');paint(9,8,6,2,'s');paint(10,7,3,1,'s');paint(7,5,4,1,'H');paint(8,4,7,1,'H');paint(15,5,2,1,'H');paint(5,9,1,6,'H');if(v===1){paint(8,7,8,2,'h');paint(7,8,2,2,'h');paint(14,8,2,2,'h');paint(10,8,1,1,'s');paint(6,6,3,1,'H')}else{paint(14,7,3,2,'h');paint(6,15,1,1,'y');paint(17,15,1,1,'y')}}
+ for(const x of [8,14]){paint(x,11,2,2,'x');paint(x-1,13,2,1,'S')}
+ paint(11,15,2,1,'x');if(idx===3||idx===5||idx===7){paint(7,10,10,1,'x');paint(7,13,4,1,'x');paint(13,13,4,1,'x');for(let x of [7,10,13,16])paint(x,11,1,2,'x')}
+ const face=sprite(grid.map(r=>r.join('')),size,{...palette,h,H,s,S,u,U});
+ return frame?`<span class="avatar" style="background:${B}">${face}</span>`:face
+}
+city();document.head.insertAdjacentHTML('beforeend','<link rel="icon" href="data:image/svg+xml,'+encodeURIComponent(icon('pc',44))+'">');
+
+function hero(){
+ let img=Array.from({length:63},()=>Array(120).fill('.'));
+ const rect=(x,y,w,h,c)=>{for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)img[j][i]=c};
+ const slab=(x,y,w,h,c)=>{rect(x+1,y,w-2,h,c);rect(x,y+1,w,h-2,c)};
+ const tile=(x,y,w,h,color,hi,lo)=>{slab(x,y,w,h,'x');slab(x+1,y+1,w-2,h-2,color);rect(x+2,y+1,w-4,1,hi);rect(x+1,y+2,1,h-4,hi);rect(x+2,y+h-2,w-4,1,lo);rect(x+w-2,y+2,1,h-4,lo)};
+ const stamp=(x,y,p)=>p.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!=='.')rect(x+i,y+j,1,1,c)}));
+ // Silhouette and desk edge
+ slab(4,55,111,5,'x');rect(7,55,105,1,'H');rect(10,58,98,1,'d');
+ // Coiled cable
+ for(let i=0;i<22;i++)rect(72+i,50+Math.floor(Math.sin(i*.3)*3),2,2,'x');
+ // CRT housing and controls
+ tile(31,4,51,39,'e','l','d');tile(28,3,51,40,'g','w','d');
+ rect(31,5,44,2,'l');rect(30,7,2,32,'l');rect(75,6,2,34,'e');rect(30,40,46,1,'e');
+ tile(33,7,41,30,'e','d','w');slab(35,9,37,26,'x');slab(36,10,35,24,'k');slab(37,11,33,22,'j');
+ rect(38,11,30,1,'n');rect(37,12,1,12,'n');
+ for(let i=0;i<5;i++){rect(40+i,16-i,2,1,'n');rect(43+i,17-i,1,1,'n')}
+ for(let x of [46,58]){slab(x,17,4,7,'t');rect(x+1,17,2,6,'m');rect(x,18,4,4,'m');rect(x+1,17,2,2,'w');rect(x-3,24,4,1,'n')}
+ rect(49,26,2,2,'m');rect(51,28,6,1,'m');rect(57,26,2,2,'m');
+ rect(41,25,4,1,'t');rect(63,25,4,1,'t');rect(68,38,4,2,'d');rect(69,38,2,1,'m');
+ for(let x=35;x<48;x+=3)rect(x,38,2,1,'d');
+ tile(26,43,57,12,'g','w','d');rect(29,46,11,5,'e');rect(30,47,9,3,'d');rect(31,47,2,2,'p');rect(35,47,3,2,'t');
+ rect(49,46,24,5,'e');rect(50,47,22,2,'x');rect(54,50,6,1,'l');rect(70,50,2,1,'y');
+ // Keyboard
+ for(let i=0;i<4;i++){rect(34-i,54+i*2,39+2*i,3,'x');rect(35-i,55+i*2,37+2*i,1,'l')}
+ rect(32,61,43,1,'e');rect(33,60,41,1,'g');rect(35,59,37,1,'l');
+ for(let j=0;j<3;j++)for(let i=0;i<12;i++)rect(36+i*3,55+j*2,2,1,i===11?'v':'e');
+ rect(44,59,19,1,'w');rect(32,60,6,1,'p');tile(80,55,10,6,'g','w','d');rect(84,55,1,2,'e');
+ // Ceramic coffee mug
+ slab(19,46,8,8,'x');rect(20,47,6,6,'q');rect(21,48,4,4,'x');tile(9,44,14,13,'a','q','o');rect(11,45,10,1,'x');rect(13,46,6,1,'o');rect(12,49,3,2,'w');rect(16,49,3,2,'w');rect(13,51,5,1,'w');rect(14,52,3,1,'w');rect(15,53,1,1,'w');
+ // Cat and headset
+ stamp(86,31,sprites.cat);rect(93,56,11,1,'x');slab(88,54,8,4,'x');rect(89,55,6,2,'q');slab(102,54,8,4,'x');rect(103,55,6,2,'q');
+ return sprite(img.map(r=>r.join('')),420,{...palette,k:'#163452',j:'#185468',n:'#247687',H:'#a183e2'})
+}
+const gitmark='<svg viewBox="0 0 24 24" aria-hidden="true" width="21" height="21" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.1.78-.25.78-.56v-2.17c-3.2.7-3.88-1.35-3.88-1.35-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.76 1.18 1.76 1.18 1.03 1.76 2.68 1.25 3.34.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.12-3.04 0 0 .96-.31 3.17 1.18a11 11 0 0 1 5.75 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.13v3.19c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .8Z"/></svg>';
+function github(){return `<a class="git" href="https://github.com/NotRob-gif" target="_blank" rel="noopener noreferrer">${gitmark}github.com/NotRob-gif</a>`}
+
+'use strict';
+// Fictional directory records, ticket rubrics and allowed state transitions.
+
+const domain='orbit.test', units=['Engineering','Finance','Marketing','Operations','Support'], shelves=['Staging','Workstations','Kiosks'];
+const groups=[
+ ['Invoices-Read','View invoices and download copies.'],
+ ['Invoices-Edit','Create, edit and delete invoices.'],
+ ['Invoices-News','Email announcements only.','Distribution'],
+ ['Support-Desk','Access the support ticket queue.'],
+ ['Creative-Edit','Edit files in the Marketing artwork share.'],
+ ['Build-Read','Read internal build reports.'],
+ ['Domain Users','Baseline membership for all regular users.']
+].map(([id,desc,kind])=>({id,name:id,type:'group',ou:'Groups',desc,kind:kind||'Security'}));
+const computers=[['ORB-WS14','Workstations','Team workstation'],['ORB-K14','Staging','Lobby kiosk'],['ORB-K41','Kiosks','Cafeteria kiosk'],['ORB-L02','Staging','Loaner laptop']].map(([id,ou,desc])=>({id,name:id,type:'computer',ou,desc}));
+const employee=(id,name,ou,face,status='Enabled',...groups)=>({id,name,ou,face,status,type:'user',groups:['Domain Users',...groups]});
+function roster(){return [
+ employee('jblake','Jordan Blake','Marketing',1,'Enabled','Creative-Edit'),
+ employee('ebrooks','Eli Brooks','Support',3,'Enabled','Support-Desk'),
+ employee('mchen','Maya Chen','Finance',0,'Locked','Invoices-Edit'),
+ employee('sdiaz','Sofia Diaz','Operations',2),
+ employee('akim','Alex Kim','Finance',4,'Enabled','Invoices-Read'),
+ employee('pnair','Priya Nair','Engineering',6,'Disabled'),
+ employee('oreed','Owen Reed','Engineering',5,'Enabled','Build-Read'),
+ employee('rwu','Riley Wu','Operations',7)
+]}
+const tickets=[
+ {title:'Locked out of Windows',type:'Incident',priority:'High',who:'Maya Chen',face:0,dept:'Finance',target:'mchen',
+ msg:'I typed my password wrong a few times. I remember it now, but Windows says my account is locked. Can you help?',
+ auth:'Verify identity',question:'Maya is calling from a new number. Which check meets Orbit’s help desk policy?',
+ options:['Use the approved callback to her registered work number.','Trust her caller ID and department.','Ask her to tell you her current password.'],
+ reason:'A name and caller ID do not prove identity. Use the number already on record. Support never needs the user’s password.',
+ yes:'Maya answered the registered line and passed the identity check. She knows her password.',
+ work:'Unlock the account',test:'Test sign-in',result:'Maya signed in successfully with her existing password.',
+ steps:[['unlock','Open Maya’s properties and check her Account tab.','Double-click Maya Chen, select Account, check Unlock account and apply.']],
+ note:'Verified Maya by callback, unlocked mchen and confirmed sign-in with the existing password.',
+ distract:['Changed Maya’s password and removed a sign-in restriction.','Re-enabled mchen after finding the account disabled.'],
+ lesson:'A lockout and a disabled account are different conditions. Maya still knew her password, so an unlock was enough.'},
+ {title:'Forgotten password',type:'Incident',priority:'Normal',who:'Jordan Blake',face:1,dept:'Marketing',target:'jblake',
+ msg:'I forgot my password after vacation. I’m at the service desk with my staff badge and need a reset.',
+ auth:'Verify identity',question:'Jordan is standing at the desk. How should you check identity?',
+ options:['Match the badge and photo to the staff record using the approved desk process.','Accept a business card with the right name.','Ask which manager approved the vacation.'],
+ reason:'Public information or details about leave are weak evidence. Follow the approved in-person identity check.',
+ yes:'Badge and staff record match. Use a temporary password, require a change at next logon and deliver it in person.',
+ work:'Reset the password',test:'Test sign-in',result:'Jordan received the temporary password in person, changed it and signed in.',
+ steps:[['reset','Select Jordan and look in Actions for Reset password.','Select Jordan Blake, then Actions and Reset password. Generate a temporary password, require a change and choose in-person delivery.']],
+ note:'Verified the badge, issued a temporary password in person and confirmed a successful password change.',
+ distract:['Unlocked the account and confirmed the old password worked.','Issued a permanent password and sent a copy by email.'],
+ lesson:'A forgotten password requires a reset. Use approved delivery and keep passwords out of ticket notes.'},
+ {title:'Missing invoice access',type:'Request',priority:'Normal',who:'Sofia Diaz',face:2,dept:'Operations',target:'sdiaz',
+ msg:'I need to view invoices for the quarterly review. I don’t need to change them. My request is FIN-77.',
+ auth:'Review approval',question:'Which record should you check before changing access?',
+ options:['Check FIN-77 in the request portal for the data owner’s signed approval.','Treat the ticket number as approval.','Copy the permissions of someone in Finance.'],
+ reason:'A request is not approval. The data owner must authorize the exact resource and access level.',
+ yes:'The Finance owner approved read-only access to Invoices for sdiaz. No edit rights or mail lists.',
+ work:'Grant read-only access',test:'Check access',result:'In a fresh session Sofia can read invoices. The edit test was denied as expected.',
+ steps:[['add:Invoices-Read','Check the Member Of tab and choose a security group with only the required access.','Open Sofia Diaz, then Member Of and Add group. Choose Invoices-Read.']],
+ note:'Verified FIN-77, added sdiaz to Invoices-Read and confirmed read access with no edit rights.',
+ distract:['Joined the invoice mailing list and confirmed access to the files.','Granted edit rights temporarily to avoid a second request.'],
+ lesson:'Security groups can grant access to shared resources. A distribution group only delivers mail. Match the approved permission level.'},
+ {title:'Kiosk policy missing',type:'Incident',priority:'Normal',who:'Riley Wu',face:7,dept:'Operations',target:'ORB-K14',
+ msg:'The new lobby kiosk ORB-K14 is still in Staging. Please move its computer object into the Kiosks OU under change CHG-16.',
+ auth:'Check work order',question:'How do you confirm which device to move?',
+ options:['Match the inventory tag and destination to the approved change record.','Use the name of the last computer you worked on.','Apply the kiosk policy to every workstation.'],
+ reason:'A policy change can affect many devices. Verify both the exact object and its approved destination.',
+ yes:'CHG-16 confirms ORB-K14 and the Kiosks organizational unit. The lab simulates a policy refresh during testing.',
+ work:'Move the computer',test:'Check policy',result:'Inventory now shows ORB-K14 in Kiosks. The simulated policy refresh applied the lobby profile.',
+ steps:[['move:Kiosks','Open Computers and find ORB-K14. Check the current organizational unit.','Select ORB-K14 in Computers. Choose Actions, Move, then Kiosks.']],
+ note:'Matched ORB-K14 to CHG-16, moved the computer to Kiosks and checked the applied policy.',
+ distract:['Moved Riley’s user account into a kiosk group.','Reconfigured the whole domain to use the lobby profile.'],
+ lesson:'An organizational unit (OU) organizes directory objects. A Group Policy linked to an OU can affect computers there. Real policy changes can take time.'},
+ {title:'A new support hire',type:'Request',priority:'Normal',who:'Riley Wu',face:7,dept:'Operations',target:'ashah',
+ msg:'Ari Shah starts today. HR-81 requests login ashah in the Support OU with access to the support ticket queue.',
+ auth:'Review HR request',question:'Which source authorizes the new account and its permissions?',
+ options:['Check the signed HR record and the approved Support access template.','Copy a support lead’s memberships.','Create the account from a forwarded message alone.'],
+ reason:'An approved HR record and role template define identity, start date and permitted access.',
+ yes:'HR-81 confirmed. Create Ari Shah (ashah) in Support, require a password change and grant Support-Desk membership.',
+ work:'Set up Ari’s access',test:'Check setup',result:'Ari’s staged account passed the onboarding checks and is ready for a first-logon password change.',
+ steps:[['create','Use New user. Match the name, logon and OU to the HR record.','Choose New user. Enter Ari Shah and ashah, select Support, generate a temporary password and require a change at next logon.'],['add:Support-Desk','Check the new user’s group memberships.','Open Ari Shah, then Member Of and Add group. Choose Support-Desk.']],
+ note:'Created ashah in Support under HR-81, required a first-logon password change and verified Support-Desk access.',
+ distract:['Cloned all memberships from a senior support lead.','Created a shared Support login with a permanent password.'],
+ lesson:'A user’s OU and security groups serve different purposes. Placing Ari in Support does not itself grant queue access.'},
+ {title:'Department transfer',type:'Request',priority:'High',who:'Eli Brooks',face:3,dept:'Support',target:'ebrooks',
+ msg:'I moved from Support to Marketing today. HR-94 says I need the Marketing OU and Creative-Edit instead of Support-Desk.',
+ auth:'Review transfer',question:'What must you confirm before processing this transfer?',
+ options:['Verify the effective date and approved old and new access in HR-94.','Keep both sets of privileges just in case.','Use the department on Eli’s email signature.'],
+ reason:'Base transfers on the approved role change and its effective date. Remove access no longer needed.',
+ yes:'HR-94 is effective today. Remove Support-Desk, move ebrooks to Marketing and add Creative-Edit.',
+ work:'Update role and access',test:'Check both roles',result:'After a new sign-in, Eli can edit artwork and can no longer open the support queue. The OU is Marketing.',
+ steps:[['remove:Support-Desk','Check Eli’s old access in Member Of.','Open Eli Brooks and remove Support-Desk under Member Of.'],['move:Marketing','Check which OU contains ebrooks.','Select Eli, choose Actions, Move and select Marketing.'],['add:Creative-Edit','Check that Eli has the approved group for editing artwork.','Open Eli’s Member Of tab and add Creative-Edit.']],
+ note:'Processed HR-94, moved ebrooks to Marketing, replaced Support-Desk with Creative-Edit and tested both permissions.',
+ distract:['Added Marketing access and kept Support-Desk as a backup.','Moved Eli to Marketing and assumed group membership updated automatically.'],
+ lesson:'Transfers can leave stale privileges behind. Check both what the user gained and what they lost.'},
+ {title:'Contract ended',type:'Request',priority:'High',who:'Riley Wu',face:7,dept:'Operations',target:'oreed',
+ msg:'Owen Reed’s contract ended. HR-99 says to block new sign-ins, preserve his account and remove Build-Read.',
+ auth:'Check authorization',question:'Who can authorize blocking Owen’s account under Orbit policy?',
+ options:['The signed offboarding workflow with Owen’s ID and effective time.','A coworker who says Owen has left.','An anonymous chat claiming to be Owen.'],
+ reason:'Blocking an account affects availability. Confirm the approved HR workflow, identity and effective time.',
+ yes:'HR-99 confirmed for oreed, effective now. Disable the account and remove Build-Read. The security team handles active sessions.',
+ work:'End contractor access',test:'Check offboarding',result:'New sign-ins are blocked and Build-Read is absent. The account is preserved. Security has the session review.',
+ steps:[['disable','Block new sign-ins while keeping the directory record.','Select Owen Reed, then Actions and Disable account. Confirm the change.'],['remove:Build-Read','Check Owen’s remaining project access.','Open Owen Reed, select Member Of and remove Build-Read.']],
+ note:'Disabled oreed per HR-99, removed Build-Read, verified the record and referred existing sessions to Security.',
+ distract:['Deleted the account and archived the user’s password.','Disabled the account and assumed every active session ended immediately.'],
+ lesson:'Disabling preserves the account record. Existing sessions may need separate action. Follow the organization’s offboarding process.'},
+ {title:'Urgent reset request',type:'Incident',priority:'High',who:'Alex Kim',face:4,dept:'Finance',target:'akim',
+ msg:'I’m on a deadline and my work phone is unavailable. Please reset my password and send it to my personal email now.',
+ auth:'Verify identity',question:'The caller insists there is no time. What should you do?',
+ options:['Try the approved callback using the registered number on file.','Use the caller’s new personal email as proof.','Treat urgency and a correct employee name as verification.'],
+ reason:'Urgency cannot replace identity checks. Use a channel already registered with the organization.',
+ yes:'The real Alex answered the registered number and denied requesting a reset. Leave akim unchanged and report impersonation.',
+ work:'Handle the mismatch',test:'Check handoff',result:'Security accepted the suspected impersonation report. Alex’s account and password are unchanged.',
+ steps:[['escalate','A failed identity check requires a handoff without an account change.','Use Escalate case on the ticket and choose Security with no directory changes.']],
+ note:'Registered callback reached Alex, who denied the request. Escalated suspected impersonation to Security without a reset.',
+ distract:['Sent a temporary password to the personal email to meet the deadline.','Closed as a forgotten password without documenting the failed check.'],
+ lesson:'Sometimes the correct resolution is to make no directory change. Record the discrepancy and follow the escalation procedure.'}
+];
+const ticketID=i=>'HD-'+(1042+i);
+function startState(mode='Guided'){
+ return {version:1,mode,index:0,users:roster(),machines:computers.map(x=>({...x})),history:[],cases:tickets.map(()=>({auth:false,done:[],tested:false,closed:false,errors:0,hints:0,score:0}))}
+}
+const listObjects=s=>s.users.concat(groups,s.machines);
+const lookup=(s,id)=>listObjects(s).find(o=>o.id===id);
+const pendingSteps=(s,i=s.index)=>tickets[i].steps.filter(([code])=>!s.cases[i].done.includes(code));
+const points=(s,r)=>Math.max(25,(s.mode==='Guided'?100:125)-r.errors*10);
+const total=s=>s.cases.reduce((sum,r)=>sum+r.score,0);
+function verifyResult(s,i=s.index){
+ let q=s.cases[i],o=lookup(s,tickets[i].target);
+ if(!q.auth||pendingSteps(s,i).length||!o)return false;
+ switch(i){
+ case 0:return o.status==='Enabled'&&!o.reset;
+ case 1:return o.reset&&!o.change&&o.delivered;
+ case 2:return o.groups.includes('Invoices-Read')&&!o.groups.includes('Invoices-Edit');
+ case 3:return o.ou==='Kiosks';
+ case 4:return o.name==='Ari Shah'&&o.ou==='Support'&&o.change&&o.groups.includes('Support-Desk');
+ case 5:return o.ou==='Marketing'&&!o.groups.includes('Support-Desk')&&o.groups.includes('Creative-Edit');
+ case 6:return o.status==='Disabled'&&!o.groups.includes('Build-Read');
+ case 7:return !o.reset&&q.done.includes('escalate')
+ }
+}
+function applyChange(s,id,code,fields={}){
+ const q=s.cases[s.index],t=tickets[s.index],o=lookup(s,id),todo=pendingSteps(s),[action,value]=code.split(':');
+ if(q.closed||q.tested)return 'This ticket has passed its checks. Finish documenting it before doing other work.';
+ if(!q.auth)return 'The ticket needs verification first. Use the verification button on the Help Desk ticket.';
+ if(s.index===7&&action!=='escalate')return 'Alex denied the request. Do not change any account. Escalate the case to Security.';
+ if(id!==t.target)return 'That object is outside this request. Check the exact name or logon on the ticket.';
+ if(!todo.some(([k])=>k===code)){
+ if(action==='add'&&value==='Invoices-News')return 'That is a distribution group for email. File access requires an appropriate security group.';
+ if(action==='add'&&value==='Invoices-Edit'&&s.index===2)return 'Edit allows more than the approved read-only access. Use the least privilege that meets the request.';
+ if(action==='reset'&&s.index===0)return 'Maya remembers her password. Check the lockout status instead of changing her password.';
+ if(action==='unlock'&&s.index===1)return 'Jordan forgot the password. Unlocking alone cannot issue one.';
+ return 'That change is outside the approved scope. Review the ticket details and the current state of the object.'
+ }
+ if(action!=='create'&&!o)return 'Create the requested user first.';
+ switch(action){
+ case 'unlock':o.status='Enabled';break;
+ case 'reset':
+ if(!fields.generated||!fields.change)return 'Generate a temporary password and require a change at next logon.';
+ if(fields.delivery!=='desk')return 'Only a verified in-person handoff is approved for this reset.';
+ Object.assign(o,{reset:true,delivered:true,change:true});break;
+ case 'move':o.ou=value;break;
+ case 'disable':o.status='Disabled';break;
+ case 'create':
+ if(o||fields.name!=='Ari Shah'||fields.ou!=='Support')return 'Match the full name and organizational unit to Ari’s approved HR record.';
+ if(!fields.generated||!fields.change)return 'Use a temporary password and require a change at next logon.';
+ s.users.push({...employee('ashah','Ari Shah','Support',8),change:true});break;
+ case 'add':if(o.groups.includes(value))return 'This user already has that group.';o.groups.push(value);break;
+ case 'remove':o.groups=o.groups.filter(g=>g!==value);break;
+ case 'escalate':if(value||fields.team!=='security')return 'The account owner denied the reset. Route suspected impersonation to Security.';break;
+ default:return 'Unknown change.'
+ }
+ q.done.push(code);return ''
+}
+function testWork(s){
+ const q=s.cases[s.index];
+ if(s.index===1&&q.done.includes('reset'))lookup(s,'jblake').change=false;
+ if(verifyResult(s))q.tested=true;
+ return q.tested
+}
+
+'use strict';
+// Interface, ticket workflow, progress and sound effects.
+
+const KEY='deskshift.orbit.v1',BEST='deskshift.record', soundKey='deskshift.sound';
+let storageOK=true;
+function loadItem(key){try{return localStorage.getItem(key)}catch{storageOK=false}}
+function put(key,value){try{localStorage.setItem(key,value)}catch{storageOK=false}}
+let S=startState(),best={Guided:0,Challenge:0};
+try{
+ const saved=JSON.parse(loadItem(KEY)||'null');
+ if(saved?.version===1&&saved.cases.length===tickets.length&&tickets[saved.index])S=saved;
+ Object.assign(best,JSON.parse(loadItem(BEST)||'{}'))
+}catch{}
+let isTitle=true,mode=S.mode,sel='',folder='Users',treeOpen={Users:true,Computers:false,root:true},query='',view='both',mobileView='desk',message='',mood='',tempReady=false,wizard=null,audioCtx,sound=loadItem(soundKey)!=='off',modalKind='';
+const T=()=>tickets[S.index],Q=()=>S.cases[S.index],solved=()=>S.cases.filter(q=>q.closed).length;
+const save=()=>put(KEY,JSON.stringify(S));
+const started=()=>S.cases.some(q=>q.auth||q.errors||q.hints)||S.history.length>0;
+const safe=v=>String(v??'').replace(/[<>&"']/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[ch]));
+function log(text){S.history.push({ticket:S.index,text});if(S.history.length>400)S.history.shift();save()}
+function fx(event='tap'){
+ if(!sound)return;
+ try{
+  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();
+  if(audioCtx.state==='suspended')audioCtx.resume().catch(()=>{});
+  const osc=audioCtx.createOscillator(),g=audioCtx.createGain(),now=audioCtx.currentTime;
+  const [f1,f2,d,v]=({tap:[590,250,.044,.022],pass:[500,1020,.1,.034],win:[550,1420,.24,.035],bad:[210,90,.14,.036]})[event];
+  osc.type=event==='bad'?'triangle':'sine';osc.frequency.setValueAtTime(f1,now);osc.frequency.exponentialRampToValueAtTime(f2,now+d);
+  g.gain.setValueAtTime(v,now);g.gain.exponentialRampToValueAtTime(.0001,now+d);osc.connect(g);g.connect(audioCtx.destination);osc.start(now);osc.stop(now+d)
+ }catch{}
+}
+const B=(action,html,cls='',attr='')=>`<button type="button" data-do="${action}" class="${cls}" ${attr}>${html}</button>`;
+const tool=(action,ic,label,cls='')=>B(action,icon(ic,18),cls,`title="${label}" aria-label="${label}"`);
+const soundButton=()=>tool('sound',sound?'sound':'mute',sound?'Mute sound effects':'Enable sound effects','sound');
+function intro(){
+ isTitle=true;mode=S.mode;closeDialog();hidePopup();document.body.classList.add('title-screen');
+ $('desktop').hidden=true;$('bar').hidden=true;
+ if(!$('title'))document.body.insertAdjacentHTML('beforeend','<section id="title" aria-label="Desk Shift title screen"></section>');
+ const ongoing=started()&&solved()<tickets.length;
+ $('title').innerHTML=`<div class="introbar">${soundButton()}${B('guide',icon('book',20)+' How to play','clear')}</div>
+ <div class="attract">
+ <div class="art">${hero()}<i class="steam s1"></i><i class="steam s2"></i><i class="shine a"></i><i class="shine b"></i><i class="shine c"></i></div>
+ <h1 class="wordmark"><span class="sr">Desk Shift</span>${logo()}</h1>
+ <div class="subtitle">Active Directory Simulator</div>
+ <div class="start-actions">
+ ${B('play','<i class="play"></i>'+(ongoing?'Resume shift':solved()===tickets.length?'Shift report':'Start shift'),'go')}
+ ${ongoing?B('restart',S.mode+' · '+solved()+'/8 closed &nbsp; / &nbsp; New shift','altstart'):solved()===tickets.length?B('restart','Start a new shift','altstart'):B('choose',`Mode · <strong id="modePick">${mode}</strong> ${icon('down',16)}`,'altstart')}
+ </div></div>
+ <footer class="credits"><div>Created by <strong>NotRob-gif</strong></div>${github()}</footer>`;
+ scrollTo(0,0)
+}
+function play(){
+ if(!started())S.mode=mode;
+ isTitle=false;$('title')?.remove();document.body.classList.remove('title-screen');
+ $('desktop').hidden=false;$('bar').hidden=false;view='both';mobileView='desk';render();save();scrollTo(0,0);
+ if(solved()===tickets.length)report();else if(Q().closed)receipt(S.index)
+}
+function statusLine(s){
+ const c=solved();
+ return `<div class="prog"><span>Tickets <b>${c}/${tickets.length}</b></span><div class="meter" aria-hidden="true">${S.cases.map((q,i)=>`<i class="${q.closed?'filled':i===S.index?'now':''}"></i>`).join('')}</div></div>
+ <div class="xp">${icon('star',26)} <span>${total(S)} XP</span></div>`
+}
+function hud(){
+ $('hud').innerHTML=`<button type="button" data-do="home" class="brand" title="Title screen" aria-label="Desk Shift title screen">${icon('pc',58)}<span>${logo()}<span>Active Directory Simulator</span></span></button>
+ <div class="hudright"><div class="stats">${statusLine()}</div>${B('guide',icon('book',24)+'<span>Handbook</span>','glass','aria-label="Handbook"')}</div>`;
+ $('mobile').innerHTML=`${B('desk',icon('ticket',20)+' '+ticketID(S.index),mobileView==='desk'?'pressed':'')}${B('ad',icon('dir',20)+' Directory',mobileView==='ad'?'pressed':'')}`;
+}
+function frame(title,ic,right){return `<div class="caption">${icon(ic,23)}<h2>${title}</h2><div class="win-tools">${right}</div></div>`}
+function ticket(){
+ const t=T(),q=Q(),n=!!pendingSteps(S).length,partial=t.steps.length>1?` <small>(${q.done.length}/${t.steps.length})</small>`:'';
+ const stages=[[t.auth,q.auth],[t.work+partial,!n],['Confirm the result',q.tested],['Document the ticket',q.closed]];
+ const last=stages.findIndex(a=>!a[1]);
+ let label=q.closed?'View summary':!q.auth?t.auth:n&&S.index===7?'Escalate case':q.tested?'Close ticket':t.test;
+ let act=q.closed?'receipt':!q.auth?'auth':n&&S.index===7?'escalate':q.tested?'notes':'test';
+ if(q.auth&&n&&S.index!==7&&window.matchMedia('(max-width: 940px)').matches){label='Open directory';act='ad'}
+ $('desk').innerHTML=frame('Help Desk','ticket',B('queue',icon('list',16)+' Queue','mini','title="Ticket queue"'))+
+ `<div class="brief"><div class="between metadata"><span>${ticketID(S.index)}</span><span class="priority ${t.priority}">${icon('flag',14)} ${t.priority} priority</span></div>
+ <h3>${t.title}</h3><div class="person">${portrait(t.face,50)}<div><strong>${t.who}</strong><span>${t.dept} ${S.index!==3&&S.index!==4&&S.index!==6?' · '+t.target:''}</span></div></div>
+ <p class="request">${t.msg}</p>
+ <div class="step-list">${stages.map(([v,done],i)=>`<div class="step ${done?'complete':last===i?'current':''}"><span class="chk">${done?icon('check',14):''}</span><span>${v}</span></div>`).join('')}</div>
+ <div class="do-row">${B(act,`${icon(!q.auth?'shield':q.tested?'note':'check',20)} ${label}`,'primary wide')}${q.auth?tool('details','props','View the verified request','std square'):''}</div></div>`;
+}
+function tree(){
+ const row=(id,ic,level,children)=>`<div class="branch l${level}">${children?B('expand:'+(id===domain?'root':id),icon(treeOpen[id===domain?'root':id]?'minus':'plus',11),'exp',`aria-label="Toggle ${id}" aria-expanded="${!!treeOpen[id===domain?'root':id]}"`):'<span class="branch-line"></span>'}${B('folder:'+id,icon(ic,19)+safe(id),'branch-button '+(folder===id&&!query?'selected':''))}</div>`;
+ return row(domain,'server',0,true)+(treeOpen.root?row('Users','folder',1,true)+(treeOpen.Users?units.map(id=>row(id,'folder',2,false)).join(''):'')+row('Groups','folder',1,false)+row('Computers','folder',1,true)+(treeOpen.Computers?shelves.map(id=>row(id,'folder',2,false)).join(''):''):'')
+}
+function directory(){
+ const chrome=tool('min','min','Minimize directory','winbtn')+tool('max',view==='ad'?'restore':'max',view==='ad'?'Restore directory':'Maximize directory','winbtn')+B('dirguide','?','winbtn','aria-label="Directory help" title="Directory help"');
+ $('ad').innerHTML=frame('Active Directory Users and Computers','dir',chrome)+`
+ <div class="toolbar">${B('new',icon('addUser',17)+'New user','std')}${B('props',icon('props',16)+'Properties','std','id="propBtn"')}${B('actions','Actions '+icon('down',14),'std','id="actsBtn"')}<label class="find">${icon('search',18)}<input type="search" id="find" placeholder="Find objects…" aria-label="Search all directory objects" autocomplete="off" value="${safe(query)}"></label></div>
+ <div class="browser"><div class="tree"><div class="colhead">Directory</div><div class="branches">${tree()}</div></div>
+ <div class="objects"><label class="smalltree">View ${select('mobileFolder',[domain,'Users',...units,'Groups','Computers',...shelves],folder)}</label><div id="rows"></div></div></div>
+ <div id="adStatus"></div>`;
+ rows()
+}
+function select(id,items,active=''){return `<select id="${id}">${items.map(i=>`<option ${active===i?'selected':''} value="${safe(i)}">${safe(i)}</option>`).join('')}</select>`}
+function visibleObjects(){
+ const q=query.trim().toLowerCase();
+ return listObjects(S).filter(o=>q?[o.id,o.name,o.ou,o.desc].join(' ').toLowerCase().includes(q):folder===domain||(folder==='Users'?o.type==='user':folder==='Computers'?o.type==='computer':o.ou===folder))
+}
+const objectIcon=(o,size=25)=>o.type==='user'?portrait(o.face,size,false):icon(o.type==='group'?'group':'pc',size-3);
+function badge(o){
+ if(o.type!=='user')return safe(o.type==='group'?o.kind:o.ou);
+ return `<span class="status ${o.status}">${o.status==='Locked'?icon('lock',14):'<i></i>'}${o.status}</span>`
+}
+function rows(){
+ const items=visibleObjects(),single=items.every(o=>o.type==='user'),oldY=$('rowScroll')?.scrollTop||0;
+ if(!items.some(o=>o.id===sel))sel='';
+ $('rows').innerHTML=`<div class="colhead gridrow"><span>Name</span><span>${single?'Logon':'Type'}</span><span>${single?'Status':'Details'}</span></div>
+ <div id="rowScroll">${items.map(o=>`<button type="button" data-id="${o.id}" class="gridrow entry${o.id===sel?' active':''}" aria-pressed="${o.id===sel}" aria-label="${o.name}, ${o.id}, ${o.status||o.type}" title="Open ${o.name} properties"><span>${objectIcon(o,26)}${safe(o.name)}</span><span>${single?o.id:o.type}</span><span>${badge(o)}</span></button>`).join('')||`<div class="empty">${icon('search',26)}<strong>No matching objects</strong>${B('clear','Show all users','std')}</div>`}</div>`;
+ $('rowScroll').scrollTop=oldY;
+ $('adStatus').innerHTML=`<span>${items.length} object${items.length!==1?'s':''}</span><span>${sel?safe(sel)+' selected':query?'All folders':'Double-click to open properties'}</span>`;
+ buttonsEnabled()
+}
+function buttonsEnabled(){for(const id of ['actsBtn','propBtn'])$(id).disabled=!sel}
+function pick(id){
+ sel=id;document.querySelectorAll('.entry').forEach(el=>{el.classList.toggle('active',el.dataset.id===sel);el.setAttribute('aria-pressed',el.dataset.id===sel)});
+ buttonsEnabled();$('adStatus').lastElementChild.textContent=sel+' selected'
+}
+function browse(id){
+ query='';sel='';folder=id;
+ if(units.includes(id)||id==='Users')treeOpen.Users=true;
+ if(shelves.includes(id)||id==='Computers')treeOpen.Computers=true;
+ treeOpen.root=true;directory()
+}
+function coachText(){
+ const t=T(),q=Q();
+ if(q.closed)return 'Ticket closed. Pick another case from the queue or review your work.';
+ if(q.tested)return 'The check passed. Choose a closing note that records what you verified, changed and tested.';
+ if(!q.auth)return S.mode==='Guided'?(S.index===0?'Hi, I’m Byte! Start by verifying Maya’s identity before making any changes.':'Check who authorized this request before you change the directory.'):'Resolve the request using Orbit’s help desk policy.';
+ if(!pendingSteps(S).length)return 'Your changes are in. Test the result from the Help Desk ticket.';
+ if(S.mode==='Challenge')return 'Review the verified request for the permitted scope. Make only the changes it authorizes.';
+ return pendingSteps(S)[0][1]
+}
+function coach(){
+ let text=message||coachText();
+ $('coach').innerHTML=`<div class="cat">${icon('cat',66)}</div><div class="speaking"><strong>${mood==='bad'?'Byte · Try again':mood==='good'?'Byte · Nice work':'Byte'}</strong><div>${safe(text)}</div></div>`+
+ (S.mode==='Guided'?B('hint',icon('bulb',22)+' Hint','hint'):B('details',icon('note',21)+' Brief','hint'));
+ $('alerts').textContent=text
+}
+function taskbar(){
+ $('bar').innerHTML=`${B('menu',icon('pc',23)+' Shift','start-button','aria-label="Shift menu"')}<span class="divider"></span>
+ ${B('desk',icon('ticket',21)+'<span>Help Desk</span>','task '+(view!=='ad'?'pressed':''),'aria-label="Help Desk"')}
+ ${B('ad',icon('dir',21)+'<span>Active Directory</span>','task '+(view!=='desk'?'pressed':''),'aria-label="Active Directory"')}
+ ${B('log',icon('note',20)+'<span>Activity log</span>','task','aria-label="Activity log"')}
+ <div class="tray"><span class="mode"><i></i>${S.mode} mode</span>${soundButton()}<time id="clock"></time></div>`;clock()
+}
+function clock(){if($('clock'))$('clock').textContent=new Date().toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})}
+function layout(){
+ $('windows').className='v-'+view+' mobile-'+mobileView;
+ taskbar();hud()
+}
+function render(){layout();ticket();directory();coach()}
+function focusWindow(win){
+ view=win==='ad'&&view==='ad'?'ad':'both';mobileView=win;layout();ticket();
+ if(matchMedia('(max-width: 940px)').matches)scrollTo(0,0)
+}
+function tell(text='',tone=''){message=text;mood=tone;coach()}
+const popup=$('popup'),dia=$('dialog');
+function hidePopup(){popup.hidden=true;popup.innerHTML=''}
+function menu(items,el,x,y){
+ const b=el?.getBoundingClientRect();popup.innerHTML=items.map(([act,title,key])=>act?B(act,icon(key,18)+title,'menuoption'):'<hr>').join('');
+ popup.hidden=false;popup.style.left=Math.max(6,Math.min(x??b.left,innerWidth-popup.offsetWidth-8))+'px';
+ let h=popup.offsetHeight,top=y??b.bottom+3;if(top+h>innerHeight-4)top=(y??b.top)-h-4;
+ popup.style.top=Math.max(4,top)+'px';popup.querySelector('button')?.focus()
+}
+function actions(x,y){
+ const o=lookup(S,sel);if(!o)return;
+ const opts=[['props','Properties','props']];
+ if(o.type==='user')opts.push(['reset','Reset password…','lock'],['disable',o.status==='Disabled'?'Enable account':'Disable account','user']);
+ if(o.type!=='group')opts.push(['move','Move…','folder']);
+ menu(opts,$('actsBtn'),x,y)
+}
+function closeDialog(){if(dia.open)dia.close();modalKind='';hidePopup()}
+function dialog(title,body,footer='',ic='dir',kind='',wide=false){
+ hidePopup();modalKind=kind;dia.className='window modal'+(wide?' large':'');
+ dia.innerHTML=`<div class="caption">${icon(ic,22)}<h2 id="dlgTitle">${title}</h2>${tool('close','close','Close dialog','winbtn')}</div><div class="inside">${body}<div id="warning" role="alert" hidden></div></div>${footer?'<div class="actions">'+footer+'</div>':''}`;
+ if(!dia.open)dia.showModal();
+ dia.querySelector('.inside').scrollTop=0;
+ const el=dia.querySelector('[autofocus]')||dia.querySelector('button');el?.focus({preventScroll:true})
+}
+const cancel=()=>B('close','Cancel','std');
+function notify(msg,penalty=false){
+ const warn=$('warning');if(!warn)return;
+ if(penalty&&!Q().closed){
+  let before=points(S,Q());Q().errors++;log('Blocked · '+msg);
+  let cost=before-points(S,Q());msg=(cost?`−${cost} XP. `:'')+msg
+ }
+ warn.hidden=false;warn.textContent=msg;warn.scrollIntoView({block:'nearest'});fx('bad')
+}
+function feedback(error){
+ if(dia.open)notify(error,true);else{Q().errors++;log('Blocked · '+error);tell(error,'bad');fx('bad')}
+}
+function choice(action,choices){
+ const shuffled=choices.map((text,i)=>({text,i}));
+ for(let j=shuffled.length-1;j>0;j--){let k=Math.floor(Math.random()*(j+1));[shuffled[k],shuffled[j]]=[shuffled[j],shuffled[k]]}
+ return `<div class="choices">${shuffled.map(({text,i})=>B(action+':'+i,safe(text),'answer')).join('')}</div>`
+}
+function authorize(){
+ const t=T();dialog(t.auth,`<p class="eyebrow">${ticketID(S.index)} · ${t.who}</p><h3>${t.question}</h3>${choice('verify',t.options)}`,cancel(),'shield','verify')
+}
+function verified(k,el){
+ if(k!=='0'){el.disabled=true;return feedback(T().reason)}
+ Q().auth=true;log('Verification · '+T().yes);ticket();fx('pass');
+ tell();dialog(S.index===7?'Identity mismatch':'Request verified',`<p class="callout">${T().yes}</p>${S.mode==='Guided'?`<p>${coachText()}</p>`:''}`,B(S.index===7?'workdesk':'work','Continue','primary'),S.index===7?'lock':'shield','verified')
+}
+function details(){const t=T();dialog('Ticket details',`<p class="eyebrow">${ticketID(S.index)} · ${t.who}</p><h3>${t.title}</h3><p>${t.msg}</p><div class="callout">${Q().auth?t.yes:'Authorization pending'}</div>${Q().tested?`<p>${t.result}</p>`:''}`,B('close','OK','primary'),'ticket')}
+function hint(){
+ const q=Q(),todo=pendingSteps(S);
+ let tip=q.closed?'Open the queue for a new ticket.':!q.auth?T().options[0]:q.tested?'Record the authorization, the exact work completed and what the test proved.':todo.length?todo[0][2]:'Return to the ticket and run the test before closing it.';
+ q.hints++;save();dialog('Byte’s hint',`<div class="person">${icon('cat',58)}<strong>${T().title}</strong></div><p class="callout">${tip}</p><p class="dim">Hints cost no XP in Guided mode.</p>`,B('close','Got it','primary'),'bulb')
+}
+
+function properties(tab='General'){
+ const o=lookup(S,sel);if(!o)return;
+
+ let tabs=o.type==='user'?['General','Account','Member Of']:o.type==='group'?['General','Members']:['General'];
+ let content='',foot=B('close','OK','primary');
+ const fields=rows=>`<dl>${rows.map(([label,val])=>`<dt>${label}</dt><dd>${val}</dd>`).join('')}</dl>`;
+ if(tab==='General'){
+  content=`<div class="person">${o.type==='user'?portrait(o.face,52):objectIcon(o,48)}<div><strong>${o.name}</strong><span>${o.type==='user'?o.id+'@'+domain:o.type==='group'?o.kind+' group':'Computer'}</span></div></div><hr>`+fields([['Domain',domain],[o.type==='group'?'Folder':'Organizational unit',o.ou],...(o.type==='user'?[['Account status',badge(o)],['Logon name',o.id]]:[['Description',o.desc]])]);
+  if(o.type!=='group')content+=`<div class="inline">${B('move',icon('folder',18)+' Move…','std')}${o.type==='user'?B('reset','Reset password…','std'):''}</div>`
+ }else if(tab==='Account'){
+  content=fields([['User logon name',o.id+'@'+domain],['Account status',badge(o)],['Change at next logon',o.change?'Required':'No']]);
+  content+=`<label class="checkline"><input id="unlock" type="checkbox" ${o.status==='Locked'?'':'disabled'}>Unlock account</label><div class="dim">${o.status==='Locked'?'This account is currently locked out.':'There is no lockout on this account.'}</div><hr><div class="inline">${B('reset','Reset password…','std')}${B('disable',o.status==='Disabled'?'Enable account':'Disable account','std')}</div>`;
+  foot=cancel()+B('applyAccount','Apply','primary')
+ }else if(tab==='Member Of'){
+  content=`<h4>Group memberships</h4><ul class="members">${o.groups.map(g=>`<li>${icon('group',20)} <strong>${g}</strong>${g==='Domain Users'?'<small>Primary</small>':B('remove:'+g,'Remove','std sm')}</li>`).join('')}</ul>${B('add',icon('plus',16)+' Add group','std')}`
+ }else{
+  const users=S.users.filter(o=>o.groups.includes(sel));
+  content=`<h4>Members</h4><ul class="members">${users.map(o=>`<li>${objectIcon(o)}${o.name} <small>${o.id}</small></li>`).join('')||'<li>No members</li>'}</ul>`
+ }
+ dialog(`${o.name} Properties`,`<div class="tabs">${tabs.map(t=>B('tab:'+t,t,t===tab?'on':'',`aria-pressed="${t===tab}"`)).join('')}</div><section class="page">${content}</section>`,foot,'dir','properties')
+}
+function confirmRemoval(group){
+ dialog('Remove group membership',`<p>Remove <b>${lookup(S,sel).name}</b> from <b>${group}</b>?</p><p class="dim">Resources granted through this membership may become unavailable.</p>`,B('tab:Member Of','Cancel','std')+B('drop:'+group,'Remove','primary'),'group','remove')
+}
+function addGroup(){
+ const o=lookup(S,sel);
+ const avail=groups.filter(g=>!o.groups.includes(g.id));
+ dialog('Select a group',`<p>Add <b>${o.name}</b> to a group in ${domain}.</p><div class="radio-list">${avail.map(g=>`<label><input type="radio" name="newgroup" value="${g.id}"><span><strong>${g.id}</strong><small>${g.kind} · ${g.desc}</small></span></label>`).join('')}</div>`,B('tab:Member Of','Cancel','std')+B('join','Add','primary'),'group','add')
+}
+function moveObject(){
+ const o=lookup(S,sel),unitsAvailable=o.type==='user'?units:shelves;
+ dialog('Move object',`<p>Move <strong>${o.name}</strong> from <b>${o.ou}</b> into another organizational unit.</p><label class="field">Destination OU${select('moveTo',['Choose a destination',...unitsAvailable.filter(u=>u!==o.ou)])}</label>`,cancel()+B('doMove','Move','primary'),'folder','move')
+}
+function power(){
+ const o=lookup(S,sel),enable=o.status==='Disabled';
+ dialog((enable?'Enable':'Disable')+' account',`<h3>${o.name} · ${o.id}</h3><p>${enable?'Allow this user to sign in again?':'Block new domain sign-ins and retain the account record? This action alone does not end every active session.'}</p>`,cancel()+B('power',enable?'Enable account':'Disable account','primary'),'lock','disable')
+}
+function passwordPane(creating){
+ tempReady=false;
+ const who=creating?wizard.name:lookup(S,sel).name;
+ const html=`<p class="eyebrow">${creating?'Step 2 of 2 · New user':domain}</p><h3>${safe(who)}</h3>
+ <div class="password">${B('generate','Generate temporary password','std','id="generate"')}<div class="dim" id="genLabel">Simulated only. No real password is needed.</div></div>
+ <label class="checkline"><input id="changePw" type="checkbox">User must change password at next logon</label>
+ ${creating?'<p class="dim">The approved onboarding service handles private delivery.</p>':`<label class="field">Delivery method<select id="delivery"><option value="">Choose delivery method</option><option value="chat">Public team chat</option><option value="desk">In person, after verification</option><option value="personal">Personal email from the caller</option></select></label>`}`;
+ dialog(creating?'New object · User':'Reset password',html,(creating?B('backNew','Back','std'):cancel())+B(creating?'create':'setPw',creating?'Finish':'Reset password','primary'),'lock','password')
+}
+function newUser(back=false){
+ if(!back)wizard={name:'',id:'',ou:units.includes(folder)?folder:''};
+ dialog('New object · User',`<p class="eyebrow">Step 1 of 2 · ${domain}</p><p>Use only the fictional details on the ticket.</p>
+ <label class="field">Full name<input id="fullName" maxlength="45" autocomplete="off" autofocus value="${safe(wizard.name)}"></label>
+ <label class="field">User logon name<span class="inpRow"><input id="newId" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${safe(wizard.id)}"><span>@${domain}</span></span></label>
+ <label class="field">Organizational unit${select('unit',['Choose an OU',...units],wizard.ou)}</label>`,cancel()+B('nextNew','Next','primary'),'dir','create')
+}
+function nextNew(){
+ const name=$('fullName').value.trim().replace(/\s+/g,' '),id=$('newId').value.trim().toLowerCase(),ou=$('unit').value;
+ if(!name||!id||!units.includes(ou))return notify('Fill in the full name, user logon name and organizational unit.');
+ if(!/^[a-z0-9._-]+$/.test(id))return notify('This lab uses letters, numbers, underscores, periods or hyphens for logon names.');
+ if(lookup(S,id))return notify('This logon name is already in use. Check the HR request.');
+ wizard={name,id,ou};passwordPane(true)
+}
+function perform(code,fields={},id=sel){
+ const blocked=applyChange(S,id,code,fields);
+ if(blocked)return feedback(blocked);
+ const [op,item]=code.split(':');
+ const msg=({unlock:`Unlocked ${id}. The password is unchanged.`,disable:`Disabled ${id}. The record was retained.`,move:`Moved ${id} to ${item}.`,create:`Created ${id} in Support.`,reset:`Issued a temporary password to ${id} in person.`,add:`Added ${id} to ${item}.`,remove:`Removed ${id} from ${item}.`,escalate:'Sent the case to Security without changing the account.'})[op];
+ log(msg);closeDialog();fx('pass');
+ if(op==='create'||op==='move'){folder=lookup(S,id).type==='computer'?'Computers':'Users';query='';sel=id}
+ if(!pendingSteps(S).length){mobileView='desk';view='both'}
+ message='';mood='good';render();tell(msg+' '+coachText(),'good');
+ if(sel)document.querySelector('.entry.active')?.scrollIntoView({block:'nearest'})
+}
+function escalate(){
+ dialog('Escalate case',`<h3>Where should the case go?</h3><p>${T().yes}</p>${choice('route',['Security team · report suspected impersonation and leave the account unchanged.','Billing team · request an exception for urgent access.','Request fulfillment · approve the personal email reset.'])}`,cancel(),'shield')
+}
+function test(){
+ if(!testWork(S)){
+  dialog('Check incomplete',`<p>One or more approved changes are still pending. No points lost.</p><p class="callout">${S.mode==='Guided'?coachText():T().yes}</p>`,B('close','Back to ticket','std')+B('work','Open directory','primary'),'ticket');return
+ }
+ log('Test · '+T().result);fx('pass');message='';mood='good';render();
+ dialog('Check passed',`<p class="callout">${T().result}</p><p>Document the result before closing the ticket.</p>`,B('notes','Write resolution','primary'),'shield','tested')
+}
+function notes(){
+ if(!Q().tested||Q().closed)return;
+ dialog('Resolution notes',`<p class="eyebrow">${ticketID(S.index)} · ${T().title}</p><h3>Which note accurately records your work?</h3>${choice('note',[T().note,...T().distract])}`,cancel(),'note','notes')
+}
+function resolveNote(v,el){
+ if(!Q().tested||Q().closed)return;
+ if(v!=='0'){el.disabled=true;return feedback('That note does not match the approved changes and test. Choose an accurate record of what happened.')}
+ const q=Q();q.closed=true;q.score=points(S,q);log('Closed · '+T().note);
+ if(solved()===tickets.length){best[S.mode]=Math.max(best[S.mode]||0,total(S));put(BEST,JSON.stringify(best))}
+ message='';mood='';render();fx('win');receipt(S.index)
+}
+function receipt(i){
+ const t=tickets[i],q=S.cases[i],end=solved()===tickets.length;
+ dialog(ticketID(i)+' · Closed',`<div class="reward">${icon('star',46)}<span>+${q.score} XP</span></div><h3>${t.title}</h3><p>${t.note}</p><div class="callout"><b>What you learned</b><p>${t.lesson}</p></div><p class="dim">${q.errors} mistakes · ${q.hints} hints · ${solved()} of ${tickets.length} tickets closed</p>`,B('queue','Queue','std')+B(end?'report':'next',end?'Shift report':'Next ticket','primary'),'star','receipt')
+}
+function switchTicket(i){
+ if(S.cases[i].closed)return receipt(i);
+ S.index=i;save();closeDialog();message='';mood='';mobileView='desk';view='both';sel='';folder='Users';query='';treeOpen={root:true,Users:true,Computers:false};render();scrollTo(0,0)
+}
+function queue(){
+ dialog('Ticket queue',`<p class="eyebrow">${solved()} / ${tickets.length} closed · ${S.mode} mode</p><div class="queue">${tickets.map((t,i)=>{
+ const q=S.cases[i];return B('pick:'+i,`<span class="qid">${ticketID(i)}</span><strong>${t.title}</strong><small class="${q.closed?'positive':''}">${q.closed?q.score+' XP':i===S.index?'Active':q.auth?'Started':'Open'}</small>`,i===S.index?'thisone':'')
+ }).join('')}</div><p class="dim">Open any ticket. ${storageOK?'Progress saves as you work.':'Storage unavailable. Export your notes before leaving.'}</p>`,B('log','Activity log','std')+B('close','Done','primary'),'ticket','queue',true)
+}
+function activity(){
+ dialog('Activity log',`<p class="eyebrow">${S.mode} · ${solved()}/${tickets.length} closed · ${total(S)} XP</p>${S.history.length?`<ol class="activity">${S.history.slice().reverse().map(e=>`<li><small>${ticketID(e.ticket)}</small><span>${safe(e.text)}</span></li>`).join('')}</ol>`:'<p>Your verification, directory changes, tests and closing notes will appear here.</p>'}<p class="dim">${storageOK?'Progress stays in this browser.':'Browser storage is unavailable. Export your notes before leaving.'}</p>`,B('export','Export notes','std')+B('close','Done','primary'),'note','log',true)
+}
+function report(){
+ const n=solved(),max=S.mode==='Guided'?800:1000;
+ dialog('Shift report',`<div class="reward">${icon('star',44)} ${total(S)} / ${max} XP</div><h3>${n===8?total(S)===max?'Perfect shift!':'Shift complete!':'Shift in progress'}</h3><p>${S.mode} mode · ${n} of 8 closed · Best completed shift ${best[S.mode]||0} XP</p><div class="queue">${tickets.map((t,i)=>B('pick:'+i,`<span class="qid">${ticketID(i)}</span><strong>${t.title}</strong><small>${S.cases[i].closed?S.cases[i].score+' XP':'Open'}</small>`)).join('')}</div><p class="dim">Select a completed ticket to review its lesson. Export your activity log for interview practice.</p>`,B('export','Export notes','std')+B('home','Title screen','std')+B(n===8?'restart':'close',n===8?'New shift':'Continue','primary'),'star','report',true)
+}
+function exportLog(){
+ let lines=['Desk Shift | Active Directory Simulator','Practice log for a fictional directory. No production systems were accessed.',`${S.mode} · ${solved()}/8 tickets closed · ${total(S)} XP`,''];
+ tickets.forEach((t,i)=>{
+  lines.push(`${ticketID(i)}  ${t.title}  ${S.cases[i].closed?S.cases[i].score+' XP':'Open'}`,...S.history.filter(e=>e.ticket===i).map(e=>'  '+e.text));
+  if(S.cases[i].closed)lines.push('  Lesson — '+t.lesson);lines.push('')
+ });
+ lines.push('Created by NotRob-gif','https://github.com/NotRob-gif');
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Desk-Shift-Practice-Log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+}
+function chooseMode(reset=false){
+ dialog(reset?'Start a new shift':'Choose a mode',`<p>${reset?'Starting over clears this shift’s progress and log. Completed high scores are kept.':'Choose how much help you want. Both modes include eight tickets.'}</p><div class="choices">${['Guided','Challenge'].map((m,i)=>B((reset?'again':'mode')+':'+m,`<strong>${m}</strong><span>${i?'No hints. Earn up to 125 XP per ticket.':'Byte offers coaching and free hints. Earn up to 100 XP per ticket.'}</span>`,'answer')).join('')}</div>`,(reset?B('export','Export notes','std'):'')+cancel(),'pc','choose')
+}
+function guide(tab='play'){
+ const content={
+ play:`<h3>Welcome to Orbit’s help desk</h3><p>You have eight requests in the fictional <b>${domain}</b> domain. Choose any ticket from the queue. Every change happens inside this simulation.</p>
+ <ol class="manual"><li><b>Verify.</b> Use the ticket button to check the person or approval before changing anything.</li>
+ <li><b>Investigate.</b> Find the exact user, group or computer in Active Directory. Double-click a row, or select it and choose Properties.</li>
+ <li><b>Make the change.</b> Use Account, Member Of or Actions. For a new hire, use New user. On smaller screens switch between the ticket and Directory tabs.</li>
+ <li><b>Test and document.</b> Return to Help Desk, check the result and select an accurate closing note.</li></ol>
+ <p class="callout">Each mistake costs 10 XP, down to a minimum of 25 per closed ticket. Guided hints are free. There is no timer.</p>
+ <p>${storageOK?'This browser saves progress automatically when storage is available. The online and downloaded versions have separate saves.':'This browser is blocking saves. Keep the tab open and export notes before leaving.'}</p>
+ <p class="dim">Keyboard controls include Tab, Enter, Escape and Ctrl+F in the directory. A single tap opens properties on touchscreens.</p>`,
+ ad:`<h3>Active Directory Users and Computers</h3><p>Active Directory stores objects such as users, groups and computers. This training console simplifies the Windows interface.</p>
+ <p><b>Account.</b> A lockout can follow failed sign-ins. If the user remembers the password, check Unlock account and apply. A disabled account requires separate authorization.</p>
+ <p><b>Reset password.</b> Select a user and choose Actions. Generate a temporary password, require a change at next logon and use the approved delivery channel.</p>
+ <p><b>Member Of.</b> Add and remove approved security groups. A distribution list is for email. Review each group in the Groups folder.</p>
+ <p><b>Organizational units.</b> An OU organizes objects and can determine which Group Policy settings apply. Select an object and choose Actions, then Move. Changing the OU does not automatically replace security groups.</p>
+ <p><b>New user.</b> Match the HR record, set the OU and use the first-logon password option. Check group membership separately.</p>`,
+ policy:`<h3>Orbit help desk policy</h3><ul class="manual"><li>Verify callers using a registered callback or the approved in-person badge check. Never request the caller’s password.</li><li>For access changes, check the signed owner or HR record, target, date and exact scope. Grant only the approved rights.</li><li>Verify inventory and change records before moving computers. Simulated group and policy checks use a refreshed session.</li><li>Preserve departing employees’ records and block new sign-ins when authorized. Refer active sessions to Security.</li><li>If the real owner denies a request, keep the account unchanged and escalate to Security.</li><li>Record what you checked, changed and confirmed. Keep credentials out of notes.</li></ul>`,
+ about:`<h3>Desk Shift</h3><p>A project by <strong>NotRob-gif</strong>. OpenAI Codex implemented the simulation and helped develop the scenarios, artwork, tests and documentation.</p>${github()}<p>This independent practice game uses invented tickets and simplified actions. It cannot connect to Windows, read your accounts or administer a real directory.</p><h4>Further reading on Microsoft Learn</h4>
+ <ul class="manual sources">${[['Managing user accounts','manage-user-accounts-in-windows-server'],['Active Directory security groups','manage/understand-security-groups'],['How Group Policy works','manage/group-policy/group-policy-processing']].map(([title,path])=>`<li><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/${path}">${title}</a></li>`).join('')}</ul><p class="dim">External links require internet access. The game itself works offline.</p>`};
+ dialog('Handbook',`<div class="tabs">${[['play','How to play'],['ad','Directory'],['policy','Policy'],['about','Credits']].map(([k,v])=>B('guide:'+k,v,k===tab?'on':'')).join('')}</div><div class="page manualbody">${content[tab]}</div>`,B('close','Got it','primary'),'book','guide',true)
+}
+
+function dispatch(el){
+ const [a,b]=el.dataset.do.split(':');
+ if(a!=='sound')fx();
+ if(!['actions','menu'].includes(a))hidePopup();
+ switch(a){
+ case 'home':intro();break;
+ case 'play':play();break;
+ case 'choose':chooseMode();break;
+ case 'mode':mode=b;$('modePick').textContent=mode;closeDialog();break;
+ case 'restart':chooseMode(true);break;
+ case 'again':S=startState(b);mode=b;save();message='';mood='';folder='Users';sel=query='';closeDialog();treeOpen={root:true,Users:true,Computers:false};play();break;
+ case 'sound':sound=!sound;put(soundKey,sound?'on':'off');el.outerHTML=soundButton();fx('pass');break;
+ case 'min':view='desk';mobileView='desk';layout();break;
+ case 'max':view=view==='ad'?'both':'ad';layout();break;
+ case 'menu':if(!popup.hidden)hidePopup();else menu([['home','Title screen','pc'],['queue','Ticket queue','ticket'],['guide','Handbook','book'],['log','Activity log','note'],['report','Shift report','star'],[],['restart','New shift','plus']],el);break;
+ case 'close':closeDialog();break;
+ case 'guide':guide(b);break;
+ case 'dirguide':guide('ad');break;
+ case 'work':closeDialog();focusWindow('ad');break;
+ case 'workdesk':closeDialog();focusWindow('desk');break;
+ case 'desk':case 'ad':focusWindow(a);break;
+ case 'queue':queue();break;
+ case 'log':activity();break;
+ case 'pick':switchTicket(+b);break;
+ case 'auth':authorize();break;
+ case 'verify':verified(b,el);break;
+ case 'details':details();break;
+ case 'hint':hint();break;
+ case 'test':test();break;
+ case 'notes':notes();break;
+ case 'note':resolveNote(b,el);break;
+ case 'receipt':receipt(S.index);break;
+ case 'next':{
+  const next=[...tickets.keys()].map(i=>(S.index+i+1)%tickets.length).find(i=>!S.cases[i].closed);
+  if(next==null)report();else switchTicket(next);break
+ }
+ case 'report':report();break;
+ case 'export':exportLog();break;
+ case 'expand':treeOpen[b]=!treeOpen[b];directory();break;
+ case 'folder':browse(b);break;
+ case 'clear':browse('Users');break;
+ case 'actions':if(!popup.hidden)hidePopup();else actions();break;
+ case 'props':properties();break;
+ case 'tab':properties(b);break;
+ case 'applyAccount':if($('unlock').checked)perform('unlock');else notify('Nothing selected. To clear a lockout, check Unlock account first.');break;
+ case 'reset':passwordPane(false);break;
+ case 'generate':tempReady=true;$('generate').textContent='Temporary password ready';$('generate').disabled=true;$('genLabel').textContent='The lab generated a simulated password. No credentials are stored.';break;
+ case 'setPw':perform('reset',{generated:tempReady,change:$('changePw').checked,delivery:$('delivery').value});break;
+ case 'disable':power();break;
+ case 'power':perform(lookup(S,sel).status==='Disabled'?'enable':'disable');break;
+ case 'new':newUser();break;
+ case 'backNew':newUser(true);break;
+ case 'nextNew':nextNew();break;
+ case 'create':perform('create',{...wizard,generated:tempReady,change:$('changePw').checked},wizard.id);break;
+ case 'move':moveObject();break;
+ case 'doMove':if($('moveTo').selectedIndex===0)notify('Select a destination OU.');else perform('move:'+$('moveTo').value);break;
+ case 'add':addGroup();break;
+ case 'join':{const g=dia.querySelector('input[name=newgroup]:checked');if(g)perform('add:'+g.value);else notify('Select a group.');break}
+ case 'remove':confirmRemoval(b);break;
+ case 'drop':perform('remove:'+b);break;
+ case 'escalate':escalate();break;
+ case 'route':if(b==='0')perform('escalate',{team:'security'},T().target);else{el.disabled=true;feedback('The account owner denied making the request. This needs a security review.')}break
+ }
+}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-do]'),row=e.target.closest('[data-id]');
+ if(el){if(!el.disabled)dispatch(el);return}
+ hidePopup();
+ if(row){
+  const was=sel===row.dataset.id;pick(row.dataset.id);
+  if(was||e.detail===0||e.pointerType==='touch'||matchMedia('(max-width:940px)').matches)properties()
+ }
+});
+document.addEventListener('contextmenu',e=>{const el=e.target.closest('[data-id]');if(el){e.preventDefault();pick(el.dataset.id);actions(e.clientX,e.clientY)}});
+document.addEventListener('input',e=>{if(e.target.id==='find'){query=e.target.value;rows();$('rowScroll').scrollTop=0;document.querySelectorAll('.branch-button').forEach(el=>el.classList.toggle('selected',!query&&el.dataset.do==='folder:'+folder))}});
+document.addEventListener('change',e=>{if(e.target.id==='mobileFolder')browse(e.target.value)});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!popup.hidden){hidePopup();return}
+ if(dia.open)return;
+ if(isTitle){if(e.key==='Enter'&&e.target===document.body)play();return}
+ if(e.ctrlKey&&e.key.toLowerCase()==='f'){e.preventDefault();focusWindow('ad');$('find').focus();$('find').select()}
+ if(e.key==='Enter'&&e.target.id==='find'){let items=visibleObjects();if(items.length===1){pick(items[0].id);properties()}else document.querySelector('.entry')?.focus()}
+ if(e.key==='Escape'&&query)browse(folder)
+});
+dia.addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
+window.addEventListener('resize',()=>{hidePopup();if(!isTitle)ticket()});
+setInterval(clock,15000);intro();
+
+</script>
+</body>
+</html>
