@@ -33,7 +33,9 @@ hr{border:0;border-top:1px solid #b6aecb;border-bottom:1px solid #fff;margin:16p
 .introbar .sound{padding:0;width:41px}
 .attract{display:flex;flex-direction:column;align-items:center;position:relative;width:100%;margin-top:-1.5vh}
 .art{position:relative;aspect-ratio:120/63;width:min(46vh,410px,69vw);filter:drop-shadow(0 6px 0 #26155170);animation:enter .42s steps(7) both}
-.art svg,.wordmark svg,.brand>span>.pixel{width:100%;height:100%}
+.art,.wordmark{position:relative;min-height:0;flex:none}
+.art>svg,.wordmark>svg{position:absolute;inset:0;width:100%;height:100%}
+.brand>span>.pixel{width:100%;height:100%}
 .steam{position:absolute;top:52%;left:11.5%;width:2.4%;height:14%;background:#fff0da;opacity:.72;clip-path:polygon(0 0,50% 0,50% 25%,100% 25%,100% 60%,58% 60%,58% 100%,0 100%,0 50%,50% 50%,50% 36%,0 36%);animation:wisp 2.4s steps(7) infinite}
 .s2{left:15.6%;height:10%;top:57%;animation-delay:-1.15s}
 .shine.a{width:20px;height:20px;left:7%;top:23%}
@@ -408,5 +410,11 @@ select{appearance:none;padding-right:32px;background:white url("data:image/svg+x
  .introbar{top:10px;right:8px}
  .introbar button{min-height:32px;font-size:.75rem;padding:4px 7px}
  .introbar .sound{width:32px}
+}
+@media (max-height:570px) and (min-height:496px) {
+ .art{width:min(29vh,55vw)}
+ .start-actions{gap:10px;margin-top:14px}
+ .wordmark{width:60vh}
+ .credits{bottom:9px;padding:7px 15px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

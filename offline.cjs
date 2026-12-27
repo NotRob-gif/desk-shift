@@ -1,7 +1,7 @@
 // Build the game for offline use with the scripts in the same order as the online page.
 const fs = require('node:fs');
 const path = require('node:path');
-const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8');
+const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8').replace(/\r\n/g, '\n');
 const output = path.join(__dirname, 'Desk-Shift-V1-Offline.html');
 const scripts = ['art.js', 'cases.js', 'app.js'];
 const code = scripts.map(read).join('\n');
