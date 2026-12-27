@@ -53,7 +53,7 @@ const tickets=[
  reason:'A request is not approval. The data owner must authorize the exact resource and access level.',
  yes:'The Finance owner approved read-only access to Invoices for sdiaz. No edit rights or mail lists.',
  work:'Grant read-only access',test:'Check access',result:'In a fresh session Sofia can read invoices. The edit test was denied as expected.',
- steps:[['add:Invoices-Read','Check the Member Of tab and choose a security group with only the required access.','Open Sofia Diaz, then Member Of and Add group. Choose Invoices-Read.']],
+ steps:[['add:Invoices-Read','Check the Member Of tab and choose a security group with only the required access.','Open Sofia Diaz, then Member Of and Add group. Choose Invoices-Read, check the name and confirm both dialogs.']],
  note:'Verified FIN-77, added sdiaz to Invoices-Read and confirmed read access with no edit rights.',
  distract:['Joined the invoice mailing list and confirmed access to the files.','Granted edit rights temporarily to avoid a second request.'],
  lesson:'Security groups can grant access to shared resources. A distribution group only delivers mail. Match the approved permission level.'},
@@ -113,22 +113,87 @@ const tickets=[
  distract:['Sent a temporary password to the personal email to meet the deadline.','Closed as a forgotten password without documenting the failed check.'],
  lesson:'Sometimes the correct resolution is to make no directory change. Record the discrepancy and follow the escalation procedure.'}
 ];
-const ticketID=i=>'HD-'+(1042+i);
+// The sandbox uses the same change and verification rules as the first three shift tickets.
+const lessons=[
+ {title:'Clear a lockout',type:'Incident',priority:'High',who:'Nina Park',face:6,dept:'Support',target:'npark',
+ msg:'I had Caps Lock on. Windows locked me out, but I know my password. Can you get me back in?',
+ auth:'Verify identity',question:'Nina calls from a borrowed phone. How do you confirm who’s calling?',
+ options:['Call the number on Nina’s staff record and follow the identity check.','Have the caller read out the password.','Call the new number the caller provides.'],
+ reason:'A caller can supply their own number. Use contact details the company already verified. Never ask for a password.',
+ yes:'Nina passed the registered callback. The staff record lists npark in Support. She remembers her password.',
+ work:'Unlock the account',test:'Test sign-in',result:'Nina signed in with her existing password. No reset was needed.',
+ steps:[['unlock','Find npark and inspect the Account tab.','Search for npark. Open Nina Park’s Properties, choose Account, check Unlock account and select Apply.']],
+ note:'Verified Nina by callback, unlocked npark and confirmed sign-in with the existing password.',
+ distract:['Reset Nina’s password and emailed a replacement.','Enabled a disabled account and left the result untested.'],
+ lesson:'A lockout can follow repeated failed attempts. An account an administrator disabled is a different issue.',
+ windows:'Open the user’s Properties → Account. Confirm the lockout, select Unlock account, then Apply or OK.',
+ quiz:'Another caller can’t sign in. The account says Disabled. What now?',
+ answers:['Check why it was disabled and who can authorize a change.','Check Unlock account and apply it.','Reset the password immediately.'],
+ explain:'Unlocking clears a lockout. It does not reverse an administrative decision to disable an account.'},
+ {title:'A forgotten password',type:'Incident',priority:'Normal',who:'Theo Bell',face:5,dept:'Operations',target:'tbell',
+ msg:'I’m at the help desk with my badge. I forgot my Windows password. I haven’t been locked out.',
+ auth:'Verify identity',question:'Which check does Orbit approve at the counter?',
+ options:['Match Theo and the badge to the staff photo and record.','Accept the badge without checking the photo.','Ask for a previous password.'],
+ reason:'A badge can be borrowed. Match the person to the staff record using the approved in-person process.',
+ yes:'Photo and badge match tbell. Issue a temporary password in person and require a change at next logon.',
+ work:'Reset the password',test:'Test sign-in',result:'Theo received the temporary password privately, changed it at sign-in and reached the desktop.',
+ steps:[['reset','Find tbell and select Reset password.','Select Theo Bell → Actions → Reset password. Generate a temporary password, require a change at next logon and choose in-person delivery.']],
+ note:'Matched Theo’s badge to his record, reset tbell in person and confirmed the first-logon password change.',
+ distract:['Cleared a lockout and confirmed the previous password worked.','Sent the new password to a personal address and left it permanent.'],
+ lesson:'A reset replaces a forgotten password. It does not prove who is asking. Use your organization’s private delivery process.',
+ windows:'Right-click the user → Reset Password. Enter and confirm an approved temporary password, set the next-logon requirement and click OK. Generate and Delivery are game controls.',
+ quiz:'Theo asks you to paste the temporary password into the ticket. What should you record?',
+ answers:['The verification, reset, delivery method and outcome. Omit the password.','The password, so the next agent can read it.','Only the password and the user’s name.'],
+ explain:'Ticket history may be visible to other people. Document what happened without including credentials.'},
+ {title:'Read the build reports',type:'Request',priority:'Normal',who:'Zoe Cruz',face:4,dept:'Engineering',target:'zcruz',
+ msg:'I need to read build reports for this week’s release. I don’t need to edit them. My request is ENG-23.',
+ auth:'Review approval',question:'What establishes the level of access Zoe should receive?',
+ options:['The resource owner’s approval for zcruz in ENG-23.','A teammate’s list of group memberships.','The fact that Zoe works in Engineering.'],
+ reason:'An OU or job title alone does not authorize a change. Check the resource owner’s decision for this user.',
+ yes:'ENG-23 authorizes zcruz to view build reports only. Editing and email subscriptions are outside the request.',
+ work:'Grant read-only access',test:'Check access',result:'In a fresh session, Zoe can read build reports. An attempt to edit a report was denied.',
+ steps:[['add:Build-Read','Open Member Of and look for the group matching the approval.','Find zcruz → Properties → Member Of → Add group. Choose Build-Read, Check Names, then confirm both dialogs.']],
+ note:'Checked ENG-23, added zcruz to Build-Read, verified reading works and editing is denied.',
+ distract:['Added Zoe to the announcements list and assumed she could read the files.','Granted edit access because a teammate had it.'],
+ lesson:'A security group can grant permissions to a resource. Test that the required action works and that extra access is still denied.',
+ windows:'Open Properties → Member Of → Add. Enter the security group, use Check Names, verify the result, then OK in both dialogs.',
+ quiz:'Check Names resolves a group with edit rights. The approval says read only. What should you do?',
+ answers:['Go back and select the approved read-only security group.','Accept it because Windows found a match.','Add both groups and let the user decide.'],
+ explain:'Check Names finds an object. It cannot tell you whether a change is approved.'}
+];
+function lessonRoster(){return [
+ employee('npatel','Nina Patel','Support',0),
+ employee('npark','Nina Park','Support',6,'Locked','Support-Desk'),
+ employee('jlee','Jules Lee','Marketing',3),
+ employee('tbell','Theo Bell','Operations',5),
+ employee('tbeck','Theo Beck','Finance',1,'Enabled','Invoices-Read'),
+ employee('zcruz','Zoe Cruz','Engineering',4),
+ employee('rkhan','Robin Khan','Engineering',7,'Enabled','Build-Read'),
+ employee('wli','Will Li','Support',2,'Disabled')
+]}
+const isPractice=s=>s.mode==='Training';
+const caseSet=s=>isPractice(s)?lessons:tickets;
+const practiceGroups=groups.concat([
+ {id:'Build-Edit',name:'Build-Edit',type:'group',ou:'Groups',kind:'Security',desc:'Read and edit build reports.'},
+ {id:'Build-News',name:'Build-News',type:'group',ou:'Groups',kind:'Distribution',desc:'Email updates about builds.'}
+]);
+const groupList=s=>isPractice(s)?practiceGroups:groups;
+const ticketID=(i,training=false)=>training?'LAB-0'+(i+1):'HD-'+(1042+i);
 function startState(mode='Guided'){
- return {version:1,mode,index:0,users:roster(),machines:computers.map(x=>({...x})),history:[],cases:tickets.map(()=>({auth:false,done:[],tested:false,closed:false,errors:0,hints:0,score:0}))}
+ return {version:1,mode,index:0,users:mode==='Training'?lessonRoster():roster(),machines:computers.map(x=>({...x})),history:[],cases:caseSet({mode}).map(()=>({auth:false,done:[],tested:false,closed:false,errors:0,hints:0,score:0}))}
 }
-const listObjects=s=>s.users.concat(groups,s.machines);
+const listObjects=s=>s.users.concat(groupList(s),s.machines);
 const lookup=(s,id)=>listObjects(s).find(o=>o.id===id);
-const pendingSteps=(s,i=s.index)=>tickets[i].steps.filter(([code])=>!s.cases[i].done.includes(code));
-const points=(s,r)=>Math.max(25,(s.mode==='Guided'?100:125)-r.errors*10);
+const pendingSteps=(s,i=s.index)=>caseSet(s)[i].steps.filter(([code])=>!s.cases[i].done.includes(code));
+const points=(s,r)=>isPractice(s)?0:Math.max(25,(s.mode==='Guided'?100:125)-r.errors*10);
 const total=s=>s.cases.reduce((sum,r)=>sum+r.score,0);
 function verifyResult(s,i=s.index){
- let q=s.cases[i],o=lookup(s,tickets[i].target);
+ let q=s.cases[i],o=lookup(s,caseSet(s)[i].target);
  if(!q.auth||pendingSteps(s,i).length||!o)return false;
  switch(i){
  case 0:return o.status==='Enabled'&&!o.reset;
  case 1:return o.reset&&!o.change&&o.delivered;
- case 2:return o.groups.includes('Invoices-Read')&&!o.groups.includes('Invoices-Edit');
+ case 2:return o.groups.includes(isPractice(s)?'Build-Read':'Invoices-Read')&&!o.groups.includes(isPractice(s)?'Build-Edit':'Invoices-Edit');
  case 3:return o.ou==='Kiosks';
  case 4:return o.name==='Ari Shah'&&o.ou==='Support'&&o.change&&o.groups.includes('Support-Desk');
  case 5:return o.ou==='Marketing'&&!o.groups.includes('Support-Desk')&&o.groups.includes('Creative-Edit');
@@ -137,16 +202,16 @@ function verifyResult(s,i=s.index){
  }
 }
 function applyChange(s,id,code,fields={}){
- const q=s.cases[s.index],t=tickets[s.index],o=lookup(s,id),todo=pendingSteps(s),[action,value]=code.split(':');
+ const q=s.cases[s.index],t=caseSet(s)[s.index],o=lookup(s,id),todo=pendingSteps(s),[action,value]=code.split(':');
  if(q.closed||q.tested)return 'This ticket has passed its checks. Finish documenting it before doing other work.';
  if(!q.auth)return 'The ticket needs verification first. Use the verification button on the Help Desk ticket.';
  if(s.index===7&&action!=='escalate')return 'Alex denied the request. Do not change any account. Escalate the case to Security.';
  if(id!==t.target)return 'That object is outside this request. Check the exact name or logon on the ticket.';
  if(!todo.some(([k])=>k===code)){
- if(action==='add'&&value==='Invoices-News')return 'That is a distribution group for email. File access requires an appropriate security group.';
- if(action==='add'&&value==='Invoices-Edit'&&s.index===2)return 'Edit allows more than the approved read-only access. Use the least privilege that meets the request.';
- if(action==='reset'&&s.index===0)return 'Maya remembers her password. Check the lockout status instead of changing her password.';
- if(action==='unlock'&&s.index===1)return 'Jordan forgot the password. Unlocking alone cannot issue one.';
+ if(action==='add'&&groupList(s).some(g=>g.id===value&&g.kind==='Distribution'))return 'That is a distribution group for email. File access requires an appropriate security group.';
+ if(action==='add'&&['Invoices-Edit','Build-Edit'].includes(value)&&s.index===2)return 'Edit allows more than the approved read-only access. Use the least privilege that meets the request.';
+ if(action==='reset'&&s.index===0)return 'The caller remembers the password. Check the lockout status instead of changing the password.';
+ if(action==='unlock'&&s.index===1)return 'The caller forgot the password. Unlocking alone cannot issue one.';
  return 'That change is outside the approved scope. Review the ticket details and the current state of the object.'
  }
  if(action!=='create'&&!o)return 'Create the requested user first.';
@@ -171,7 +236,7 @@ function applyChange(s,id,code,fields={}){
 }
 function testWork(s){
  const q=s.cases[s.index];
- if(s.index===1&&q.done.includes('reset'))lookup(s,'jblake').change=false;
+ if(s.index===1&&q.done.includes('reset'))lookup(s,caseSet(s)[s.index].target).change=false;
  if(verifyResult(s))q.tested=true;
  return q.tested
 }

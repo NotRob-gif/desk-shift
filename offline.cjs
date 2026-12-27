@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = name => fs.readFileSync(path.join(__dirname, name), 'utf8').replace(/\r\n/g, '\n');
 const output = path.join(__dirname, 'Desk-Shift-V1-Offline.html');
-const scripts = ['art.js', 'cases.js', 'app.js'];
+const scripts = ['art.js', 'cases.js', 'training.js', 'app.js'];
 const code = scripts.map(read).join('\n');
 new Function(code);
 const offline = read('index.html')

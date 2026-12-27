@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#25204a">
-<meta name="description" content="Work a shift on the help desk. Resolve eight fictional tickets in a simulated Active Directory console.">
+<meta name="description" content="Learn Active Directory from scratch with Byte. Practice three cases, then take eight help desk tickets on your own.">
 <title>Desk Shift · Active Directory Simulator</title>
 <style>
 
@@ -428,6 +428,78 @@ select{appearance:none;padding-right:32px;background:white url("data:image/svg+x
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 
+/* Byte's desk and the simulated Windows tools */
+.otherpaths{display:flex;align-items:center;justify-content:center;gap:9px}
+.otherpaths button{padding:0 12px;border-color:#9581c8;background:#241747e8;min-height:39px}
+.otherpaths button:first-child{color:#fff3cc}
+.mentor,.pathway>div,.runbox,#lessonTip,.tourlist .std{display:flex;align-items:center;gap:13px}
+.mentor{margin-bottom:15px}
+.mentor .eyebrow{margin:0 0 4px}
+.mentor h3{font-size:1.36rem;margin:0!important}
+.pathway,.tourlist,.grouplist,.reference{display:grid;gap:7px;margin:15px 0 4px}
+.pathway>div,.tourlist .std{background:white;border:1px solid #bfb5d8;border-radius:3px;padding:8px 11px;text-align:left;line-height:1.3;justify-content:flex-start}
+.tourlist .std{font-size:.98rem}
+.pathway small,.tourlist small,.grouplist small{display:block;font-size:.87rem;color:#5c5376;font-weight:400;margin-top:2px}
+.tourlist .picked:disabled{background:#c9f4e4;opacity:1;border-color:#32805d}
+#tourReply:not(:empty),#matchGroup:not(:empty){padding:12px;background:#d5f6e9;border:1px solid #85c2ab;color:#194f44;border-radius:3px;font-weight:600;margin:13px 0 0}
+kbd{font:bold .89rem var(--mono);border:1px solid #a297bb;border-bottom-width:2px;background:white;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.runbox{align-items:end;gap:8px;margin:13px 0}
+.runbox .field{flex:1;min-width:0;margin:0}
+.runbox .std{min-height:39px}
+.grouplist{gap:6px}
+.grouplist .answer{padding:7px 11px;font-size:.92rem;line-height:1.29}
+.grouplist .answer small{font-size:.84rem}
+#matchGroup:not(:empty){font-size:.93rem}
+.reference summary{font-weight:650;cursor:pointer;color:#412e86;line-height:1.3;padding:12px 11px}
+.reference details{background:#f3effc;border:1px solid #c7bfe3;border-radius:3px}
+.reference details[open]{padding-bottom:13px}
+.reference p{padding:0 12px;font-size:.94rem}
+.manualbody{overflow-wrap:anywhere}
+.modal.large .tabs{flex-wrap:wrap}
+.training #coach{order:-1;border-color:#271c42;box-shadow:inset 0 0 0 2px #ffc770,var(--under)}
+.training #hud,.training #mobile{order:-2}
+.training .xp{min-width:0}
+.training #coach .speaking{font-size:1rem}
+#lessonTip{background:#312553;color:#fff9f6;border:1px solid #211436;border-radius:4px;padding:10px 12px;line-height:1.38;font-size:.935rem;gap:11px;margin-bottom:15px;box-shadow:inset 0 0 0 1px #ae8af0}
+#lessonTip b{font:700 .94rem var(--mono);color:#ffdf79;display:block;margin-bottom:2px}
+.training .lead{outline:3px solid #f7ae2c!important;outline-offset:1px;box-shadow:0 0 0 5px #703914!important;scroll-margin:12px}
+.training .entry.lead,.training .menuoption.lead,.training .tabs button.lead{outline-offset:-4px;box-shadow:inset 0 0 0 1px #754419!important;background:#fff4ce;color:var(--ink)}
+.training .tabs button.lead{z-index:2}
+.training .lead:focus-visible,.training .find.lead:focus-within{outline-color:#ffd361!important;box-shadow:0 0 0 6px #3a55ab!important}
+.training .find.lead{margin-right:3px}
+.training .checkline:has(.lead){color:#51337f;font-weight:600}
+.training .checkline:has(.lead) input{margin-right:5px}
+@media(max-width:940px){
+ .training #coach{padding:10px 13px}
+ .training #coach .speaking{font-size:.94rem}
+ .training #ad{min-height:455px}
+}
+@media(max-width:660px){
+ .training #coach{padding:10px;gap:8px;min-height:74px}
+ .training #coach .speaking,.training #coach .speaking strong{font-size:.89rem}
+ .training .hint svg{display:none}
+ .training .find.lead{outline-offset:-2px;box-shadow:0 0 0 1px #703914!important}
+ #lessonTip{font-size:.9rem;padding:9px;margin-bottom:12px;gap:8px}
+ .modal.large .tabs button{font-size:.81rem;min-height:35px;padding:4px 7px}
+ .otherpaths{gap:6px}
+ .otherpaths button{font-size:.83rem;padding:0 9px;gap:5px}
+ .runbox .std{padding:0 8px;font-size:.84rem}
+ .runbox input{font-size:.94rem;padding:0 7px}
+}
+@media(max-width:380px){
+ .otherpaths button{padding:0 6px;font-size:.79rem}
+ .otherpaths button svg{display:none}
+ #lessonTip svg{width:30px;height:30px}
+ .training .xp svg{display:none}
+ .training #coach .speaking{font-size:.86rem}
+}
+@media(max-height:495px) and (orientation:landscape){
+ .otherpaths button{padding:0 6px;font-size:.75rem}
+ .otherpaths button svg{display:none}
+ .start-actions{flex-wrap:wrap;justify-content:center}
+}
+.lablink{margin-top:9px}
+
 </style>
 </head>
 <body>
@@ -690,7 +762,7 @@ const tickets=[
  reason:'A request is not approval. The data owner must authorize the exact resource and access level.',
  yes:'The Finance owner approved read-only access to Invoices for sdiaz. No edit rights or mail lists.',
  work:'Grant read-only access',test:'Check access',result:'In a fresh session Sofia can read invoices. The edit test was denied as expected.',
- steps:[['add:Invoices-Read','Check the Member Of tab and choose a security group with only the required access.','Open Sofia Diaz, then Member Of and Add group. Choose Invoices-Read.']],
+ steps:[['add:Invoices-Read','Check the Member Of tab and choose a security group with only the required access.','Open Sofia Diaz, then Member Of and Add group. Choose Invoices-Read, check the name and confirm both dialogs.']],
  note:'Verified FIN-77, added sdiaz to Invoices-Read and confirmed read access with no edit rights.',
  distract:['Joined the invoice mailing list and confirmed access to the files.','Granted edit rights temporarily to avoid a second request.'],
  lesson:'Security groups can grant access to shared resources. A distribution group only delivers mail. Match the approved permission level.'},
@@ -750,22 +822,87 @@ const tickets=[
  distract:['Sent a temporary password to the personal email to meet the deadline.','Closed as a forgotten password without documenting the failed check.'],
  lesson:'Sometimes the correct resolution is to make no directory change. Record the discrepancy and follow the escalation procedure.'}
 ];
-const ticketID=i=>'HD-'+(1042+i);
+// The sandbox uses the same change and verification rules as the first three shift tickets.
+const lessons=[
+ {title:'Clear a lockout',type:'Incident',priority:'High',who:'Nina Park',face:6,dept:'Support',target:'npark',
+ msg:'I had Caps Lock on. Windows locked me out, but I know my password. Can you get me back in?',
+ auth:'Verify identity',question:'Nina calls from a borrowed phone. How do you confirm who’s calling?',
+ options:['Call the number on Nina’s staff record and follow the identity check.','Have the caller read out the password.','Call the new number the caller provides.'],
+ reason:'A caller can supply their own number. Use contact details the company already verified. Never ask for a password.',
+ yes:'Nina passed the registered callback. The staff record lists npark in Support. She remembers her password.',
+ work:'Unlock the account',test:'Test sign-in',result:'Nina signed in with her existing password. No reset was needed.',
+ steps:[['unlock','Find npark and inspect the Account tab.','Search for npark. Open Nina Park’s Properties, choose Account, check Unlock account and select Apply.']],
+ note:'Verified Nina by callback, unlocked npark and confirmed sign-in with the existing password.',
+ distract:['Reset Nina’s password and emailed a replacement.','Enabled a disabled account and left the result untested.'],
+ lesson:'A lockout can follow repeated failed attempts. An account an administrator disabled is a different issue.',
+ windows:'Open the user’s Properties → Account. Confirm the lockout, select Unlock account, then Apply or OK.',
+ quiz:'Another caller can’t sign in. The account says Disabled. What now?',
+ answers:['Check why it was disabled and who can authorize a change.','Check Unlock account and apply it.','Reset the password immediately.'],
+ explain:'Unlocking clears a lockout. It does not reverse an administrative decision to disable an account.'},
+ {title:'A forgotten password',type:'Incident',priority:'Normal',who:'Theo Bell',face:5,dept:'Operations',target:'tbell',
+ msg:'I’m at the help desk with my badge. I forgot my Windows password. I haven’t been locked out.',
+ auth:'Verify identity',question:'Which check does Orbit approve at the counter?',
+ options:['Match Theo and the badge to the staff photo and record.','Accept the badge without checking the photo.','Ask for a previous password.'],
+ reason:'A badge can be borrowed. Match the person to the staff record using the approved in-person process.',
+ yes:'Photo and badge match tbell. Issue a temporary password in person and require a change at next logon.',
+ work:'Reset the password',test:'Test sign-in',result:'Theo received the temporary password privately, changed it at sign-in and reached the desktop.',
+ steps:[['reset','Find tbell and select Reset password.','Select Theo Bell → Actions → Reset password. Generate a temporary password, require a change at next logon and choose in-person delivery.']],
+ note:'Matched Theo’s badge to his record, reset tbell in person and confirmed the first-logon password change.',
+ distract:['Cleared a lockout and confirmed the previous password worked.','Sent the new password to a personal address and left it permanent.'],
+ lesson:'A reset replaces a forgotten password. It does not prove who is asking. Use your organization’s private delivery process.',
+ windows:'Right-click the user → Reset Password. Enter and confirm an approved temporary password, set the next-logon requirement and click OK. Generate and Delivery are game controls.',
+ quiz:'Theo asks you to paste the temporary password into the ticket. What should you record?',
+ answers:['The verification, reset, delivery method and outcome. Omit the password.','The password, so the next agent can read it.','Only the password and the user’s name.'],
+ explain:'Ticket history may be visible to other people. Document what happened without including credentials.'},
+ {title:'Read the build reports',type:'Request',priority:'Normal',who:'Zoe Cruz',face:4,dept:'Engineering',target:'zcruz',
+ msg:'I need to read build reports for this week’s release. I don’t need to edit them. My request is ENG-23.',
+ auth:'Review approval',question:'What establishes the level of access Zoe should receive?',
+ options:['The resource owner’s approval for zcruz in ENG-23.','A teammate’s list of group memberships.','The fact that Zoe works in Engineering.'],
+ reason:'An OU or job title alone does not authorize a change. Check the resource owner’s decision for this user.',
+ yes:'ENG-23 authorizes zcruz to view build reports only. Editing and email subscriptions are outside the request.',
+ work:'Grant read-only access',test:'Check access',result:'In a fresh session, Zoe can read build reports. An attempt to edit a report was denied.',
+ steps:[['add:Build-Read','Open Member Of and look for the group matching the approval.','Find zcruz → Properties → Member Of → Add group. Choose Build-Read, Check Names, then confirm both dialogs.']],
+ note:'Checked ENG-23, added zcruz to Build-Read, verified reading works and editing is denied.',
+ distract:['Added Zoe to the announcements list and assumed she could read the files.','Granted edit access because a teammate had it.'],
+ lesson:'A security group can grant permissions to a resource. Test that the required action works and that extra access is still denied.',
+ windows:'Open Properties → Member Of → Add. Enter the security group, use Check Names, verify the result, then OK in both dialogs.',
+ quiz:'Check Names resolves a group with edit rights. The approval says read only. What should you do?',
+ answers:['Go back and select the approved read-only security group.','Accept it because Windows found a match.','Add both groups and let the user decide.'],
+ explain:'Check Names finds an object. It cannot tell you whether a change is approved.'}
+];
+function lessonRoster(){return [
+ employee('npatel','Nina Patel','Support',0),
+ employee('npark','Nina Park','Support',6,'Locked','Support-Desk'),
+ employee('jlee','Jules Lee','Marketing',3),
+ employee('tbell','Theo Bell','Operations',5),
+ employee('tbeck','Theo Beck','Finance',1,'Enabled','Invoices-Read'),
+ employee('zcruz','Zoe Cruz','Engineering',4),
+ employee('rkhan','Robin Khan','Engineering',7,'Enabled','Build-Read'),
+ employee('wli','Will Li','Support',2,'Disabled')
+]}
+const isPractice=s=>s.mode==='Training';
+const caseSet=s=>isPractice(s)?lessons:tickets;
+const practiceGroups=groups.concat([
+ {id:'Build-Edit',name:'Build-Edit',type:'group',ou:'Groups',kind:'Security',desc:'Read and edit build reports.'},
+ {id:'Build-News',name:'Build-News',type:'group',ou:'Groups',kind:'Distribution',desc:'Email updates about builds.'}
+]);
+const groupList=s=>isPractice(s)?practiceGroups:groups;
+const ticketID=(i,training=false)=>training?'LAB-0'+(i+1):'HD-'+(1042+i);
 function startState(mode='Guided'){
- return {version:1,mode,index:0,users:roster(),machines:computers.map(x=>({...x})),history:[],cases:tickets.map(()=>({auth:false,done:[],tested:false,closed:false,errors:0,hints:0,score:0}))}
+ return {version:1,mode,index:0,users:mode==='Training'?lessonRoster():roster(),machines:computers.map(x=>({...x})),history:[],cases:caseSet({mode}).map(()=>({auth:false,done:[],tested:false,closed:false,errors:0,hints:0,score:0}))}
 }
-const listObjects=s=>s.users.concat(groups,s.machines);
+const listObjects=s=>s.users.concat(groupList(s),s.machines);
 const lookup=(s,id)=>listObjects(s).find(o=>o.id===id);
-const pendingSteps=(s,i=s.index)=>tickets[i].steps.filter(([code])=>!s.cases[i].done.includes(code));
-const points=(s,r)=>Math.max(25,(s.mode==='Guided'?100:125)-r.errors*10);
+const pendingSteps=(s,i=s.index)=>caseSet(s)[i].steps.filter(([code])=>!s.cases[i].done.includes(code));
+const points=(s,r)=>isPractice(s)?0:Math.max(25,(s.mode==='Guided'?100:125)-r.errors*10);
 const total=s=>s.cases.reduce((sum,r)=>sum+r.score,0);
 function verifyResult(s,i=s.index){
- let q=s.cases[i],o=lookup(s,tickets[i].target);
+ let q=s.cases[i],o=lookup(s,caseSet(s)[i].target);
  if(!q.auth||pendingSteps(s,i).length||!o)return false;
  switch(i){
  case 0:return o.status==='Enabled'&&!o.reset;
  case 1:return o.reset&&!o.change&&o.delivered;
- case 2:return o.groups.includes('Invoices-Read')&&!o.groups.includes('Invoices-Edit');
+ case 2:return o.groups.includes(isPractice(s)?'Build-Read':'Invoices-Read')&&!o.groups.includes(isPractice(s)?'Build-Edit':'Invoices-Edit');
  case 3:return o.ou==='Kiosks';
  case 4:return o.name==='Ari Shah'&&o.ou==='Support'&&o.change&&o.groups.includes('Support-Desk');
  case 5:return o.ou==='Marketing'&&!o.groups.includes('Support-Desk')&&o.groups.includes('Creative-Edit');
@@ -774,16 +911,16 @@ function verifyResult(s,i=s.index){
  }
 }
 function applyChange(s,id,code,fields={}){
- const q=s.cases[s.index],t=tickets[s.index],o=lookup(s,id),todo=pendingSteps(s),[action,value]=code.split(':');
+ const q=s.cases[s.index],t=caseSet(s)[s.index],o=lookup(s,id),todo=pendingSteps(s),[action,value]=code.split(':');
  if(q.closed||q.tested)return 'This ticket has passed its checks. Finish documenting it before doing other work.';
  if(!q.auth)return 'The ticket needs verification first. Use the verification button on the Help Desk ticket.';
  if(s.index===7&&action!=='escalate')return 'Alex denied the request. Do not change any account. Escalate the case to Security.';
  if(id!==t.target)return 'That object is outside this request. Check the exact name or logon on the ticket.';
  if(!todo.some(([k])=>k===code)){
- if(action==='add'&&value==='Invoices-News')return 'That is a distribution group for email. File access requires an appropriate security group.';
- if(action==='add'&&value==='Invoices-Edit'&&s.index===2)return 'Edit allows more than the approved read-only access. Use the least privilege that meets the request.';
- if(action==='reset'&&s.index===0)return 'Maya remembers her password. Check the lockout status instead of changing her password.';
- if(action==='unlock'&&s.index===1)return 'Jordan forgot the password. Unlocking alone cannot issue one.';
+ if(action==='add'&&groupList(s).some(g=>g.id===value&&g.kind==='Distribution'))return 'That is a distribution group for email. File access requires an appropriate security group.';
+ if(action==='add'&&['Invoices-Edit','Build-Edit'].includes(value)&&s.index===2)return 'Edit allows more than the approved read-only access. Use the least privilege that meets the request.';
+ if(action==='reset'&&s.index===0)return 'The caller remembers the password. Check the lockout status instead of changing the password.';
+ if(action==='unlock'&&s.index===1)return 'The caller forgot the password. Unlocking alone cannot issue one.';
  return 'That change is outside the approved scope. Review the ticket details and the current state of the object.'
  }
  if(action!=='create'&&!o)return 'Create the requested user first.';
@@ -808,9 +945,248 @@ function applyChange(s,id,code,fields={}){
 }
 function testWork(s){
  const q=s.cases[s.index];
- if(s.index===1&&q.done.includes('reset'))lookup(s,'jblake').change=false;
+ if(s.index===1&&q.done.includes('reset'))lookup(s,caseSet(s)[s.index].target).change=false;
  if(verifyResult(s))q.tested=true;
  return q.tested
+}
+
+'use strict';
+// Byte's training desk. Practice never writes to the scored shift or record.
+const trainingKey='deskshift.orbit.training.v1';
+let heldShift=null, practiceSave=null;
+const inTraining=()=>isPractice(S);
+const casesNow=()=>caseSet(S);
+const numberFor=i=>ticketID(i,inTraining());
+function readTraining(){
+ try{
+  const data=JSON.parse(loadItem(trainingKey)||'null');
+  if(data?.version===1&&isPractice(data)&&lessons[data.index]&&data.cases.length===lessons.length&&data.users&&data.history)practiceSave=data
+ }catch{}
+}
+const passed=s=>s?.cases.every(q=>q.recalled);
+function clearWorkspace(){
+ closeDialog();sel=query=message=mood='';treeOpen={root:true,Users:true,Computers:false};folder='Users';view='both';mobileView='desk';tempReady=false
+}
+function enterTraining(fresh=false){
+ if(inTraining())return courseMap();
+ if(!fresh&&passed(practiceSave))return welcome(true);
+ heldShift=S;
+ S=practiceSave=(!fresh&&practiceSave)||startState('Training');
+ clearWorkspace();document.body.classList.add('training');
+ play();
+ if(!S.oriented)orientation(S.tour||0)
+}
+function leaveTraining(){
+ if(!inTraining())return;
+ save();S=heldShift;heldShift=null;mode=S.mode;clearWorkspace();document.body.classList.remove('training')
+}
+function welcome(replay=false){
+ dialog('Your first day',`<div class="mentor">${icon('cat',74)}<div><p class="eyebrow">Orbit IT · Trainer</p><h3>Hi, I’m Byte.</h3></div></div>
+ <p><b>Active Directory (AD)</b> is a company’s directory of people, computers and groups. When someone signs in, the company can use AD to check their account and decide what they can access.</p>
+ <p>You’re on the help desk. I’ll show you the tools, then we’ll work three practice tickets together. I’ll point out less each time.</p>
+ <div class="pathway">${lessons.map((t,i)=>`<div>${portrait(t.face,33)}<span><b>${i+1}. ${t.title}</b><small>${['Follow the highlights','Try a reset with my help','Decide how much access to grant'][i]}</small></span></div>`).join('')}</div>
+ <p class="dim">${replay?'Replaying replaces the completed practice log. ':''}Your regular shift is saved separately. Practice is unscored.</p>`,
+ B('close','Back','std')+B('begin',replay?'Replay training':'Meet the tools','primary'),'cat','welcome')
+}
+function trainingEntry(){
+ if(practiceSave&&!passed(practiceSave))enterTraining();
+ else welcome(!!practiceSave)
+}
+const tourSteps=[
+ ['User','Nina Park can’t sign in. Which record represents her account?','user','A user represents a person’s account. The logon name identifies which account to check.'],
+ ['Computer','You need to check the lobby kiosk itself. Which record is the device?','computer','Look for a computer object. Its name should match the device ID on the ticket.'],
+ ['Group','A manager approved access to build reports. Which record can give several people the same access?','group','A security group collects members so an administrator can grant them access together.'],
+ ['Organizational unit','New hires belong in the Support department’s folder. Which record is the right place to put a new account?','ou','An organizational unit (OU) is like a folder for records. It can affect policies. A group can grant file access.']
+];
+const tourObjects=[
+ ['user','Nina Park','User · npark','A user account represents a person who can sign in.'],
+ ['ou','Support','Organizational unit (OU)','An OU organizes records and can affect which policies apply.'],
+ ['computer','ORB-K14','Computer · Lobby kiosk','This is the company’s record for a device.'],
+ ['group','Build-Read','Security group','This group gives its members access to read build reports.']
+];
+function orientation(n){
+ S.tour=n;save();
+ if(n===0)return dialog('Open the Windows console',`<div class="mentor">${icon('pc',56)}<h3>Two tools, two jobs</h3></div>
+ <p><b>Help Desk</b> is where you read and document a request, called a ticket. <b>Active Directory Users and Computers (ADUC)</b> is the Windows tool for working with the records.</p>
+ <p>On an authorized Windows PC with the AD tools installed, you can press <kbd>Win</kbd> + <kbd>R</kbd> and run <b>dsa.msc</b>. Try it in this simulated Run box.</p>
+ <div class="runbox"><label class="field">Open<input id="runBox" autofocus maxlength="20" placeholder="dsa.msc" autocomplete="off" autocapitalize="none" spellcheck="false"></label>${B('launch','OK','std')}</div>
+ <p class="dim">Nothing runs on your computer. Only the game opens. You can also choose the tool by name below.</p>`,
+ B('launchAD',icon('dir',21)+' Active Directory Users and Computers','primary wide'),'dir','orientation')
+ if(n<=tourSteps.length){
+  const prompt=tourSteps[n-1][1];
+  return dialog('Explore the directory',`<p class="eyebrow">orbit.test · ${n} of ${tourSteps.length}</p><h3>${prompt}</h3>
+  <p class="dim">${n===1?'A domain is a set of accounts and devices managed together. Our fictional domain is orbit.test. Each entry below is called an object.':n===2?'A person can use many devices. Each device has its own record.':n===3?'Groups can give several people the same permissions at once.':'The company uses organizational units (OUs) to arrange records by department.'}</p>
+  <div class="tourlist">${tourObjects.map(([id,title,kind])=>B('identify:'+id,`${id==='user'?portrait(6,32):icon(id==='ou'?'folder':id==='computer'?'pc':'group',29)}<span><b>${title}</b><small>${kind}</small></span>`,'std')).join('')}</div><div id="tourReply" role="status"></div>`,
+  B('tourBack','Back','std')+B('tourNext',n===tourSteps.length?'First ticket':'Next','primary','disabled id="tourNext"'),'dir','orientation')
+ }
+ S.oriented=true;save();closeDialog();syncTrainer()
+}
+function identifyObject(id,el){
+ const right=tourSteps[S.tour-1][2]===id;
+ if(!right){el.disabled=true;return notify(tourObjects.find(row=>row[0]===id)[3]+' Try another object.')}
+ $('warning').hidden=true;$('tourReply').textContent=tourSteps[S.tour-1][3];
+ dia.querySelectorAll('.tourlist button').forEach(b=>b.disabled=true);
+ el.classList.add('picked');$('tourNext').disabled=false;$('tourNext').focus()
+}
+function recall(i){
+ const t=lessons[i],q=S.cases[i],end=passed(S);
+ const prompt=q.recalled?`<p>${t.lesson}</p><div class="callout"><b>In Windows ADUC</b><p>${t.windows}</p></div>
+ <p>${end?'You finished all three cases. Next, take eight new tickets without highlights. Use the Handbook if you need a reminder.':'Your work is saved. The next ticket needs a different decision.'}</p>`:
+ `<p class="callout">${t.note}</p><h3>${t.quiz}</h3>${choice('recall',t.answers)}`;
+ const next=end?B('graduate','Finish training','primary'):B('next','Next case','primary');
+ dialog(q.recalled?(end?'Ready for your shift':'Case complete'):'One last check',`<div class="mentor">${icon(q.recalled?'star':'cat',47)}<div><p class="eyebrow">Practice ${i+1} / 3</p><h3>${t.title}</h3></div></div>${prompt}`,q.recalled?(i===S.index?next:B('queue','Back to training','primary')):'','cat','recap')
+}
+function answerRecall(v,el){
+ if(!Q().closed||Q().recalled)return;
+ if(v!=='0'){el.disabled=true;return notify(T().explain)}
+ Q().recalled=true;log('Review · '+T().explain);fx('pass');render();recall(S.index)
+}
+function courseMap(){
+ dialog('Training with Byte',`<p class="eyebrow">Practice · No XP at stake</p><h3>Training plan</h3>
+ <div class="queue">${B('tourAgain',icon('book',19)+'<strong>Review the tools</strong>','')}${lessons.map((t,i)=>B('pick:'+i,`<span class="qid">${numberFor(i)}</span><strong>${t.title}</strong><small>${S.cases[i].recalled?'Passed':i===S.index?Q().closed?'Review':'Active':'Later'}</small>`,i===S.index?'thisone':'',i>S.index?'disabled':'')).join('')}</div>
+ <p class="dim">Practice saves separately when browser storage is available. Return to the title screen to pause or skip training.</p>`,
+ B('home','Title screen','std')+(passed(S)?B('graduate','Finish training','primary'):B('close','Continue','primary')),'cat','course')
+}
+function graduation(){
+ const prior=heldShift.cases.some(q=>q.auth||q.errors||q.hints)||heldShift.history.length;
+ const closed=heldShift.cases.filter(q=>q.closed).length;
+ dialog('Training complete',`<div class="mentor">${icon('cat',70)}<div><p class="eyebrow">3 / 3 passed</p><h3>You have the desk.</h3></div></div>
+ <p>New people, new tickets. Decide what’s authorized, find the right record, change only what’s needed, then test and document.</p>
+ <p><b>Solo shift</b> uses Challenge mode. The highlights and hints are gone. The Handbook still has Windows steps for every task.</p>
+ <p class="dim">${prior?'Your saved '+heldShift.mode+' shift has '+closed+' of 8 tickets closed. You can return to it or choose a new shift.':'Prefer more help? Start Guided mode for on-demand coaching.'}</p>`,
+ prior?B('switchShift','New shift…','std')+B('savedShift',closed===8?'Shift report':'Resume shift','primary'):
+ B('start:Guided','Guided shift','std')+B('start:Challenge','Start solo shift','primary'),'star','graduation')
+}
+
+// Hints follow the current screen and the actual saved ticket state. No click counters.
+function deskCue(){
+ const q=Q(),t=T(),i=S.index,small=matchMedia('(max-width:940px)').matches;
+ const showDesk=small?mobileView==='desk':view!=='ad',showAD=small?mobileView==='ad':view!=='desk';
+ const help=(step,text,selector)=>[step,text,selector];
+ const desk=(step,text,cmd)=>showDesk?help(step,text,`#desk [data-do="${cmd}"]`):
+  help(step,'Switch back to the Help Desk ticket to continue.',small?'#mobile [data-do="desk"]':'#bar [data-do="desk"]');
+ if(!popup.hidden){
+  if(popup.querySelector('[data-do="home"]'))return help('Shift menu','Choose Training to see your progress, or Title screen to pause.');
+  if(!q.auth||q.done.length||sel!==t.target)return help('Check the request','Close this menu and check the ticket and logon first.');
+  const resetting=i===1;
+  return help('Choose an action',resetting?'Choose Reset password for the verified user.':'Choose Properties to inspect this record.',`#popup [data-do="${resetting?'reset':'props'}"]`)
+ }
+ if(q.closed)return desk('Review',q.recalled?'Open the summary to continue.':'Open the summary for a quick question about what you just did.','receipt');
+ if(q.tested)return desk('4 · Document','Record the check, change and outcome. Never include a password.','notes');
+ if(q.done.length)return desk('3 · Test',['The lockout is cleared. Use Test sign-in to have Nina try her own password.','The reset is complete. Ask Theo to sign in and change the temporary password.','Test both sides of the approval. Reading should work and editing should fail.'][i],'test');
+ if(!q.auth)return desk('1 · Verify',['Read Nina’s ticket. Select Verify identity before you touch the account. A name alone is not proof.','Theo forgot his password. Before you reset it, how will you confirm who he is?','Your turn. Who can approve access to those reports? Check the request.'][i],'auth');
+ if(!showAD)return help('2 · Find the user','Open Directory to find the verified user record.',small?'#mobile [data-do="ad"]':'#bar [data-do="ad"]');
+ if(sel!==t.target){
+  const found=visibleObjects().some(o=>o.id===t.target),seek=!found||(!query&&i===0);
+  const search=!found?`Clear the search and enter ${t.target}. Find objects searches every folder.`:
+   sel?`That’s a different record. Match both ${t.who} and ${t.target}.`:
+   seek?'Type npark in Find objects. This is Nina’s logon name. Notice how similar the two Nina records look.':
+   i===0?'Compare the logon to the ticket. Select Nina Park, npark.':`Find ${t.who} (${t.target}). Select the matching record.`;
+  return help('2 · Find the user',search,seek&&!sel||!found?'#ad .find':i===2&&!query?'#ad .find':`#rows [data-id="${t.target}"]`)
+ }
+ if(i===1)return help('2 · Change','Theo’s account is enabled. Choose Actions → Reset password, or right-click his row.','#actsBtn');
+ return help('2 · Inspect',i===0?'Select Properties. This is where you inspect the account before changing it.':'Open Properties to inspect the user’s group memberships.','#propBtn')
+}
+function dialogCue(){
+ const i=S.index,q=Q(),t=T();
+ const close=['Close this window and return to the highlighted step.','[data-do="close"]'];
+ if(modalKind==='verify')return [[
+  'Use a number already on file. A caller can invent a name or a phone number.',
+  'A badge on its own can be borrowed. Match it to the person and the staff record.',
+  'The owner of the resource decides who can use it. Look for approval for this exact account.'][i],i===0?'[data-do="verify:0"]':''];
+ if(modalKind==='verified')return [[
+  'Compare the logon on the verified request with the directory. Only change the matching record.',
+  'An unlock cannot replace a forgotten password. Look for the reset action.',
+  'Read-only means Zoe may view the reports but cannot change them. Look for a group that fits.'][i],'[data-do="work"]'];
+ if(modalKind==='tested')return ['On a real desk, ask the user to confirm the result. The game simulated that check. Now write the note.','[data-do="notes"]'];
+ if(modalKind==='notes')return ['A useful note tells the next technician what you verified, changed and tested. Choose the matching note.',''];
+ if(!['disable','move','create','properties','add','password','remove'].includes(modalKind))return;
+ if(!q.auth)return ['Verify the person or approval on the ticket first. Close this window.','[data-do="close"]'];
+ if(sel!==t.target)return [`This isn’t ${t.who} (${t.target}). Close this window and find the matching logon.`,'[data-do="close"]'];
+ if(q.done.length)return ['You’ve made the requested change. Return to the ticket to check the result.','[data-do="close"]'];
+ if(modalKind==='properties'){
+  if(i===0){
+   if(!$('unlock'))return ['The user is locked. Choose Account to see sign-in settings.','[data-do="tab:Account"]'];
+   return $('unlock').checked?['Choose Apply to clear the lockout and keep the current password.','[data-do="applyAccount"]']:
+    ['Check Unlock account. Nina remembers her password, so leave Reset password alone.','#unlock']
+  }
+  if(i===1)return dia.querySelector('[data-do="reset"]')?['Choose Reset password. On Windows, you can also right-click a user to find this action.','[data-do="reset"]']:['Go back to General to reset Theo’s password.','[data-do="tab:General"]'];
+  if(stagedGroup)return ['Read the proposed change. If it matches ENG-23, press OK to save it. Cancel discards it.','[data-do="commitGroup"]'];
+  return dia.querySelector('[data-do="add"]')?['Domain Users is the baseline group. Use Add group to find access to build reports.','[data-do="add"]']:
+  ['Which tab lists the groups this user belongs to?','[data-do="tab:Member Of"]']
+ }
+ if(modalKind==='password'){
+  if(i!==1)return ['This request doesn’t call for a password reset. Close this window.','[data-do="close"]'];
+  if(!tempReady)return ['Generate a simulated temporary password. Never enter a real password here.','#generate'];
+  if(!$('changePw').checked)return ['Require a change so Theo chooses a private password when he signs in.','#changePw'];
+  if($('delivery').value!=='desk')return ['Where is Theo right now? Choose the verified private handoff.','#delivery'];
+  return ['Check the account name, then reset the password. Delivery is simulated.','[data-do="setPw"]']
+ }
+ if(modalKind==='add'&&i===2){
+  if(checkedGroup)return ['Check Names found a record. Read its purpose. Does it give only the approved access?','[data-do="join"]'];
+  return $('groupName').value?['Check Names resolves the name to a group in this domain.','[data-do="checkNames"]']:
+  ['Zoe needs to read build reports only. Choose a group below or enter its name. Compare the descriptions.','#groupName']
+ }
+ return close
+}
+function syncTrainer(){
+ if(!inTraining()||isTitle)return;
+ document.querySelectorAll('.lead').forEach(el=>el.classList.remove('lead'));
+ let target;
+ if(dia.open){
+  const cue=dialogCue(),box=$('lessonTip');
+  if(!cue||!box)return;
+  box.hidden=false;
+  const line=box.querySelector('span');
+  if(line&&line.textContent!==cue[0])line.textContent=cue[0];
+  if(cue[1])target=dia.querySelector(cue[1])
+ }else{
+  const [step,line,path]=deskCue(),body=$('coach').querySelector('.speaking div');
+  if(body&&body.textContent!==line){
+   $('coach').querySelector('strong').textContent=`Byte · ${S.index+1}/3 · ${step}`;
+   body.textContent=line;$('alerts').textContent=line
+  }
+  if(path)target=document.querySelector(path)
+ }
+ target?.classList.add('lead')
+}
+function listenForTraining(){
+ for(const ev of ['click','contextmenu','input','change','keydown'])document.addEventListener(ev,syncTrainer);
+ dia.addEventListener('cancel',syncTrainer);window.addEventListener('resize',syncTrainer)
+}
+
+// Optional reference during a shift. Each walkthrough separates the lab from Windows.
+function windowsGuide(){
+ const tools=[
+  ['Open ADUC and find an object','Use an authorized, domain-connected workstation with the Active Directory tools in Remote Server Administration Tools (RSAT). Your account needs permission for the specific task. Press Win + R, enter dsa.msc and select OK.','Expand the domain and browse to the right OU, or right-click the domain and choose Find. Choose the object type, check the search location, enter the name and select Find Now. Open Properties and compare the logon or device ID with the verified ticket.','The game combines several Windows search options into Find objects.'],
+  ['Unlock an account',lessons[0].windows,'Have the verified user try signing in. If it locks again, document when it happens and follow the support process for repeated lockouts.','The game puts the lockout status in the list so you can spot it.'],
+  ['Reset a forgotten password',lessons[1].windows,'Use the approved private handoff. Have the user sign in and set their own password. Check for a separate lockout if needed.','The game never needs a real password.'],
+  ['Add or remove group membership',lessons[2].windows,'To remove access, select the approved group on Member Of → Remove → OK. Have the user start a fresh session and check both required and restricted actions.','A security group can carry permissions. A distribution group is for mail. A group’s name alone does not prove what it grants.'],
+  ['Move a user or computer','Confirm the object ID and approved destination. Right-click the object → Move. Select the destination OU and confirm.','Check the object in its new location. Group Policy is a set of settings for computers and users. Moving an object can affect which settings apply. Check with the policy owner.','The game simulates the policy refresh. Real changes may take time.'],
+  ['Set up a new hire','Confirm the HR record and approved access. Right-click the destination OU → New → User. Enter the names and logon, set the initial password options according to policy and finish.','Verify the name, logon and OU. Add only approved groups and follow the organization’s first sign-in procedure.','New user combines several wizard fields. Creating an account does not by itself grant all job access.'],
+  ['Transfer or offboard a user','For a transfer, compare old and new access. Remove obsolete permissions, move the object if requested, grant approved access and test both roles.','For a departure, check the effective time and authorization. Right-click the user → Disable Account. Confirm the account is disabled and handle group removals as directed.','Disabling keeps the record. Existing sessions need separate review. Follow the organization’s handoff process.'],
+  ['Stop and escalate','If identity or approval fails, stop. Use a trusted contact from an existing record, document the mismatch and alert the appropriate team.','If ADUC reports insufficient permissions, check the scope with an administrator. Do not borrow someone else’s credentials.','Verify, Test, Escalate and Close ticket belong to the simulated help desk. These are separate from ADUC.']
+ ];
+ return `<h3>From the game to Windows</h3><p>Use a practice domain or an approved work environment. These are common ADUC paths. Policies, permissions and screen layouts vary.</p><div class="reference">${tools.map(([heading,...parts],i)=>`<details ${i===0?'open':''}><summary>${heading}</summary>${parts.map(p=>`<p>${p}</p>`).join('')}</details>`).join('')}</div>
+ <p class="callout"><b>Try it in a Windows lab</b><br>On a training domain, use Find to locate a test user. Show the logon, OU and groups to your trainer. Then ask them to stage a lockout. Resolve it and explain why you left the password alone.</p>`
+}
+
+// A practical handoff. The checklist is a study aid, not proof of Windows experience.
+const fieldTasks=[
+ ['Find the right record','Open ADUC without the game. Find two similar test users. Identify the exact logon name, domain, OU and group memberships of the one your trainer requested.'],
+ ['Handle a sign-in issue','Ask your trainer to stage a lockout in the lab. Verify the request and show which setting clears it. Explain when you would need a password reset instead.'],
+ ['Grant only approved access','Have your trainer supply a read-only group and a test resource. Check the name, confirm the group, and add the test user. With a fresh sign-in, verify that reading works and editing fails.'],
+ ['Set up and retire a test account','With permission, create a disposable test user in the assigned OU. Add the approved membership. Follow the lab’s offboarding instructions to remove it and disable the account.'],
+ ['Check the result and write a note','Ask your trainer to verify the final state. Record the approval, target, change and result without passwords. Restore the lab to its starting state with your trainer.']
+];
+function fieldLab(){
+ const review=S.cases.map((q,i)=>q.errors||q.hints?tickets[i].title:null).filter(Boolean);
+ dialog('Try it in Windows',`<div class="mentor">${icon('pc',53)}<h3>Can you repeat it without prompts?</h3></div>
+ <p>Use an isolated training domain, an authorized account and test records. A trainer can stage these tasks. Nothing on this page connects to Windows.</p>
+ ${review.length?`<p class="callout"><b>Revisit these tickets first</b><br>${review.join(' · ')}</p>`:''}
+ <ol class="manual">${fieldTasks.map(([title,text])=>`<li><b>${title}.</b> ${text}</li>`).join('')}</ol>
+ <p class="dim">Export notes to take this checklist with you. Your game score measures simulated practice only.</p>`,
+ B('report','Shift report','std')+B('export','Export notes','primary'),'dir','lab',true)
 }
 
 'use strict';
@@ -826,9 +1202,10 @@ try{
  if(saved?.version===1&&saved.cases.length===tickets.length&&tickets[saved.index])S=saved;
  Object.assign(best,JSON.parse(loadItem(BEST)||'{}'))
 }catch{}
+readTraining();
 let isTitle=true,mode=S.mode,sel='',folder='Users',treeOpen={Users:true,Computers:false,root:true},query='',view='both',mobileView='desk',message='',mood='',tempReady=false,wizard=null,audioCtx,sound=loadItem(soundKey)!=='off',modalKind='';
-const T=()=>tickets[S.index],Q=()=>S.cases[S.index],solved=()=>S.cases.filter(q=>q.closed).length;
-const save=()=>put(KEY,JSON.stringify(S));
+const T=()=>casesNow()[S.index],Q=()=>S.cases[S.index],solved=()=>S.cases.filter(q=>q.closed).length;
+const save=()=>put(inTraining()?trainingKey:KEY,JSON.stringify(S));
 const started=()=>S.cases.some(q=>q.auth||q.errors||q.hints)||S.history.length>0;
 const safe=v=>String(v??'').replace(/[<>&"']/g,ch=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[ch]));
 function log(text){S.history.push({ticket:S.index,text});if(S.history.length>400)S.history.shift();save()}
@@ -847,37 +1224,45 @@ const B=(action,html,cls='',attr='')=>`<button type="button" data-do="${action}"
 const tool=(action,ic,label,cls='')=>B(action,icon(ic,18),cls,`title="${label}" aria-label="${label}"`);
 const soundButton=()=>tool('sound',sound?'sound':'mute',sound?'Mute sound effects':'Enable sound effects','sound');
 function intro(){
- isTitle=true;mode=S.mode;$('alerts').textContent='';closeDialog();hidePopup();document.body.classList.add('title-screen');
+ leaveTraining();isTitle=true;mode=!started()&&passed(practiceSave)?'Challenge':S.mode;$('alerts').textContent='';closeDialog();hidePopup();document.body.classList.add('title-screen');
  $('desktop').hidden=true;$('bar').hidden=true;
  if(!$('title'))document.body.insertAdjacentHTML('beforeend','<section id="title" aria-label="Desk Shift title screen"></section>');
  const ongoing=started()&&solved()<tickets.length;
+ const trained=passed(practiceSave),trainingFirst=!started()&&!trained;
+ const lab=trained?'Replay training':practiceSave?'Resume training':'Train with Byte';
+ const playLabel=ongoing?'Resume shift':solved()===tickets.length?'Shift report':'Start shift';
+ const leading=trainingFirst?'train':'play';
  $('title').innerHTML=`<div class="introbar">${soundButton()}${B('guide',icon('book',20)+' How to play','clear')}</div>
  <div class="attract">
  <div class="art">${hero()}<i class="steam s1"></i><i class="steam s2"></i><i class="shine a"></i><i class="shine b"></i><i class="shine c"></i></div>
  <h1 class="wordmark"><span class="sr">Desk Shift</span>${logo()}</h1>
  <div class="subtitle">Active Directory Simulator</div>
  <div class="start-actions">
- ${B('play','<i class="play"></i>'+(ongoing?'Resume shift':solved()===tickets.length?'Shift report':'Start shift'),'go')}
- ${ongoing?B('restart',S.mode+' · '+solved()+'/8 closed &nbsp; / &nbsp; New shift','altstart'):solved()===tickets.length?B('restart','Start a new shift','altstart'):B('choose',`Mode · <strong id="modePick">${mode}</strong> ${icon('down',16)}`,'altstart')}
+ ${B(leading,'<i class="play"></i>'+(trainingFirst?lab:playLabel),'go')}
+ <div class="otherpaths">
+ ${trainingFirst?B('play','Skip training','altstart'):B('train',icon('cat',22)+lab,'altstart')}
+ ${ongoing?B('restart',solved()+'/8 · New shift','altstart'):solved()===tickets.length?B('restart','New shift','altstart'):B('choose',`Mode · <strong id="modePick">${mode}</strong> ${icon('down',16)}`,'altstart')}
+ </div>
  </div></div>
  <footer class="credits"><div>Created by <strong>NotRob-gif</strong></div>${github()}</footer>`;
  scrollTo(0,0)
 }
 function play(){
- if(!started())S.mode=mode;
+ if(!inTraining()&&!started())S.mode=mode;
  isTitle=false;$('title')?.remove();document.body.classList.remove('title-screen');
  $('desktop').hidden=false;$('bar').hidden=false;view='both';mobileView='desk';render();save();scrollTo(0,0);
- if(solved()===tickets.length)report();else if(Q().closed)receipt(S.index)
+ if(inTraining()){if(Q().closed)recall(S.index);else syncTrainer()}
+ else if(solved()===tickets.length)report();else if(Q().closed)receipt(S.index)
 }
 function statusLine(s){
  const c=solved();
- return `<div class="prog"><span>Tickets <b>${c}/${tickets.length}</b></span><div class="meter" aria-hidden="true">${S.cases.map((q,i)=>`<i class="${q.closed?'filled':i===S.index?'now':''}"></i>`).join('')}</div></div>
- <div class="xp">${icon('star',26)} <span>${total(S)} XP</span></div>`
+ return `<div class="prog"><span>${inTraining()?'Training':'Tickets'} <b>${c}/${casesNow().length}</b></span><div class="meter" aria-hidden="true">${S.cases.map((q,i)=>`<i class="${q.closed?'filled':i===S.index?'now':''}"></i>`).join('')}</div></div>
+ <div class="xp">${inTraining()?icon('cat',26)+'<span>Lab</span>':icon('star',26)+' <span>'+total(S)+' XP</span>'}</div>`
 }
 function hud(){
  $('hud').innerHTML=`<button type="button" data-do="home" class="brand" title="Title screen" aria-label="Desk Shift title screen">${icon('pc',58)}<span>${logo()}<span>Active Directory Simulator</span></span></button>
  <div class="hudright"><div class="stats">${statusLine()}</div>${B('guide',icon('book',24)+'<span>Handbook</span>','glass','aria-label="Handbook"')}</div>`;
- $('mobile').innerHTML=`${B('desk',icon('ticket',20)+' '+ticketID(S.index),mobileView==='desk'?'pressed':'')}${B('ad',icon('dir',20)+' Directory',mobileView==='ad'?'pressed':'')}`;
+ $('mobile').innerHTML=`${B('desk',icon('ticket',20)+' '+numberFor(S.index),mobileView==='desk'?'pressed':'')}${B('ad',icon('dir',20)+' Directory',mobileView==='ad'?'pressed':'')}`;
 }
 function frame(title,ic,right){return `<div class="caption">${icon(ic,23)}<h2>${title}</h2><div class="win-tools">${right}</div></div>`}
 function ticket(){
@@ -887,8 +1272,8 @@ function ticket(){
  let label=q.closed?'View summary':!q.auth?t.auth:n&&S.index===7?'Escalate case':q.tested?'Close ticket':t.test;
  let act=q.closed?'receipt':!q.auth?'auth':n&&S.index===7?'escalate':q.tested?'notes':'test';
  if(q.auth&&n&&S.index!==7&&window.matchMedia('(max-width: 940px)').matches){label='Open directory';act='ad'}
- $('desk').innerHTML=frame('Help Desk','ticket',B('queue',icon('list',16)+' Queue','mini','title="Ticket queue"'))+
- `<div class="brief"><div class="between metadata"><span>${ticketID(S.index)}</span><span class="priority ${t.priority}">${icon('flag',14)} ${t.priority} priority</span></div>
+ $('desk').innerHTML=frame('Help Desk','ticket',B('queue',icon('list',16)+(inTraining()?' Training':' Queue'),'mini','title="Ticket queue"'))+
+ `<div class="brief"><div class="between metadata"><span>${numberFor(S.index)}</span><span class="priority ${t.priority}">${icon('flag',14)} ${t.priority} priority</span></div>
  <h3>${t.title}</h3><div class="person">${portrait(t.face,50)}<div><strong>${t.who}</strong><span>${t.dept} ${S.index!==3&&S.index!==4&&S.index!==6?' · '+t.target:''}</span></div></div>
  <p class="request">${t.msg}</p>
  <div class="step-list">${stages.map(([v,done],i)=>`<div class="step ${done?'complete':last===i?'current':''}"><span class="chk">${done?icon('check',14):''}</span><span>${v}</span></div>`).join('')}</div>
@@ -947,10 +1332,10 @@ function coachText(){
  return pendingSteps(S)[0][1]
 }
 function coach(){
- let text=message||coachText();
+ let text=inTraining()?'':message||coachText();
  $('coach').innerHTML=`<div class="cat">${icon('cat',66)}</div><div class="speaking"><strong>${mood==='bad'?'Byte · Try again':mood==='good'?'Byte · Nice work':'Byte'}</strong><div>${safe(text)}</div></div>`+
- (S.mode==='Guided'?B('hint',icon('bulb',22)+' Hint','hint'):B('details',icon('note',21)+' Brief','hint'));
- $('alerts').textContent=text
+ (S.mode!=='Challenge'?B('hint',icon('bulb',22)+' Hint','hint'):B('details',icon('note',21)+' Brief','hint'));
+ $('alerts').textContent=text;if(inTraining())syncTrainer()
 }
 function taskbar(){
  $('bar').innerHTML=`${B('menu',icon('pc',23)+' Shift','start-button','aria-label="Shift menu"')}<span class="divider"></span>
@@ -985,12 +1370,13 @@ function actions(x,y){
  if(o.type!=='group')opts.push(['move','Move…','folder']);
  menu(opts,$('actsBtn'),x,y)
 }
-function closeDialog(){if(dia.open)dia.close();modalKind='';hidePopup()}
+function closeDialog(){if(dia.open)dia.close();modalKind='';stagedGroup=checkedGroup='';hidePopup()}
 function dialog(title,body,footer='',ic='dir',kind='',wide=false){
  hidePopup();modalKind=kind;dia.className='window modal'+(wide?' large':'');
- dia.innerHTML=`<div class="caption">${icon(ic,22)}<h2 id="dlgTitle">${title}</h2>${tool('close','close','Close dialog','winbtn')}</div><div class="inside">${body}<div id="warning" role="alert" hidden></div></div>${footer?'<div class="actions">'+footer+'</div>':''}`;
+ dia.innerHTML=`<div class="caption">${icon(ic,22)}<h2 id="dlgTitle">${title}</h2>${tool('close','close','Close dialog','winbtn')}</div><div class="inside">${inTraining()?'<aside id="lessonTip" aria-live="polite" hidden>'+icon('cat',39)+'<div><b>Byte</b> <span></span></div></aside>':''}${body}<div id="warning" role="alert" hidden></div></div>${footer?'<div class="actions">'+footer+'</div>':''}`;
  if(!dia.open)dia.showModal();
  dia.querySelector('.inside').scrollTop=0;
+ if(inTraining())syncTrainer();
  const el=dia.querySelector('[autofocus]')||dia.querySelector('button');el?.focus({preventScroll:true})
 }
 const cancel=()=>B('close','Cancel','std');
@@ -1011,21 +1397,22 @@ function choice(action,choices){
  return `<div class="choices">${shuffled.map(({text,i})=>B(action+':'+i,safe(text),'answer')).join('')}</div>`
 }
 function authorize(){
- const t=T();dialog(t.auth,`<p class="eyebrow">${ticketID(S.index)} · ${t.who}</p><h3>${t.question}</h3>${choice('verify',t.options)}`,cancel(),'shield','verify')
+ const t=T();dialog(t.auth,`<p class="eyebrow">${numberFor(S.index)} · ${t.who}</p><h3>${t.question}</h3>${choice('verify',t.options)}`,cancel(),'shield','verify')
 }
 function verified(k,el){
  if(k!=='0'){el.disabled=true;return feedback(T().reason)}
  Q().auth=true;log('Verification · '+T().yes);ticket();fx('pass');
  tell();dialog(S.index===7?'Identity mismatch':'Request verified',`<p class="callout">${T().yes}</p>${S.mode==='Guided'?`<p>${coachText()}</p>`:''}`,B(S.index===7?'workdesk':'work','Continue','primary'),S.index===7?'lock':'shield','verified')
 }
-function details(){const t=T();dialog('Ticket details',`<p class="eyebrow">${ticketID(S.index)} · ${t.who}</p><h3>${t.title}</h3><p>${t.msg}</p><div class="callout">${Q().auth?t.yes:'Authorization pending'}</div>${Q().tested?`<p>${t.result}</p>`:''}`,B('close','OK','primary'),'ticket')}
+function details(){const t=T();dialog('Ticket details',`<p class="eyebrow">${numberFor(S.index)} · ${t.who}</p><h3>${t.title}</h3><p>${t.msg}</p><div class="callout">${Q().auth?t.yes:'Authorization pending'}</div>${Q().tested?`<p>${t.result}</p>`:''}`,B('close','OK','primary'),'ticket')}
 function hint(){
  const q=Q(),todo=pendingSteps(S);
- let tip=q.closed?'Open the queue for a new ticket.':!q.auth?T().options[0]:q.tested?'Record the authorization, the exact work completed and what the test proved.':todo.length?todo[0][2]:'Return to the ticket and run the test before closing it.';
- q.hints++;save();dialog('Byte’s hint',`<div class="person">${icon('cat',58)}<strong>${T().title}</strong></div><p class="callout">${tip}</p><p class="dim">Hints cost no XP in Guided mode.</p>`,B('close','Got it','primary'),'bulb')
+ let tip=q.closed?(inTraining()?'Use View summary on the ticket to continue.':'Open the queue for a new ticket.'):!q.auth?T().options[0]:q.tested?'Record the authorization, the exact work completed and what the test proved.':todo.length?todo[0][2]:'Return to the ticket and run the test before closing it.';
+ q.hints++;save();dialog('Byte’s hint',`<div class="person">${icon('cat',58)}<strong>${T().title}</strong></div><p class="callout">${tip}</p><p class="dim">${inTraining()?'Try as many times as you like. Practice does not affect your score.':'Hints cost no XP in Guided mode.'}</p>`,B('close','Got it','primary'),'bulb')
 }
 
-function properties(tab='General'){
+function properties(tab='General',preview=false){
+ if(!preview)stagedGroup='';
  const o=lookup(S,sel);if(!o)return;
 
  let tabs=o.type==='user'?['General','Account','Member Of']:o.type==='group'?['General','Members']:['General'];
@@ -1040,6 +1427,10 @@ function properties(tab='General'){
   foot=cancel()+B('applyAccount','Apply','primary')
  }else if(tab==='Member Of'){
   content=`<h4>Group memberships</h4><ul class="members">${o.groups.map(g=>`<li>${icon('group',20)} <strong>${g}</strong>${g==='Domain Users'?'<small>Primary</small>':B('remove:'+g,'Remove','std sm')}</li>`).join('')}</ul>${B('add',icon('plus',16)+' Add group','std')}`
+  if(stagedGroup){
+   content=`<h4>Confirm group membership</h4><p class="callout">Add <b>${o.id}</b> to <b>${stagedGroup}</b>? The change takes effect when you select OK.</p><p>${groupList(S).find(g=>g.id===stagedGroup).desc}</p>`;
+   foot=B('add','Back','std')+cancel()+B('commitGroup','OK','primary')
+  }
  }else{
   const users=S.users.filter(o=>o.groups.includes(sel));
   content=`<h4>Members</h4><ul class="members">${users.map(o=>`<li>${objectIcon(o)}${o.name} <small>${o.id}</small></li>`).join('')||'<li>No members</li>'}</ul>`
@@ -1049,10 +1440,37 @@ function properties(tab='General'){
 function confirmRemoval(group){
  dialog('Remove group membership',`<p>Remove <b>${lookup(S,sel).name}</b> from <b>${group}</b>?</p><p class="dim">Resources granted through this membership may become unavailable.</p>`,B('tab:Member Of','Cancel','std')+B('drop:'+group,'Remove','primary'),'group','remove')
 }
+// Name resolution and authorization are separate decisions. Only the second OK writes.
+let checkedGroup='',stagedGroup='';
 function addGroup(){
  const o=lookup(S,sel);
- const avail=groups.filter(g=>!o.groups.includes(g.id));
- dialog('Select a group',`<p>Add <b>${o.name}</b> to a group in ${domain}.</p><div class="radio-list">${avail.map(g=>`<label><input type="radio" name="newgroup" value="${g.id}"><span><strong>${g.id}</strong><small>${g.kind} · ${g.desc}</small></span></label>`).join('')}</div>`,B('tab:Member Of','Cancel','std')+B('join','Add','primary'),'group','add')
+ const avail=groupList(S).filter(g=>!o.groups.includes(g.id));
+ checkedGroup='';stagedGroup='';
+ dialog('Select Groups',`<p>Add <b>${o.name}</b> to a group in ${domain}.</p>
+ <div class="runbox"><label class="field">Group name<input id="groupName" placeholder="Enter or choose a name" maxlength="48" autocomplete="off" spellcheck="false" autocapitalize="none"></label>${B('checkNames','Check Names','std')}</div>
+ <div id="matchGroup" role="status"></div>
+ <div class="grouplist">${avail.map(g=>B('suggest:'+g.id,`<strong>${g.id}</strong><small>${g.kind} · ${g.desc}</small>`,'answer')).join('')}</div>`,
+ B('tab:Member Of','Cancel','std')+B('join','OK','primary','disabled id="groupOK"'),'group','add')
+}
+function clearMatch(){
+ checkedGroup='';$('matchGroup').textContent='';$('groupOK').disabled=true;$('warning').hidden=true
+}
+function selectGroupName(name){
+ clearMatch();$('groupName').value=name;
+ $('groupName').scrollIntoView({block:'nearest'});dia.querySelector('[data-do="checkNames"]').focus({preventScroll:true})
+}
+function checkGroupName(){
+ clearMatch();
+ const g=groupList(S).find(g=>g.id.toLowerCase()===$('groupName').value.trim().toLowerCase());
+ if(!g)return notify('No exact match in '+domain+'. Check the spelling or choose a group below.');
+ if(lookup(S,sel).groups.includes(g.id))return notify('This account is already in that group.');
+ checkedGroup=g.id;$('groupName').value=g.id;
+ $('matchGroup').textContent=`${domain} / ${g.id} · ${g.kind}. ${g.desc}`;$('groupOK').disabled=false;
+ $('matchGroup').scrollIntoView({block:'nearest'})
+}
+function stageGroup(){
+ if(!checkedGroup||$('groupName').value!==checkedGroup)return notify('Use Check Names before continuing.');
+ stagedGroup=checkedGroup;properties('Member Of',true)
 }
 function moveObject(){
  const o=lookup(S,sel),unitsAvailable=o.type==='user'?units:shelves;
@@ -1108,67 +1526,80 @@ function test(){
 }
 function notes(){
  if(!Q().tested||Q().closed)return;
- dialog('Resolution notes',`<p class="eyebrow">${ticketID(S.index)} · ${T().title}</p><h3>Which note accurately records your work?</h3>${choice('note',[T().note,...T().distract])}`,cancel(),'note','notes')
+ dialog('Resolution notes',`<p class="eyebrow">${numberFor(S.index)} · ${T().title}</p><h3>Which note accurately records your work?</h3>${choice('note',[T().note,...T().distract])}`,cancel(),'note','notes')
 }
 function resolveNote(v,el){
  if(!Q().tested||Q().closed)return;
  if(v!=='0'){el.disabled=true;return feedback('That note does not match the approved changes and test. Choose an accurate record of what happened.')}
  const q=Q();q.closed=true;q.score=points(S,q);log('Closed · '+T().note);
- if(solved()===tickets.length){best[S.mode]=Math.max(best[S.mode]||0,total(S));put(BEST,JSON.stringify(best))}
+ if(!inTraining()&&solved()===tickets.length){best[S.mode]=Math.max(best[S.mode]||0,total(S));put(BEST,JSON.stringify(best))}
  message='';mood='';render();fx('win');receipt(S.index)
 }
 function receipt(i){
+ if(inTraining())return recall(i);
  const t=tickets[i],q=S.cases[i],end=solved()===tickets.length;
- dialog(ticketID(i)+' · Closed',`<div class="reward">${icon('star',46)}<span>+${q.score} XP</span></div><h3>${t.title}</h3><p>${t.note}</p><div class="callout"><b>What you learned</b><p>${t.lesson}</p></div><p class="dim">${q.errors} ${q.errors===1?'mistake':'mistakes'} · ${q.hints} ${q.hints===1?'hint':'hints'} · ${solved()} of ${tickets.length} tickets closed</p>`,B('queue','Queue','std')+B(end?'report':'next',end?'Shift report':'Next ticket','primary'),'star','receipt')
+ dialog(numberFor(i)+' · Closed',`<div class="reward">${icon('star',46)}<span>+${q.score} XP</span></div><h3>${t.title}</h3><p>${t.note}</p><div class="callout"><b>What you learned</b><p>${t.lesson}</p></div><p class="dim">${q.errors} ${q.errors===1?'mistake':'mistakes'} · ${q.hints} ${q.hints===1?'hint':'hints'} · ${solved()} of ${tickets.length} tickets closed</p>`,B('queue','Queue','std')+B(end?'report':'next',end?'Shift report':'Next ticket','primary'),'star','receipt')
 }
 function switchTicket(i){
+ if(inTraining()&&i>S.index&&(!Q().recalled||i!==S.index+1))return;
  if(S.cases[i].closed)return receipt(i);
  S.index=i;save();closeDialog();message='';mood='';mobileView='desk';view='both';sel='';folder='Users';query='';treeOpen={root:true,Users:true,Computers:false};render();scrollTo(0,0)
 }
 function queue(){
+ if(inTraining())return courseMap();
  dialog('Ticket queue',`<p class="eyebrow">${solved()} / ${tickets.length} closed · ${S.mode} mode</p><div class="queue">${tickets.map((t,i)=>{
- const q=S.cases[i];return B('pick:'+i,`<span class="qid">${ticketID(i)}</span><strong>${t.title}</strong><small class="${q.closed?'positive':''}">${q.closed?q.score+' XP':i===S.index?'Active':q.auth?'Started':'Open'}</small>`,i===S.index?'thisone':'')
+ const q=S.cases[i];return B('pick:'+i,`<span class="qid">${numberFor(i)}</span><strong>${t.title}</strong><small class="${q.closed?'positive':''}">${q.closed?q.score+' XP':i===S.index?'Active':q.auth?'Started':'Open'}</small>`,i===S.index?'thisone':'')
  }).join('')}</div><p class="dim">Open any ticket. ${storageOK?'Progress saves as you work.':'Storage unavailable. Export your notes before leaving.'}</p>`,B('log','Activity log','std')+B('close','Done','primary'),'ticket','queue',true)
 }
+function summaryLine(){return `${S.mode} · ${solved()}/${casesNow().length} closed`+(inTraining()?'':' · '+total(S)+' XP')}
 function activity(){
- dialog('Activity log',`<p class="eyebrow">${S.mode} · ${solved()}/${tickets.length} closed · ${total(S)} XP</p>${S.history.length?`<ol class="activity">${S.history.slice().reverse().map(e=>`<li><small>${ticketID(e.ticket)}</small><span>${safe(e.text)}</span></li>`).join('')}</ol>`:'<p>Your verification, directory changes, tests and closing notes will appear here.</p>'}<p class="dim">${storageOK?'Progress stays in this browser.':'Browser storage is unavailable. Export your notes before leaving.'}</p>`,B('export','Export notes','std')+B('close','Done','primary'),'note','log',true)
+ dialog('Activity log',`<p class="eyebrow">${summaryLine()}</p>${S.history.length?`<ol class="activity">${S.history.slice().reverse().map(e=>`<li><small>${numberFor(e.ticket)}</small><span>${safe(e.text)}</span></li>`).join('')}</ol>`:'<p>Your verification, directory changes, tests and closing notes will appear here.</p>'}<p class="dim">${storageOK?'Progress stays in this browser.':'Browser storage is unavailable. Export your notes before leaving.'}</p>`,B('export','Export notes','std')+B('close','Done','primary'),'note','log',true)
 }
 function report(){
  const n=solved(),max=S.mode==='Guided'?800:1000;
- dialog('Shift report',`<div class="reward">${icon('star',44)} ${total(S)} / ${max} XP</div><h3>${n===8?total(S)===max?'Perfect shift!':'Shift complete!':'Shift in progress'}</h3><p>${S.mode} mode · ${n} of 8 closed · Best completed shift ${best[S.mode]||0} XP</p><div class="queue">${tickets.map((t,i)=>B('pick:'+i,`<span class="qid">${ticketID(i)}</span><strong>${t.title}</strong><small>${S.cases[i].closed?S.cases[i].score+' XP':'Open'}</small>`)).join('')}</div><p class="dim">Select a completed ticket to review its lesson. Export your activity log for interview practice.</p>`,B('export','Export notes','std')+B('home','Title screen','std')+B(n===8?'restart':'close',n===8?'New shift':'Continue','primary'),'star','report',true)
+ dialog('Shift report',`<div class="reward">${icon('star',44)} ${total(S)} / ${max} XP</div><h3>${n===8?total(S)===max?'Perfect shift!':'Shift complete!':'Shift in progress'}</h3><p>${S.mode} mode · ${n} of 8 closed · Best completed shift ${best[S.mode]||0} XP</p><div class="queue">${tickets.map((t,i)=>B('pick:'+i,`<span class="qid">${numberFor(i)}</span><strong>${t.title}</strong><small>${S.cases[i].closed?S.cases[i].score+' XP':'Open'}</small>`)).join('')}</div><p class="dim">Select a completed ticket to review its lesson. Export your activity log for interview practice.</p>${n===8?'<div class="callout"><p>Ready to try these tasks in an authorized Windows lab?</p>'+B('lab',icon('pc',21)+' Windows lab checklist','std lablink')+'</div>':''}`,B('export','Export notes','std')+B('home','Title screen','std')+B(n===8?'restart':'close',n===8?'New shift':'Continue','primary'),'star','report',true)
 }
 function exportLog(){
- let lines=['Desk Shift | Active Directory Simulator','Practice log for a fictional directory. No production systems were accessed.',`${S.mode} · ${solved()}/8 tickets closed · ${total(S)} XP`,''];
- tickets.forEach((t,i)=>{
-  lines.push(`${ticketID(i)}  ${t.title}  ${S.cases[i].closed?S.cases[i].score+' XP':'Open'}`,...S.history.filter(e=>e.ticket===i).map(e=>'  '+e.text));
+ let lines=['Desk Shift | Active Directory Simulator','Practice log for a fictional directory. No production systems were accessed.',summaryLine(),''];
+ casesNow().forEach((t,i)=>{
+  lines.push(`${numberFor(i)}  ${t.title}  ${S.cases[i].closed?(inTraining()?'Closed':S.cases[i].score+' XP'):'Open'}`,...S.history.filter(e=>e.ticket===i).map(e=>'  '+e.text));
   if(S.cases[i].closed)lines.push('  Lesson — '+t.lesson);lines.push('')
  });
+ if(inTraining()){
+  lines.push('ADUC in Windows','Use an authorized training domain with AD tools and delegated permissions. Open Active Directory Users and Computers with dsa.msc.','');
+  lessons.forEach((t,i)=>{if(S.cases[i].recalled)lines.push(t.title,t.windows,t.explain,'')})
+ }else if(solved()===tickets.length){
+  lines.push('Windows lab checklist','Practice with a trainer in an isolated, authorized test domain. This game does not verify Windows skills.','');
+  for(const [title,task] of fieldTasks)lines.push('[ ] '+title,task,'')
+ }
  lines.push('Created by NotRob-gif','https://github.com/NotRob-gif');
- const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='Desk-Shift-Practice-Log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=inTraining()?'Desk-Shift-Training-Log.txt':'Desk-Shift-Practice-Log.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)
 }
 function chooseMode(reset=false){
  dialog(reset?'Start a new shift':'Choose a mode',`<p>${reset?'Starting over clears this shift’s progress and log. Completed high scores are kept.':'Choose how much help you want. Both modes include eight tickets.'}</p><div class="choices">${['Guided','Challenge'].map((m,i)=>B((reset?'again':'mode')+':'+m,`<strong>${m}</strong><span>${i?'No hints. Earn up to 125 XP per ticket.':'Byte offers coaching and free hints. Earn up to 100 XP per ticket.'}</span>`,'answer')).join('')}</div>`,(reset?B('export','Export notes','std'):'')+cancel(),'pc','choose')
 }
 function guide(tab='play'){
  const content={
- play:`<h3>Welcome to Orbit’s help desk</h3><p>You have eight requests in the fictional <b>${domain}</b> domain. Choose any ticket from the queue. Every change happens inside this simulation.</p>
+ play:`<h3>Welcome to Orbit’s help desk</h3><p>${inTraining()?'Follow Byte’s gold highlights. Practice tickets are unscored. If you need to pause, use Shift → Title screen.':'New to Active Directory? Use Shift → Train with Byte for a tour and three hands-on practice tickets.'}</p><p>You have eight requests in the fictional <b>${domain}</b> domain. Choose any ticket from the queue. Every change happens inside this simulation.</p>
  <ol class="manual"><li><b>Verify.</b> Use the ticket button to check the person or approval before changing anything.</li>
  <li><b>Investigate.</b> Find the exact user, group or computer in Active Directory. Double-click a row, or select it and choose Properties.</li>
  <li><b>Make the change.</b> Use Account, Member Of or Actions. For a new hire, use New user. On smaller screens switch between the ticket and Directory tabs.</li>
  <li><b>Test and document.</b> Return to Help Desk, check the result and select an accurate closing note.</li></ol>
- <p class="callout">Each mistake costs 10 XP, down to a minimum of 25 per closed ticket. Guided hints are free. There is no timer.</p>
+ <p class="callout">On a scored shift, each mistake costs 10 XP, down to a minimum of 25 per closed ticket. Guided hints are free. There is no timer.</p>
  <p>${storageOK?'This browser saves progress automatically when storage is available. The online and downloaded versions have separate saves.':'This browser is blocking saves. Keep the tab open and export notes before leaving.'}</p>
  <p class="dim">Keyboard controls include Tab, Enter, Escape and Ctrl+F in the directory. A single tap opens properties on touchscreens.</p>`,
- ad:`<h3>Active Directory Users and Computers</h3><p>Active Directory stores objects such as users, groups and computers. This training console simplifies the Windows interface.</p>
+ windows:tab==='windows'?windowsGuide():'',
+ ad:`<h3>Active Directory Users and Computers</h3><p>Active Directory stores objects such as users, groups and computers. This training console simplifies the Windows interface. For Windows paths, choose the Windows tab above.</p>
+ <p><b>Domain.</b> Our fictional company manages its records together in orbit.test. Each record is an object. A logon like npark identifies a specific user. A computer object identifies a device.</p>
  <p><b>Account.</b> A lockout can follow failed sign-ins. If the user remembers the password, check Unlock account and apply. A disabled account requires separate authorization.</p>
  <p><b>Reset password.</b> Select a user and choose Actions. Generate a temporary password, require a change at next logon and use the approved delivery channel.</p>
- <p><b>Member Of.</b> Add and remove approved security groups. A distribution list is for email. Review each group in the Groups folder.</p>
+ <p><b>Member Of.</b> Add and remove approved security groups. A distribution list is for email. Review each group in the Groups folder. Choose Add group, type or select a name, choose Check Names and confirm with OK twice. Use an approved security group with only the required access.</p>
  <p><b>Organizational units.</b> An OU organizes objects and can determine which Group Policy settings apply. Select an object and choose Actions, then Move. Changing the OU does not automatically replace security groups.</p>
  <p><b>New user.</b> Match the HR record, set the OU and use the first-logon password option. Check group membership separately.</p>`,
  policy:`<h3>Orbit help desk policy</h3><ul class="manual"><li>Verify callers using a registered callback or the approved in-person badge check. Never request the caller’s password.</li><li>For access changes, check the signed owner or HR record, target, date and exact scope. Grant only the approved rights.</li><li>Verify inventory and change records before moving computers. Simulated group and policy checks use a refreshed session.</li><li>Preserve departing employees’ records and block new sign-ins when authorized. Refer active sessions to Security.</li><li>If the real owner denies a request, keep the account unchanged and escalate to Security.</li><li>Record what you checked, changed and confirmed. Keep credentials out of notes.</li></ul>`,
  about:`<h3>Desk Shift</h3><p>A project by <strong>NotRob-gif</strong>. OpenAI Codex implemented the simulation and helped develop the scenarios, artwork, tests and documentation.</p>${github()}<p>This independent practice game uses invented tickets and simplified actions. It cannot connect to Windows, read your accounts or administer a real directory.</p><h4>Further reading on Microsoft Learn</h4>
  <ul class="manual sources">${[['Managing user accounts','manage-user-accounts-in-windows-server'],['Active Directory security groups','manage/understand-security-groups'],['How Group Policy works','manage/group-policy/group-policy-processing']].map(([title,path])=>`<li><a target="_blank" rel="noopener noreferrer" href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/${path}">${title}</a></li>`).join('')}</ul><p class="dim">External links require internet access. The game itself works offline.</p>`};
- dialog('Handbook',`<div class="tabs">${[['play','How to play'],['ad','Directory'],['policy','Policy'],['about','Credits']].map(([k,v])=>B('guide:'+k,v,k===tab?'on':'')).join('')}</div><div class="page manualbody">${content[tab]}</div>`,B('close','Got it','primary'),'book','guide',true)
+ dialog('Handbook',`<div class="tabs">${[['play','How to play'],['ad','Directory'],['windows','Windows'],['policy','Policy'],['about','Credits']].map(([k,v])=>B('guide:'+k,v,k===tab?'on':'')).join('')}</div><div class="page manualbody">${content[tab]}</div>`,B('close','Got it','primary'),'book','guide',true)
 }
 
 function dispatch(el){
@@ -1177,16 +1608,34 @@ function dispatch(el){
  if(!['actions','menu'].includes(a))hidePopup();
  switch(a){
  case 'home':intro();break;
+ case 'train':trainingEntry();break;
+ case 'begin':enterTraining(true);break;
+ case 'launch':if($('runBox').value.trim().toLowerCase()!=='dsa.msc')notify('Enter dsa.msc or choose the ADUC tool below. The game only recognizes this shortcut.');else orientation(1);break;
+ case 'launchAD':orientation(1);break;
+ case 'identify':identifyObject(b,el);break;
+ case 'tourAgain':orientation(0);break;
+ case 'tourNext':orientation(S.tour+1);break;
+ case 'tourBack':orientation(S.tour-1);break;
+ case 'recall':answerRecall(b,el);break;
+ case 'graduate':graduation();break;
+ case 'lab':fieldLab();break;
+ case 'savedShift':leaveTraining();play();break;
+ case 'switchShift':leaveTraining();intro();chooseMode(true);break;
+ case 'start':leaveTraining();mode=b;play();break;
  case 'play':play();break;
  case 'choose':chooseMode();break;
  case 'mode':mode=b;$('modePick').textContent=mode;closeDialog();break;
  case 'restart':chooseMode(true);break;
- case 'again':S=startState(b);mode=b;save();message='';mood='';folder='Users';sel=query='';closeDialog();treeOpen={root:true,Users:true,Computers:false};play();break;
+ case 'again':S=startState(b);mode=b;save();clearWorkspace();play();break;
  case 'sound':sound=!sound;put(soundKey,sound?'on':'off');el.outerHTML=soundButton();fx('pass');break;
  case 'min':view='desk';mobileView='desk';layout();break;
  case 'max':view=view==='ad'?'both':'ad';layout();break;
- case 'menu':if(!popup.hidden)hidePopup();else menu([['home','Title screen','pc'],['queue','Ticket queue','ticket'],['guide','Handbook','book'],['log','Activity log','note'],['report','Shift report','star'],[],['restart','New shift','plus']],el);break;
- case 'close':closeDialog();break;
+ case 'menu':if(!popup.hidden)hidePopup();else menu([
+  ['home','Title screen','pc'],[inTraining()?'queue':'train',inTraining()?'Training':'Train with Byte','cat'],
+  ['guide','Handbook','book'],['log','Activity log','note'],
+  ...inTraining()?[]:[['queue','Ticket queue','ticket'],['report','Shift report','star'],[],['restart','New shift','plus']]
+ ],el);break;
+ case 'close':dismissDialog();break;
  case 'guide':guide(b);break;
  case 'dirguide':guide('ad');break;
  case 'work':closeDialog();focusWindow('ad');break;
@@ -1204,8 +1653,8 @@ function dispatch(el){
  case 'note':resolveNote(b,el);break;
  case 'receipt':receipt(S.index);break;
  case 'next':{
-  const next=[...tickets.keys()].map(i=>(S.index+i+1)%tickets.length).find(i=>!S.cases[i].closed);
-  if(next==null)report();else switchTicket(next);break
+  const next=[...casesNow().keys()].map(i=>(S.index+i+1)%casesNow().length).find(i=>!S.cases[i].closed);
+  if(next==null){if(inTraining())graduation();else report()}else switchTicket(next);break
  }
  case 'report':report();break;
  case 'export':exportLog();break;
@@ -1228,7 +1677,10 @@ function dispatch(el){
  case 'move':moveObject();break;
  case 'doMove':if($('moveTo').selectedIndex===0)notify('Select a destination OU.');else perform('move:'+$('moveTo').value);break;
  case 'add':addGroup();break;
- case 'join':{const g=dia.querySelector('input[name=newgroup]:checked');if(g)perform('add:'+g.value);else notify('Select a group.');break}
+ case 'suggest':selectGroupName(b);break;
+ case 'checkNames':checkGroupName();break;
+ case 'join':stageGroup();break;
+ case 'commitGroup':if(stagedGroup)perform('add:'+stagedGroup);break;
  case 'remove':confirmRemoval(b);break;
  case 'drop':perform('remove:'+b);break;
  case 'escalate':escalate();break;
@@ -1245,19 +1697,27 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('contextmenu',e=>{const el=e.target.closest('[data-id]');if(el){e.preventDefault();pick(el.dataset.id);actions(e.clientX,e.clientY)}});
-document.addEventListener('input',e=>{if(e.target.id==='find'){query=e.target.value;rows();$('rowScroll').scrollTop=0;document.querySelectorAll('.branch-button').forEach(el=>el.classList.toggle('selected',!query&&el.dataset.do==='folder:'+folder))}});
+document.addEventListener('input',e=>{if(e.target.id==='groupName')clearMatch();if(e.target.id==='find'){query=e.target.value;rows();$('rowScroll').scrollTop=0;document.querySelectorAll('.branch-button').forEach(el=>el.classList.toggle('selected',!query&&el.dataset.do==='folder:'+folder))}});
 document.addEventListener('change',e=>{if(e.target.id==='mobileFolder')browse(e.target.value)});
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'&&!popup.hidden){hidePopup();return}
- if(dia.open)return;
- if(isTitle){if(e.key==='Enter'&&e.target===document.body)play();return}
+ if(dia.open){
+  if(e.key==='Enter'&&e.target.id==='runBox'){e.preventDefault();dispatch({dataset:{do:'launch'}})}
+  if(e.key==='Enter'&&e.target.id==='groupName'){e.preventDefault();checkGroupName()}
+  return
+ }
+ if(isTitle){if(e.key==='Enter'&&e.target===document.body)$('title').querySelector('.go')?.click();return}
  if(e.ctrlKey&&e.key.toLowerCase()==='f'){e.preventDefault();focusWindow('ad');$('find').focus();$('find').select()}
  if(e.key==='Enter'&&e.target.id==='find'){let items=visibleObjects();if(items.length===1){pick(items[0].id);properties()}else document.querySelector('.entry')?.focus()}
  if(e.key==='Escape'&&query)browse(folder)
 });
-dia.addEventListener('cancel',e=>{e.preventDefault();closeDialog()});
+function dismissDialog(){
+ if(inTraining()&&modalKind==='orientation'&&!S.oriented){intro();return}
+ closeDialog()
+}
+dia.addEventListener('cancel',e=>{e.preventDefault();dismissDialog()});
 window.addEventListener('resize',()=>{hidePopup();if(!isTitle)ticket()});
-setInterval(clock,15000);intro();
+listenForTraining();setInterval(clock,15000);intro();
 
 </script>
 </body>

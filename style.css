@@ -418,3 +418,75 @@ select{appearance:none;padding-right:32px;background:white url("data:image/svg+x
  .credits{bottom:9px;padding:7px 15px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Byte's desk and the simulated Windows tools */
+.otherpaths{display:flex;align-items:center;justify-content:center;gap:9px}
+.otherpaths button{padding:0 12px;border-color:#9581c8;background:#241747e8;min-height:39px}
+.otherpaths button:first-child{color:#fff3cc}
+.mentor,.pathway>div,.runbox,#lessonTip,.tourlist .std{display:flex;align-items:center;gap:13px}
+.mentor{margin-bottom:15px}
+.mentor .eyebrow{margin:0 0 4px}
+.mentor h3{font-size:1.36rem;margin:0!important}
+.pathway,.tourlist,.grouplist,.reference{display:grid;gap:7px;margin:15px 0 4px}
+.pathway>div,.tourlist .std{background:white;border:1px solid #bfb5d8;border-radius:3px;padding:8px 11px;text-align:left;line-height:1.3;justify-content:flex-start}
+.tourlist .std{font-size:.98rem}
+.pathway small,.tourlist small,.grouplist small{display:block;font-size:.87rem;color:#5c5376;font-weight:400;margin-top:2px}
+.tourlist .picked:disabled{background:#c9f4e4;opacity:1;border-color:#32805d}
+#tourReply:not(:empty),#matchGroup:not(:empty){padding:12px;background:#d5f6e9;border:1px solid #85c2ab;color:#194f44;border-radius:3px;font-weight:600;margin:13px 0 0}
+kbd{font:bold .89rem var(--mono);border:1px solid #a297bb;border-bottom-width:2px;background:white;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.runbox{align-items:end;gap:8px;margin:13px 0}
+.runbox .field{flex:1;min-width:0;margin:0}
+.runbox .std{min-height:39px}
+.grouplist{gap:6px}
+.grouplist .answer{padding:7px 11px;font-size:.92rem;line-height:1.29}
+.grouplist .answer small{font-size:.84rem}
+#matchGroup:not(:empty){font-size:.93rem}
+.reference summary{font-weight:650;cursor:pointer;color:#412e86;line-height:1.3;padding:12px 11px}
+.reference details{background:#f3effc;border:1px solid #c7bfe3;border-radius:3px}
+.reference details[open]{padding-bottom:13px}
+.reference p{padding:0 12px;font-size:.94rem}
+.manualbody{overflow-wrap:anywhere}
+.modal.large .tabs{flex-wrap:wrap}
+.training #coach{order:-1;border-color:#271c42;box-shadow:inset 0 0 0 2px #ffc770,var(--under)}
+.training #hud,.training #mobile{order:-2}
+.training .xp{min-width:0}
+.training #coach .speaking{font-size:1rem}
+#lessonTip{background:#312553;color:#fff9f6;border:1px solid #211436;border-radius:4px;padding:10px 12px;line-height:1.38;font-size:.935rem;gap:11px;margin-bottom:15px;box-shadow:inset 0 0 0 1px #ae8af0}
+#lessonTip b{font:700 .94rem var(--mono);color:#ffdf79;display:block;margin-bottom:2px}
+.training .lead{outline:3px solid #f7ae2c!important;outline-offset:1px;box-shadow:0 0 0 5px #703914!important;scroll-margin:12px}
+.training .entry.lead,.training .menuoption.lead,.training .tabs button.lead{outline-offset:-4px;box-shadow:inset 0 0 0 1px #754419!important;background:#fff4ce;color:var(--ink)}
+.training .tabs button.lead{z-index:2}
+.training .lead:focus-visible,.training .find.lead:focus-within{outline-color:#ffd361!important;box-shadow:0 0 0 6px #3a55ab!important}
+.training .find.lead{margin-right:3px}
+.training .checkline:has(.lead){color:#51337f;font-weight:600}
+.training .checkline:has(.lead) input{margin-right:5px}
+@media(max-width:940px){
+ .training #coach{padding:10px 13px}
+ .training #coach .speaking{font-size:.94rem}
+ .training #ad{min-height:455px}
+}
+@media(max-width:660px){
+ .training #coach{padding:10px;gap:8px;min-height:74px}
+ .training #coach .speaking,.training #coach .speaking strong{font-size:.89rem}
+ .training .hint svg{display:none}
+ .training .find.lead{outline-offset:-2px;box-shadow:0 0 0 1px #703914!important}
+ #lessonTip{font-size:.9rem;padding:9px;margin-bottom:12px;gap:8px}
+ .modal.large .tabs button{font-size:.81rem;min-height:35px;padding:4px 7px}
+ .otherpaths{gap:6px}
+ .otherpaths button{font-size:.83rem;padding:0 9px;gap:5px}
+ .runbox .std{padding:0 8px;font-size:.84rem}
+ .runbox input{font-size:.94rem;padding:0 7px}
+}
+@media(max-width:380px){
+ .otherpaths button{padding:0 6px;font-size:.79rem}
+ .otherpaths button svg{display:none}
+ #lessonTip svg{width:30px;height:30px}
+ .training .xp svg{display:none}
+ .training #coach .speaking{font-size:.86rem}
+}
+@media(max-height:495px) and (orientation:landscape){
+ .otherpaths button{padding:0 6px;font-size:.75rem}
+ .otherpaths button svg{display:none}
+ .start-actions{flex-wrap:wrap;justify-content:center}
+}
+.lablink{margin-top:9px}
