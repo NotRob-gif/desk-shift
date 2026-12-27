@@ -847,7 +847,7 @@ const B=(action,html,cls='',attr='')=>`<button type="button" data-do="${action}"
 const tool=(action,ic,label,cls='')=>B(action,icon(ic,18),cls,`title="${label}" aria-label="${label}"`);
 const soundButton=()=>tool('sound',sound?'sound':'mute',sound?'Mute sound effects':'Enable sound effects','sound');
 function intro(){
- isTitle=true;mode=S.mode;closeDialog();hidePopup();document.body.classList.add('title-screen');
+ isTitle=true;mode=S.mode;$('alerts').textContent='';closeDialog();hidePopup();document.body.classList.add('title-screen');
  $('desktop').hidden=true;$('bar').hidden=true;
  if(!$('title'))document.body.insertAdjacentHTML('beforeend','<section id="title" aria-label="Desk Shift title screen"></section>');
  const ongoing=started()&&solved()<tickets.length;
@@ -1073,7 +1073,7 @@ function passwordPane(creating){
 }
 function newUser(back=false){
  if(!back)wizard={name:'',id:'',ou:units.includes(folder)?folder:''};
- dialog('New object · User',`<p class="eyebrow">Step 1 of 2 · ${domain}</p><p>Use only the fictional details on the ticket.</p>
+ dialog('New object · User',`<p class="eyebrow">Step 1 of 2 · ${domain}</p><p>${S.index===4&&Q().auth?T().yes:'Use only the fictional details on the ticket.'}</p>
  <label class="field">Full name<input id="fullName" maxlength="45" autocomplete="off" autofocus value="${safe(wizard.name)}"></label>
  <label class="field">User logon name<span class="inpRow"><input id="newId" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" value="${safe(wizard.id)}"><span>@${domain}</span></span></label>
  <label class="field">Organizational unit${select('unit',['Choose an OU',...units],wizard.ou)}</label>`,cancel()+B('nextNew','Next','primary'),'dir','create')
@@ -1119,7 +1119,7 @@ function resolveNote(v,el){
 }
 function receipt(i){
  const t=tickets[i],q=S.cases[i],end=solved()===tickets.length;
- dialog(ticketID(i)+' · Closed',`<div class="reward">${icon('star',46)}<span>+${q.score} XP</span></div><h3>${t.title}</h3><p>${t.note}</p><div class="callout"><b>What you learned</b><p>${t.lesson}</p></div><p class="dim">${q.errors} mistakes · ${q.hints} hints · ${solved()} of ${tickets.length} tickets closed</p>`,B('queue','Queue','std')+B(end?'report':'next',end?'Shift report':'Next ticket','primary'),'star','receipt')
+ dialog(ticketID(i)+' · Closed',`<div class="reward">${icon('star',46)}<span>+${q.score} XP</span></div><h3>${t.title}</h3><p>${t.note}</p><div class="callout"><b>What you learned</b><p>${t.lesson}</p></div><p class="dim">${q.errors} ${q.errors===1?'mistake':'mistakes'} · ${q.hints} ${q.hints===1?'hint':'hints'} · ${solved()} of ${tickets.length} tickets closed</p>`,B('queue','Queue','std')+B(end?'report':'next',end?'Shift report':'Next ticket','primary'),'star','receipt')
 }
 function switchTicket(i){
  if(S.cases[i].closed)return receipt(i);

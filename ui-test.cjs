@@ -21,7 +21,7 @@ const modal=(k)=>action(k,'dialog'),props=(k)=>{action('props','ad');modal('tab:
 for(let i=0;i<8;i++){
  assert.equal(S.index,i);action('auth','desk');modal('verify:0');modal(i===7?'workdesk':'work');
  if(i!==4&&i!==7){check('rows',T().target);pick(T().target)}
- if(i===0){props('Account');$('unlock').checked=true;modal('applyAccount')}
+ if(i===0){action('hint','coach');action('close');props('Account');$('unlock').checked=true;modal('applyAccount')}
  if(i===1){act('reset');modal('generate');$('changePw').checked=true;$('delivery').value='desk';modal('setPw')}
  if(i===2||i===4||i===5){
   if(i===4){action('new','ad');$('fullName').value='Ari Shah';$('unit').value='Support';$('newId').value='ashah';modal('nextNew');modal('generate');$('changePw').checked=true;modal('create')}
@@ -31,7 +31,7 @@ for(let i=0;i<8;i++){
  if(i===3){act('move');$('moveTo').value='Kiosks';modal('doMove')}
  if(i===6){act('disable');modal('power');props('Member Of');modal('remove:Build-Read');modal('drop:Build-Read')}
  if(i===7){action('escalate','desk');modal('route:0')}
- assert.equal(pendingSteps(S).length,0);action('test','desk');modal('notes');modal('note:0');assert(Q().closed);
+ assert.equal(pendingSteps(S).length,0);action('test','desk');modal('notes');modal('note:0');assert(Q().closed);if(i===0)check('dialog','0 mistakes · 1 hint ·');
  if(i!==7){modal('next');if(i===2)action('folder:Computers')}else{modal('report');check('dialog','Perfect shift!');modal('home');check('title','Shift report')}
 }
 console.log('UI logic, all 8 tickets, summary and opening credit markup OK, viewport branch',innerWidth);
