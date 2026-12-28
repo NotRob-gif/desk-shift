@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Only the game's own files can run here, and nothing gets loaded from or sent to other sites. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-OpFv9YDJhqhGT5bY/QxjAqrfUiUPhGCHT34b821djwI='; style-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#25204a">
 <meta name="description" content="Learn Active Directory from scratch with Byte. Practice three cases, then take eight help desk tickets on your own.">
@@ -943,6 +945,27 @@ function applyChange(s,id,code,fields={}){
  }
  q.done.push(code);return ''
 }
+// A save is only data, and anyone using this browser can edit it. Rebuild the shift by
+// replaying the approved steps it lists, so nothing else in it reaches the page.
+const whole=(n,max)=>Number.isInteger(n)?Math.min(Math.max(n,0),max):0;
+const approved={name:'Ari Shah',ou:'Support',generated:true,change:true,delivery:'desk',team:'security'};
+function restoreState(raw,training=false){
+ const set=training?lessons:tickets;
+ if(raw?.version!==1||isPractice(raw)!==training||!Array.isArray(raw.cases)||raw.cases.length!==set.length)return null;
+ const s=startState(training?'Training':raw.mode==='Challenge'?'Challenge':'Guided');
+ raw.cases.forEach((old,i)=>{
+  const q=s.cases[i],done=Array.isArray(old?.done)?old.done:[];
+  s.index=i;q.auth=old?.auth===true;
+  for(const [code] of set[i].steps)if(done.includes(code))applyChange(s,set[i].target,code,approved);
+  if(old?.tested===true)testWork(s);
+  q.closed=q.tested&&old.closed===true;q.score=q.closed&&!training?whole(old.score,125):0;
+  q.errors=whole(old?.errors,9999);q.hints=whole(old?.hints,9999);
+  if(training&&q.closed&&old.recalled===true)q.recalled=true
+ });
+ s.index=whole(raw.index,set.length-1);
+ s.history=(Array.isArray(raw.history)?raw.history:[]).filter(e=>typeof e?.text==='string').slice(-400).map(e=>({ticket:whole(e.ticket,set.length-1),text:e.text}));
+ return s
+}
 function testWork(s){
  const q=s.cases[s.index];
  if(s.index===1&&q.done.includes('reset'))lookup(s,caseSet(s)[s.index].target).change=false;
@@ -959,8 +982,8 @@ const casesNow=()=>caseSet(S);
 const numberFor=i=>ticketID(i,inTraining());
 function readTraining(){
  try{
-  const data=JSON.parse(loadItem(trainingKey)||'null');
-  if(data?.version===1&&isPractice(data)&&lessons[data.index]&&data.cases.length===lessons.length&&data.users&&data.history)practiceSave=data
+  const data=JSON.parse(loadItem(trainingKey)||'null'),s=restoreState(data,true);
+  if(s)practiceSave=Object.assign(s,{tour:whole(data.tour,tourSteps.length+1),oriented:data.oriented===true})
  }catch{}
 }
 const passed=s=>s?.cases.every(q=>q.recalled);
@@ -1198,9 +1221,9 @@ function loadItem(key){try{return localStorage.getItem(key)}catch{storageOK=fals
 function put(key,value){try{localStorage.setItem(key,value)}catch{storageOK=false}}
 let S=startState(),best={Guided:0,Challenge:0};
 try{
- const saved=JSON.parse(loadItem(KEY)||'null');
- if(saved?.version===1&&saved.cases.length===tickets.length&&tickets[saved.index])S=saved;
- Object.assign(best,JSON.parse(loadItem(BEST)||'{}'))
+ S=restoreState(JSON.parse(loadItem(KEY)||'null'))||S;
+ const record=JSON.parse(loadItem(BEST)||'{}');
+ for(const m in best)best[m]=whole(record[m],1000)
 }catch{}
 readTraining();
 let isTitle=true,mode=S.mode,sel='',folder='Users',treeOpen={Users:true,Computers:false,root:true},query='',view='both',mobileView='desk',message='',mood='',tempReady=false,wizard=null,audioCtx,sound=loadItem(soundKey)!=='off',modalKind='';

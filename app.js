@@ -7,9 +7,9 @@ function loadItem(key){try{return localStorage.getItem(key)}catch{storageOK=fals
 function put(key,value){try{localStorage.setItem(key,value)}catch{storageOK=false}}
 let S=startState(),best={Guided:0,Challenge:0};
 try{
- const saved=JSON.parse(loadItem(KEY)||'null');
- if(saved?.version===1&&saved.cases.length===tickets.length&&tickets[saved.index])S=saved;
- Object.assign(best,JSON.parse(loadItem(BEST)||'{}'))
+ S=restoreState(JSON.parse(loadItem(KEY)||'null'))||S;
+ const record=JSON.parse(loadItem(BEST)||'{}');
+ for(const m in best)best[m]=whole(record[m],1000)
 }catch{}
 readTraining();
 let isTitle=true,mode=S.mode,sel='',folder='Users',treeOpen={Users:true,Computers:false,root:true},query='',view='both',mobileView='desk',message='',mood='',tempReady=false,wizard=null,audioCtx,sound=loadItem(soundKey)!=='off',modalKind='';

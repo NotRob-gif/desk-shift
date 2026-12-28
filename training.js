@@ -7,8 +7,8 @@ const casesNow=()=>caseSet(S);
 const numberFor=i=>ticketID(i,inTraining());
 function readTraining(){
  try{
-  const data=JSON.parse(loadItem(trainingKey)||'null');
-  if(data?.version===1&&isPractice(data)&&lessons[data.index]&&data.cases.length===lessons.length&&data.users&&data.history)practiceSave=data
+  const data=JSON.parse(loadItem(trainingKey)||'null'),s=restoreState(data,true);
+  if(s)practiceSave=Object.assign(s,{tour:whole(data.tour,tourSteps.length+1),oriented:data.oriented===true})
  }catch{}
 }
 const passed=s=>s?.cases.every(q=>q.recalled);

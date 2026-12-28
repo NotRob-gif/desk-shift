@@ -234,6 +234,27 @@ function applyChange(s,id,code,fields={}){
  }
  q.done.push(code);return ''
 }
+// A save is only data, and anyone using this browser can edit it. Rebuild the shift by
+// replaying the approved steps it lists, so nothing else in it reaches the page.
+const whole=(n,max)=>Number.isInteger(n)?Math.min(Math.max(n,0),max):0;
+const approved={name:'Ari Shah',ou:'Support',generated:true,change:true,delivery:'desk',team:'security'};
+function restoreState(raw,training=false){
+ const set=training?lessons:tickets;
+ if(raw?.version!==1||isPractice(raw)!==training||!Array.isArray(raw.cases)||raw.cases.length!==set.length)return null;
+ const s=startState(training?'Training':raw.mode==='Challenge'?'Challenge':'Guided');
+ raw.cases.forEach((old,i)=>{
+  const q=s.cases[i],done=Array.isArray(old?.done)?old.done:[];
+  s.index=i;q.auth=old?.auth===true;
+  for(const [code] of set[i].steps)if(done.includes(code))applyChange(s,set[i].target,code,approved);
+  if(old?.tested===true)testWork(s);
+  q.closed=q.tested&&old.closed===true;q.score=q.closed&&!training?whole(old.score,125):0;
+  q.errors=whole(old?.errors,9999);q.hints=whole(old?.hints,9999);
+  if(training&&q.closed&&old.recalled===true)q.recalled=true
+ });
+ s.index=whole(raw.index,set.length-1);
+ s.history=(Array.isArray(raw.history)?raw.history:[]).filter(e=>typeof e?.text==='string').slice(-400).map(e=>({ticket:whole(e.ticket,set.length-1),text:e.text}));
+ return s
+}
 function testWork(s){
  const q=s.cases[s.index];
  if(s.index===1&&q.done.includes('reset'))lookup(s,caseSet(s)[s.index].target).change=false;

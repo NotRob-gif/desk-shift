@@ -28,7 +28,12 @@ const tests=()=>{
   assert.equal(lookup(s,'oreed').groups.length,1);
   assert.equal(lookup(s,'ebrooks').groups.includes('Support-Desk'),false);
   assert.equal(total(s),mode==='Guided'?800:1000);assert(s.cases.every((q,i)=>verifyResult(s,i)));
-  console.log(mode,'8/8 correct, wrong-target checks passed and state round-trip succeeded.')
+  const saved=JSON.parse(JSON.stringify(s));assert.deepEqual(JSON.parse(JSON.stringify(restoreState(saved))),saved);
+  for(const bad of [null,{},{version:1},{...saved,cases:null},{...saved,mode:'Training'}])assert.equal(restoreState(bad),null);
+  const code='<img src=x onerror=alert(1)>',edited=JSON.parse(JSON.stringify(saved));
+  Object.assign(edited,{mode:code,index:code,machines:code,history:[{ticket:code,text:'ok'},null]});edited.users[0].name=code;edited.cases[0].score=code;edited.cases[1]=null;
+  assert(!JSON.stringify(restoreState(edited)).includes(code));
+  console.log(mode,'8/8 correct, wrong-target checks passed, state round-trip succeeded and edited saves were cleaned.')
  }
 };
 new Function('assert',read('cases.js')+'\n('+tests.toString()+')()')(assert)
